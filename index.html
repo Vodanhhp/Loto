@@ -15,7 +15,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
 .virtual-cell.focus{border-color:#48d6a3;background:#164536;color:#d8fff0;box-shadow:0 0 18px #31c99533}
 .virtual-hero{display:flex;align-items:center;justify-content:center;min-height:130px;border:1px solid #29435b;border-radius:14px;background:radial-gradient(circle,#1c3a48,#101b2b 70%);margin:12px 0}
 .virtual-number{font-size:clamp(44px,8vw,72px);font-weight:900;letter-spacing:3px;color:#c9ffea;text-shadow:0 0 24px #42d9a466;transition:filter .3s,opacity .3s}
-.virtual-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.virtual-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .virtual-meta .card{padding:13px}
 @media(max-width:700px){.virtual-grid{gap:4px}.virtual-cell{padding:7px 1px;font-size:11px}.virtual-meta{grid-template-columns:1fr}}
 </style></head>
@@ -81,7 +81,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
   <div class="virtual-meta">
    <div class="card"><div class="muted">Độ rõ của tâm</div><div class="statnum" id="virtualClarity">—</div><div class="statfoot">Chỉ số tập trung vòng tròn</div></div>
    <div class="card"><div class="muted">Bán kính lịch sử</div><div class="statnum" id="virtualRadius">—</div><div class="statfoot">Khoảng cách TB tới tâm</div></div>
-   <div class="card"><div class="muted">Vùng số đang nổi</div><div class="statnum" id="virtualBand">—</div><div class="statfoot">Đỉnh mật độ đang được kiểm tra</div></div>
+   <div class="card"><div class="muted">Vùng số đang nổi</div><div class="statnum" id="virtualBand">—</div><div class="statfoot">Các đỉnh mật độ đang được kiểm tra</div></div>\n   <div class="card"><div class="muted">Hình thái tâm</div><div class="statnum" id="virtualShape" style="font-size:19px">—</div><div class="statfoot" id="virtualGap">Khoảng trống vòng tròn: —</div></div>
   </div>
   <div class="sectionhead" style="margin-top:22px"><div><h2>Bản đồ 00–99</h2><p>Độ sáng và độ nét thể hiện mức gần tâm và độ rõ của tâm ảo</p></div><span class="tag" id="virtualLegend">Mờ = chưa hội tụ rõ</span></div>
   <div id="virtualGrid" class="virtual-grid"></div>
@@ -228,9 +228,9 @@ function renderVirtualCenter(){
  $('virtualDate').textContent='Cửa sổ '+w+' kỳ gần nhất, đến ngày '+asc[asc.length-1].date+' · '+n+' số G1–G7, không gồm ĐB';
  $('virtualClarity').textContent=(clarity*100).toFixed(1)+'%';
  $('virtualRadius').textContent=radius.toFixed(2);
- $('virtualBand').textContent=peaks.map(p=>String(p.center).padStart(2,'0')+' ('+p.count+')').join(' · ')||'Chưa rõ';
+ $('virtualBand').textContent=peaks.map(p=>String(p.center).padStart(2,'0')+' ('+p.count+')').join(' · ')||'Chưa rõ';\n $('virtualShape').textContent=twoPeak?'Có dáng hai đỉnh':'Chưa rõ hai đỉnh';\n $('virtualGap').textContent='Khoảng trống lớn nhất: '+largestGap+' bước';
  $('virtualLegend').textContent=significant?'Có tín hiệu cần theo dõi':'Chưa qua kiểm định';
- $('virtualEvidence').textContent='Rayleigh p='+rayleighP.toFixed(3)+' · kiểm tra mật độ 100 tâm, p đã hiệu chỉnh='+scanP.toFixed(3)+' · đỉnh thử: '+(peaks.map(p=>String(p.center).padStart(2,'0')+' ['+p.count+'/'+n+']').join(', ')||'không rõ')+'. Chỉ làm nét khi cả hai phép kiểm định cùng đạt ngưỡng 0,05.';
+ $('virtualEvidence').textContent='Rayleigh p='+rayleighP.toFixed(3)+' · kiểm tra mật độ 100 tâm, p đã hiệu chỉnh='+scanP.toFixed(3)+' · đỉnh thử: '+(peaks.map(p=>String(p.center).padStart(2,'0')+' ['+p.count+'/'+n+']').join(', ')||'không rõ')+'. Hình thái hai đỉnh: '+(twoPeak?'có, nhưng chưa đủ chứng minh':'chưa rõ')+'. Chỉ làm nét khi cả hai phép kiểm định cùng đạt ngưỡng 0,05.';
  const cells=[];
  for(let v=0;v<100;v++){
   const d=circularDistance(v,center),kernel=Math.exp(-(d*d)/(2*64));
