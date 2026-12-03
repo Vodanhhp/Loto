@@ -81,11 +81,11 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
   <div class="virtual-meta">
    <div class="card"><div class="muted">Độ rõ của tâm</div><div class="statnum" id="virtualClarity">—</div><div class="statfoot">Chỉ số tập trung vòng tròn</div></div>
    <div class="card"><div class="muted">Bán kính lịch sử</div><div class="statnum" id="virtualRadius">—</div><div class="statfoot">Khoảng cách TB tới tâm</div></div>
-   <div class="card"><div class="muted">Vùng số đang nổi</div><div class="statnum" id="virtualBand">—</div><div class="statfoot">Khoảng quanh tâm, không phải xác suất trúng</div></div>
+   <div class="card"><div class="muted">Vùng số đang nổi</div><div class="statnum" id="virtualBand">—</div><div class="statfoot">Đỉnh mật độ đang được kiểm tra</div></div>
   </div>
   <div class="sectionhead" style="margin-top:22px"><div><h2>Bản đồ 00–99</h2><p>Độ sáng và độ nét thể hiện mức gần tâm và độ rõ của tâm ảo</p></div><span class="tag" id="virtualLegend">Mờ = chưa hội tụ rõ</span></div>
   <div id="virtualGrid" class="virtual-grid"></div>
-  <p class="muted" style="font-size:11px;margin-top:14px">Cách đọc: khi các số trong cửa sổ quá khứ cùng hướng về một vùng, tâm sẽ rõ hơn và các số lân cận sáng hơn. Khi dữ liệu phân tán, toàn bộ bản đồ sẽ mờ. Tâm được tính trên vòng 00–99 nên 99 liền kề 00.</p>
+  <p id="virtualEvidence" class="muted" style="font-size:11px;margin-top:10px">Kiểm định thống kê đang chờ dữ liệu.</p><p class="muted" style="font-size:11px;margin-top:14px">Cách đọc: khi các số trong cửa sổ quá khứ cùng hướng về một vùng, tâm sẽ rõ hơn và các số lân cận sáng hơn. Khi dữ liệu phân tán, toàn bộ bản đồ sẽ mờ. Tâm được tính trên vòng 00–99 nên 99 liền kề 00.</p>
  </div>
 </section>
  <section class="page" id="convergence">
@@ -206,27 +206,41 @@ function renderVirtualCenter(){
  const resultant=Math.hypot(sx,sy)/history.length;
  const center=(Math.round(Math.atan2(sy,sx)*100/(2*Math.PI))+100)%100;
  const radius=average(history.map(v=>circularDistance(v,center)));
- const clarity=Math.max(0,Math.min(1,(resultant-.025)/.30));
- const quality=clarity>=.65?'Tâm tương đối rõ':clarity>=.3?'Tâm đang hình thành':'Tâm còn mờ – dữ liệu phân tán';
- const blur=(1-clarity)*7;
- $('virtualCenter').textContent=String(center).padStart(2,'0');
+ const n=history.length,z=n*resultant*resultant;
+ const rayleighP=Math.min(1,Math.exp(-z)*(1+(2*z-z*z)/(4*n)-(24*z-132*z*z+76*z*z*z-9*z*z*z*z)/(288*n*n)));
+ const counts=Array.from({length:100},(_,c)=>history.reduce((s,v)=>s+(circularDistance(v,c)<=5?1:0),0));
+ const maxCount=Math.max(...counts);
+ let tail=0,prob=Math.pow(.89,n),combProb=prob;
+ for(let k=0;k<=n;k++){if(k>=maxCount)tail+=combProb;combProb*=((n-k)/(k+1))*(.11/.89)}
+ const scanP=Math.min(1,tail*100);
+ const peakList=counts.map((count,i)=>({count,center:i})).filter(x=>x.count>=counts[(x.center+99)%100]&&x.count>=counts[(x.center+1)%100]).sort((a,b)=>b.count-a.count);
+ const peaks=[];
+ for(const p of peakList){if(peaks.every(q=>circularDistance(q.center,p.center)>10))peaks.push(p);if(peaks.length===2)break}
+ const significant=rayleighP<.05&&scanP<.05;
+ const evidenceP=Math.max(rayleighP,scanP);
+ const clarity=significant?Math.max(0,Math.min(1,(.05-evidenceP)/.045)):0;
+ const quality=significant?'Có dấu hiệu hội tụ cần kiểm chứng thêm':'Chưa xác nhận hội tụ – tâm còn mờ';
+ const blur=(1-clarity)*8;
+ $('virtualCenter').textContent=clarity>.2?String(center).padStart(2,'0'):'··';
  $('virtualCenter').style.filter='blur('+blur.toFixed(1)+'px)';
- $('virtualCenter').style.opacity=(.18+clarity*.82).toFixed(2);
+ $('virtualCenter').style.opacity=(.08+clarity*.92).toFixed(2);
  $('virtualStatus').textContent=quality;
- $('virtualDate').textContent='Tính từ '+w+' kỳ gần nhất, đến ngày '+asc[asc.length-1].date+' · dùng để quan sát kỳ kế tiếp';
+ $('virtualDate').textContent='Cửa sổ '+w+' kỳ gần nhất, đến ngày '+asc[asc.length-1].date+' · '+n+' số G1–G7, không gồm ĐB';
  $('virtualClarity').textContent=(clarity*100).toFixed(1)+'%';
  $('virtualRadius').textContent=radius.toFixed(2);
- $('virtualBand').textContent='±'+(clarity>=.65?3:clarity>=.3?5:10);
- $('virtualLegend').textContent=clarity>=.65?'Tâm rõ hơn':clarity>=.3?'Tâm mờ vừa':'Tâm rất mờ';
+ $('virtualBand').textContent=peaks.map(p=>String(p.center).padStart(2,'0')+' ('+p.count+')').join(' · ')||'Chưa rõ';
+ $('virtualLegend').textContent=significant?'Có tín hiệu cần theo dõi':'Chưa qua kiểm định';
+ $('virtualEvidence').textContent='Rayleigh p='+rayleighP.toFixed(3)+' · kiểm tra mật độ 100 tâm, p đã hiệu chỉnh='+scanP.toFixed(3)+' · đỉnh thử: '+(peaks.map(p=>String(p.center).padStart(2,'0')+' ['+p.count+'/'+n+']').join(', ')||'không rõ')+'. Chỉ làm nét khi cả hai phép kiểm định cùng đạt ngưỡng 0,05.';
  const cells=[];
- for(let n=0;n<100;n++){
-  const d=circularDistance(n,center),kernel=Math.exp(-(d*d)/(2*64));
-  const a=.12+clarity*.88*kernel,blurCell=(1-clarity)*Math.min(3,d*.12),focused=d<=2&&clarity>.35;
-  cells.push('<div class="virtual-cell '+(focused?'focus':'')+'" style="opacity:'+Math.min(.95,a).toFixed(2)+';filter:blur('+blurCell.toFixed(1)+'px)">'+String(n).padStart(2,'0')+'</div>');
+ for(let v=0;v<100;v++){
+  const d=circularDistance(v,center),kernel=Math.exp(-(d*d)/(2*64));
+  const a=significant?.10+clarity*.85*kernel:.12;
+  const blurCell=significant?(1-clarity)*Math.min(3,d*.12):1.4;
+  const focused=significant&&d<=2&&clarity>.35;
+  cells.push('<div class="virtual-cell '+(focused?'focus':'')+'" style="opacity:'+Math.min(.95,a).toFixed(2)+';filter:blur('+blurCell.toFixed(1)+'px)">'+String(v).padStart(2,'0')+'</div>');
  }
  $('virtualGrid').innerHTML=cells.join('');
 }
-
 function renderConvergence(){
  if(!draws.length)return;
  const w=+$('convWindow').value||7,asc=draws.slice().reverse(),series=[],centers=[],hit5=[],hit10=[];
