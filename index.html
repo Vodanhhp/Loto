@@ -83,6 +83,11 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
     <div class="resultbox"><div class="prizelabel">Tương quan kỳ-kỳ</div><div><b id="convCorr">—</b><div class="muted" style="font-size:11px">Đo độ bền của bán kính qua hai kỳ liên tiếp</div></div></div>
    </div>
   </div>
+  <div class="card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Thử nhiều định nghĩa về “tâm”</h2><p>Cùng một cửa sổ quá khứ, so sánh ba cách tìm tâm trên dữ liệu ngoài mẫu</p></div><span class="tag">SO SÁNH MÔ HÌNH</span></div>
+   <div class="tablewrap"><table><thead><tr><th>Phương pháp</th><th>Bán kính TB</th><th>Trong ±5</th><th>Trong ±10</th><th>Ý nghĩa</th></tr></thead><tbody id="convMethods"></tbody></table></div>
+   <p class="muted" style="font-size:11px;margin:10px 0 0">Tâm trung bình vòng tròn dùng hướng tổng hợp; tâm medoid là số 00–99 có tổng khoảng cách nhỏ nhất đến toàn bộ số quá khứ; tâm mật độ là vị trí có nhiều số quá khứ nhất trong bán kính ±5. Chỉ dữ liệu quá khứ được dùng để tính tâm.</p>
+  </div>
   <div class="card">
    <div class="sectionhead"><div><h2>Độ dài các pha co – giãn</h2><p>Phân đoạn dựa trên trung bình trượt 7 kỳ của bán kính ngoài mẫu</p></div><span class="tag">THỐNG KÊ MÔ TẢ</span></div>
    <div class="grid stats">
@@ -148,6 +153,18 @@ function circularCenter(values){
  if(Math.hypot(x,y)<1e-8)return null;
  return (Math.round(Math.atan2(y,x)*100/(2*Math.PI))+100)%100;
 }
+function circularMedoid(values){
+ let best=0,bestScore=Infinity;
+ for(let c=0;c<100;c++){let score=0;for(const v of values)score+=circularDistance(c,+v);if(score<bestScore){bestScore=score;best=c}}
+ return best;
+}
+function densityCenter(values){
+ let best=0,bestCount=-1,bestSum=Infinity;
+ for(let c=0;c<100;c++){let count=0,sum=0;for(const v of values){const d=circularDistance(c,+v);if(d<=5)count++;sum+=d}
+  if(count>bestCount||(count===bestCount&&sum<bestSum)){best=c;bestCount=count;bestSum=sum}
+ }
+ return best;
+}
 function average(values){return values.length?values.reduce((s,v)=>s+v,0)/values.length:0}
 function correlation(a,b){
  if(a.length!==b.length||a.length<3)return 0;
@@ -169,6 +186,16 @@ function renderConvergence(){
  const latest=series[series.length-1],radii=series.map(x=>x.radius),shifts=[];
  for(let i=1;i<centers.length;i++)shifts.push(circularDistance(centers[i],centers[i-1]));
  const meanR=average(radii),corr=correlation(radii.slice(0,-1),radii.slice(1));
+ const methodStats=[{name:'Tâm trung bình vòng tròn',fn:circularCenter,meaning:'Tổng hợp hướng của toàn bộ số'},{name:'Tâm medoid',fn:circularMedoid,meaning:'Tối thiểu tổng khoảng cách'},{name:'Tâm mật độ ±5',fn:densityCenter,meaning:'Tối đa số lượng trong vùng ±5'}].map(m=>{
+  const rr=[],h5=[],h10=[];
+  for(let i=w;i<asc.length;i++){
+   const past=asc.slice(i-w,i).flatMap(d=>nums(d).map(Number)),c=m.fn(past);
+   const ds=nums(asc[i]).map(n=>circularDistance(+n,c));
+   rr.push(average(ds));h5.push(ds.filter(d=>d<=5).length/26);h10.push(ds.filter(d=>d<=10).length/26);
+  }
+  return {...m,rr:average(rr),h5:average(h5),h10:average(h10)};
+ });
+ $('convMethods').innerHTML=methodStats.map(m=>'<tr><td><b>'+m.name+'</b><div class="muted">'+m.meaning+'</div></td><td>'+m.rr.toFixed(3)+'</td><td>'+(m.h5*100).toFixed(2)+'%</td><td>'+(m.h10*100).toFixed(2)+'%</td><td><span class="tag">'+(m.h5>.11?'Nhỉnh hơn mốc 11%':'Gần mốc ngẫu nhiên')+'</span></td></tr>').join('');
  const smooth=radii.map((_,i)=>i<6?null:average(radii.slice(i-6,i+1))).filter(v=>v!==null);
  const deltas=[];for(let i=1;i<smooth.length;i++)deltas.push(smooth[i]-smooth[i-1]);
  const states=deltas.map(v=>v<-.04?'co':v>.04?'gian':'ngang');
