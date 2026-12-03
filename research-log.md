@@ -1,0 +1,73 @@
+# Nhật ký nghiên cứu LotoLab
+
+Cập nhật: 04/12/2026
+
+## Phạm vi dữ liệu
+
+- Nguồn dữ liệu tham chiếu: `khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv`.
+- Bản dữ liệu đã kiểm tra trong quá trình nghiên cứu: 7.633 kỳ, từ 01/10/2005 đến 03/12/2026.
+- Mỗi kỳ sử dụng 26 số hai chữ số từ G1–G7; giải Đặc biệt được phân tích riêng.
+- Dữ liệu là nguồn bên ngoài, cần đối chiếu nguồn kết quả chính thức và kiểm tra thay đổi ở mỗi lần cập nhật.
+
+## Quy ước phương pháp
+
+1. Vòng số gồm 100 vị trí 00–99; khoảng cách vòng tròn: d(a,b)=min(|a-b|,100-|a-b|).
+2. Khi chia hai cụm, chọn một đường cắt trên vòng để tạo hai đoạn liên tiếp và tối thiểu hóa tổng bình phương sai lệch trong cụm. Phép tối ưu luôn tạo ra cấu trúc cụm; do đó phải có đối chứng ngẫu nhiên.
+3. Nhãn cụm 1/2 không ổn định. Khi theo dõi tâm qua thời gian phải ghép cặp bằng tổng khoảng cách vòng tròn nhỏ nhất; khi so sánh bán kính nên sắp theo nhỏ/lớn trong từng kỳ.
+4. Không dùng cùng dữ liệu để vừa phát hiện giả thuyết vừa tuyên bố kiểm định độc lập.
+5. Các p-value từ thử nghiệm khám phá chỉ được ghi nhận khi quy trình mô phỏng và chọn sự kiện được xác định rõ; không dùng kết quả chưa hoàn thiện.
+
+## Kết quả đã ghi nhận
+
+### Tâm vòng tròn một tâm
+- Đã thử tâm trung bình vòng tròn, medoid và tâm mật độ trên các cửa sổ trượt.
+- Tập trung tâm không cho thấy lợi thế ổn định so với đối chứng ngẫu nhiên.
+- Kết luận: công cụ mô tả cấu trúc, chưa phải tín hiệu dự báo.
+
+### Hai cụm ảo
+- Mỗi kỳ có 26 quan sát G1–G7; chia thành hai đoạn liên tiếp trên vòng 00–99, tối thiểu hóa SSE.
+- Ghi nhận khoảng cách hai tâm S, bán kính hai cụm, độ mất cân bằng bán kính và kích thước cụm.
+- Hai cụm có thể xuất hiện cả trong dữ liệu ngẫu nhiên do chính thuật toán tối ưu hóa; cần kiểm định null để xác định phần nào vượt quá hình học ngẫu nhiên.
+
+### Hội tụ mạnh so với nhóm đối chứng
+- Nhóm hội tụ mạnh: 10% kỳ có S thấp nhất; nhóm đối chứng: vùng phân vị 40–60%.
+- Chọn sự kiện cách nhau tối thiểu 16 kỳ; các lần phân tích ghi nhận khoảng 308 sự kiện hội tụ mạnh và 375 sự kiện đối chứng.
+- Chênh lệch thay đổi S giữa hai nhóm lần lượt xấp xỉ +8.12, +7.98, +8.13, +7.20, +8.00, +7.95 tại chân trời +1, +3, +5, +7, +10, +15 kỳ.
+- Các kiểm định hoán vị ghép cặp trước đó không cho thấy ý nghĩa ổn định. Diễn giải ưu tiên: hồi quy về trung bình sau khi chọn điểm S cực thấp, không phải bằng chứng chu kỳ.
+
+### Bốn trạng thái theo ΔS và ΔR
+- Dùng thay đổi 3 kỳ; ngưỡng phân vị 25/75: ΔS xấp xỉ -2.996/+2.960; ΔR xấp xỉ -0.789/+0.802.
+- Mô hình bổ sung ΔS và ΔR vào S,R cơ sở chỉ cải thiện sai số ngoài mẫu khoảng 0.01–0.47%, rất nhỏ.
+- Chuỗi trạng thái không cho thấy cấu trúc chuyển tiếp khác rõ hoán vị (p xấp xỉ 0.9165 trong phép thử đã chạy).
+
+### Vận động đa cửa sổ
+- Đo M(w)=sqrt((S(t+w)-S(t))²+(R(t+w)-R(t))²), với w=3,5,7,10,14.
+- Kiểm tra phân bố khoảng cách giữa các sự kiện vận động mạnh; không thấy tính đều/chu kỳ ổn định.
+- Một hiệu ứng khám phá tại một chân trời không vượt qua kiểm định độc lập.
+
+### Kiểm định độc lập sự kiện vận động
+- Ngưỡng P90 xác định trên giai đoạn trước 2017: M=8.253.
+- Giai đoạn giữ lại 2017–2026 có 134 sự kiện; thay đổi trung bình ở chân trời +6 là -0.467 so với mức nền.
+- Block permutation 1.000 lần cho p xấp xỉ 0.967; không xác nhận hiệu ứng dự báo.
+
+### Hình thái bán kính cụm
+- Bán kính được sắp nhỏ/lớn riêng từng kỳ để tránh tráo nhãn.
+- Nhóm hội tụ bắt đầu với bán kính nhỏ hơn; sau đó tăng và tiến gần nhóm đối chứng, phù hợp với khả năng hồi quy về trung bình.
+- Kiểm định hoán vị chuyên biệt cho hình thái cụm vẫn cần hoàn thiện; không dùng các p-value thử nghiệm chưa được xác thực.
+
+### Bản đồ nhiệt
+- Tần suất được quy đổi trên 100 kỳ; Z-score tính riêng theo từng số so với phân bố tháng của chính số đó.
+- Bản đồ nhiệt phục vụ mô tả biến động theo thời gian, không hàm ý số nóng sẽ tiếp tục xuất hiện.
+
+## Ưu tiên nghiên cứu tiếp theo
+
+1. Ghép hai tâm giữa hai kỳ bằng phép gán tối thiểu; đo dịch chuyển có dấu trên vòng tròn, không chỉ đo khoảng cách vô hướng.
+2. Kiểm tra độ bền hướng dịch chuyển và quan hệ giữa hai tâm qua các chân trời thời gian.
+3. Định lượng turnover thành viên cụm và phân biệt biến động thật với thay đổi do đường cắt vòng.
+4. Xây dựng block permutation chuyên biệt, chạy lại toàn bộ quy trình phát hiện sự kiện trong từng lần mô phỏng.
+5. Chốt giả thuyết và ngưỡng trên tập huấn luyện; chỉ công bố kết quả xác nhận trên giai đoạn giữ lại.
+6. Ghi rõ phiên bản CSV, ngày lấy dữ liệu, số kỳ, số quan sát, mã phân tích và commit tương ứng cho mỗi thí nghiệm.
+
+## Trạng thái chung
+
+Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn định từ các chỉ báo tâm ảo, hội tụ/phân kỳ hoặc chu kỳ đã khảo sát. LotoLab hiện là nền tảng phân tích và kiểm chứng giả thuyết; mọi chỉ báo phải vượt qua đối chứng và kiểm định ngoài mẫu trước khi được xem là có giá trị dự báo.
