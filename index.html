@@ -20,6 +20,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
   <button data-page="frequency"><i>▦</i>Tần suất 00–99</button>
   <button data-page="gan"><i>◷</i>Lô gan</button>
   <button data-page="special"><i>★</i>Giải đặc biệt</button>
+  <button data-page="convergence"><i>◎</i>Hội tụ – Phân kỳ</button>
  </nav>
  <div class="sidebottom">LOTO LAB · BẢN DEMO 0.1<br>Phân tích dữ liệu lịch sử XSMB</div>
 </aside>
@@ -61,6 +62,39 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
   </div>
   <div class="card"><div class="sectionhead"><div><h2>Bảng gan Đặc biệt</h2><p>Số kỳ kể từ lần xuất hiện gần nhất trong giải ĐB</p></div></div><div class="tablewrap"><table><thead><tr><th>Số</th><th>Số kỳ gan</th><th>Lần xuất hiện gần nhất</th></tr></thead><tbody id="dbGanRows"></tbody></table></div></div>
  </section>
+
+ <section class="page" id="convergence">
+  <div class="notice live"><span>◎</span><div><b>Mô hình tâm động:</b> mỗi kỳ được so với tâm tính từ các kỳ trước đó. Chỉ dùng 26 số G1–G7, không dùng giải Đặc biệt. Đây là phép thử thống kê, không phải dự đoán chắc chắn.</div></div>
+  <div class="card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Thiết lập cửa sổ tâm ảo</h2><p>Tâm được tính từ các kỳ trước; sau đó đo 26 số của kỳ kế tiếp</p></div><div class="filters"><label for="convWindow" class="muted">Số kỳ làm nền</label><select id="convWindow"><option value="3">3 kỳ</option><option value="5">5 kỳ</option><option value="7" selected>7 kỳ</option><option value="14">14 kỳ</option><option value="21">21 kỳ</option><option value="30">30 kỳ</option><option value="60">60 kỳ</option></select></div></div>
+   <div class="grid stats">
+    <div class="card"><div class="stathead">Tâm dự báo kỳ gần nhất</div><div class="statnum" id="convCenter">—</div><div class="statfoot" id="convCenterDate">Tính từ các kỳ trước</div></div>
+    <div class="card"><div class="stathead">Bán kính kỳ gần nhất</div><div class="statnum" id="convRadius">—</div><div class="statfoot">Khoảng cách TB của 26 số đến tâm</div></div>
+    <div class="card"><div class="stathead">Xu hướng gần đây</div><div class="statnum" id="convTrend" style="font-size:22px">—</div><div class="statfoot" id="convTrendNote">So sánh hai đoạn trung bình</div></div>
+    <div class="card"><div class="stathead">Tâm dịch chuyển TB</div><div class="statnum" id="convShift">—</div><div class="statfoot">Đơn vị số giữa hai tâm liên tiếp</div></div>
+   </div>
+  </div>
+  <div class="grid twocol">
+   <div class="card"><div class="sectionhead"><div><h2>Biến động bán kính</h2><p>120 kỳ gần nhất có thể tính được; đường tham chiếu ngẫu nhiên là 25</p></div><span class="tag" id="convChartTag">Cửa sổ 7 kỳ</span></div><div id="convChart" style="width:100%;overflow:hidden"></div></div>
+   <div class="card"><div class="sectionhead"><div><h2>So với mức ngẫu nhiên</h2><p>Đánh giá ngoài mẫu: tâm quá khứ → kết quả kỳ sau</p></div><span class="tag">BACKTEST</span></div>
+    <div class="resultbox"><div class="prizelabel">Bán kính TB</div><div><b id="convMeanRadius">—</b><div class="muted" style="font-size:11px">Mốc tham chiếu: 25</div></div></div>
+    <div class="resultbox"><div class="prizelabel">Trong ±5</div><div><b id="convHit5">—</b><div class="muted" style="font-size:11px">Ngẫu nhiên: 11%</div></div></div>
+    <div class="resultbox"><div class="prizelabel">Trong ±10</div><div><b id="convHit10">—</b><div class="muted" style="font-size:11px">Ngẫu nhiên: 21%</div></div></div>
+    <div class="resultbox"><div class="prizelabel">Tương quan kỳ-kỳ</div><div><b id="convCorr">—</b><div class="muted" style="font-size:11px">Đo độ bền của bán kính qua hai kỳ liên tiếp</div></div></div>
+   </div>
+  </div>
+  <div class="card">
+   <div class="sectionhead"><div><h2>Độ dài các pha co – giãn</h2><p>Phân đoạn dựa trên trung bình trượt 7 kỳ của bán kính ngoài mẫu</p></div><span class="tag">THỐNG KÊ MÔ TẢ</span></div>
+   <div class="grid stats">
+    <div><div class="muted">Số pha nhận diện</div><div class="statnum" id="convPhaseCount">—</div></div>
+    <div><div class="muted">Độ dài pha trung vị</div><div class="statnum" id="convPhaseMedian">—</div></div>
+    <div><div class="muted">Pha hiện tại kéo dài</div><div class="statnum" id="convCurrentPhase">—</div></div>
+    <div><div class="muted">Trạng thái hiện tại</div><div class="statnum" id="convCurrentState" style="font-size:20px">—</div></div>
+   </div>
+   <p class="muted" style="font-size:11px;margin:8px 0 0">Pha co/giãn được nhận diện bằng hướng thay đổi của trung bình trượt, không mặc định rằng các pha sẽ lặp lại đều đặn. Độ dài pha trong quá khứ không tự nó chứng minh khả năng dự báo.</p>
+  </div>
+ </section>
+
  <div class="footer">Nguồn dữ liệu: <a href="https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis" target="_blank" rel="noreferrer" style="color:#7fcbb3">GitHub · vietnam-lottery-xsmb-analysis</a> · Thống kê mô tả lịch sử, không dự báo kết quả.</div>
 </main></div><div class="toast" id="toast"></div>
 <script>
@@ -92,7 +126,7 @@ function render(){
  $('coldNumber').textContent=cold.n;$('coldCount').textContent=cold.gap+' kỳ chưa xuất hiện';$('latestDate').textContent='Ngày '+latest.date;$('latestResults').className='';$('latestResults').innerHTML=renderResults(latest);
  $('frequencyChart').innerHTML=rank.slice(0,10).reverse().map(x=>'<div class="baritem"><b>'+x.v+'</b><div class="bar" style="height:'+Math.max(6,x.v/rank[0].v*100)+'%"></div><small>'+x.n+'</small></div>').join('');
  $('recentRows').innerHTML=draws.slice(0,7).map(d=>'<tr><td>'+escapeHtml(d.date)+'</td><td class="dbtext">'+escapeHtml(dbNum(d))+'</td><td>'+nums(d).map(n=>'<span class="number small">'+n+'</span>').join(' ')+'</td></tr>').join('');
- renderAllRows();renderFreq();renderGan();renderSpecial();
+ renderAllRows();renderFreq();renderGan();renderSpecial();renderConvergence();
 }
 function renderAllRows(){const filter=$('dateFilter').value;const list=draws.filter(d=>!filter||filter===d.date.split('/').reverse().join('-'));$('allRows').innerHTML=list.map(d=>'<tr><td>'+escapeHtml(d.date)+'</td><td class="dbtext">'+escapeHtml(dbNum(d))+'</td><td>'+nums(d).map(n=>'<span class="number small">'+n+'</span>').join(' ')+'</td></tr>').join('')||'<tr><td colspan="3" class="empty">Không tìm thấy kỳ quay phù hợp</td></tr>'}
 function renderFreq(){const n=$('freqRange').value,list=n==='all'?draws:draws.slice(0,+n),f=freqFor(list),max=Math.max(...f);$('freqGrid').innerHTML=f.map((v,i)=>'<div class="freqcell '+(v===max&&v>0?'hot':v===0?'cold':'')+'"><b>'+String(i).padStart(2,'0')+'</b><small>'+v+' lần</small></div>').join('')}
@@ -106,11 +140,72 @@ function renderSpecial(){
  $('dbHistoryRows').innerHTML=draws.slice(0,35).map(d=>'<tr><td>'+escapeHtml(d.date)+'</td><td class="dbtext">'+escapeHtml(dbNum(d))+'</td></tr>').join('');
  $('dbGanRows').innerHTML=coldRows(last).map(x=>'<tr><td><b>'+x.n+'</b></td><td>'+x.gap+'</td><td>'+escapeHtml(x.seen)+'</td></tr>').join('');
 }
+
+function circularDistance(a,b){const d=Math.abs(a-b);return Math.min(d,100-d)}
+function circularCenter(values){
+ let x=0,y=0;
+ values.forEach(v=>{const a=2*Math.PI*(+v)/100;x+=Math.cos(a);y+=Math.sin(a)});
+ if(Math.hypot(x,y)<1e-8)return null;
+ return (Math.round(Math.atan2(y,x)*100/(2*Math.PI))+100)%100;
+}
+function average(values){return values.length?values.reduce((s,v)=>s+v,0)/values.length:0}
+function correlation(a,b){
+ if(a.length!==b.length||a.length<3)return 0;
+ const ma=average(a),mb=average(b);let xy=0,xx=0,yy=0;
+ for(let i=0;i<a.length;i++){const x=a[i]-ma,y=b[i]-mb;xy+=x*y;xx+=x*x;yy+=y*y}
+ return xx&&yy?xy/Math.sqrt(xx*yy):0;
+}
+function renderConvergence(){
+ if(!draws.length)return;
+ const w=+$('convWindow').value||7,asc=draws.slice().reverse(),series=[],centers=[],hit5=[],hit10=[];
+ for(let i=w;i<asc.length;i++){
+  const history=asc.slice(i-w,i).flatMap(d=>nums(d).map(Number));
+  const c=circularCenter(history);if(c===null)continue;
+  const ds=nums(asc[i]).map(n=>circularDistance(+n,c));
+  series.push({date:asc[i].date,radius:average(ds),center:c});
+  centers.push(c);hit5.push(ds.filter(d=>d<=5).length/26);hit10.push(ds.filter(d=>d<=10).length/26);
+ }
+ if(!series.length)return;
+ const latest=series[series.length-1],radii=series.map(x=>x.radius),shifts=[];
+ for(let i=1;i<centers.length;i++)shifts.push(circularDistance(centers[i],centers[i-1]));
+ const meanR=average(radii),corr=correlation(radii.slice(0,-1),radii.slice(1));
+ const smooth=radii.map((_,i)=>i<6?null:average(radii.slice(i-6,i+1))).filter(v=>v!==null);
+ const deltas=[];for(let i=1;i<smooth.length;i++)deltas.push(smooth[i]-smooth[i-1]);
+ const states=deltas.map(v=>v<-.04?'co':v>.04?'gian':'ngang');
+ const phases=[];let state=null,len=0;
+ states.forEach(s=>{if(s!==state){if(state!==null)phases.push({state,len});state=s;len=1}else len++});
+ if(state!==null)phases.push({state,len});
+ const directional=phases.filter(p=>p.state!=='ngang').map(p=>p.len).sort((a,b)=>a-b);
+ const med=directional.length?directional[Math.floor((directional.length-1)/2)]:0;
+ const recentDelta=smooth.length>=14?average(smooth.slice(-7))-average(smooth.slice(-14,-7)):0;
+ const trend=Math.abs(recentDelta)<.04?'Đi ngang':recentDelta<0?'Đang hội tụ':'Đang phân kỳ';
+ const current=phases[phases.length-1]||{state:'ngang',len:0};
+ $('convCenter').textContent=String(latest.center).padStart(2,'0');
+ $('convCenterDate').textContent='Tâm tính từ '+w+' kỳ trước ngày '+latest.date;
+ $('convRadius').textContent=latest.radius.toFixed(2);
+ $('convTrend').textContent=trend;
+ $('convTrendNote').textContent='Chênh lệch TB 7 kỳ: '+(recentDelta>=0?'+':'')+recentDelta.toFixed(3);
+ $('convShift').textContent=average(shifts).toFixed(2);
+ $('convMeanRadius').textContent=meanR.toFixed(3)+' / 25';
+ $('convHit5').textContent=(average(hit5)*100).toFixed(2)+'%';
+ $('convHit10').textContent=(average(hit10)*100).toFixed(2)+'%';
+ $('convCorr').textContent=(corr>=0?'+':'')+corr.toFixed(4);
+ $('convChartTag').textContent='Cửa sổ '+w+' kỳ';
+ $('convPhaseCount').textContent=phases.length.toLocaleString('vi-VN');
+ $('convPhaseMedian').textContent=med?med+' kỳ':'—';
+ $('convCurrentPhase').textContent=current.len+' kỳ';
+ $('convCurrentState').textContent=current.state==='co'?'Co lại':current.state==='gian'?'Giãn ra':'Đi ngang';
+ const points=series.slice(-120),vals=points.map(x=>x.radius),min=Math.min(15,...vals),max=Math.max(30,...vals),width=720,height=210,pad=28;
+ const x=i=>pad+i*(width-2*pad)/Math.max(1,vals.length-1),y=v=>height-pad-(v-min)*(height-2*pad)/(max-min);
+ const poly=vals.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+ const baseline=y(25);
+ $('convChart').innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Biểu đồ bán kính hội tụ phân kỳ" style="width:100%;height:auto"><line x1="'+pad+'" y1="'+baseline+'" x2="'+(width-pad)+'" y2="'+baseline+'" stroke="#e6b85c" stroke-dasharray="6 5" opacity=".8"/><polyline points="'+poly+'" fill="none" stroke="#45d9a4" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="'+pad+'" y="15" fill="#91a3bb" font-size="11">Bán kính</text><text x="'+(width-pad)+'" y="'+(baseline-6)+'" text-anchor="end" fill="#e6b85c" font-size="10">Mốc 25</text><text x="'+pad+'" y="'+(height-5)+'" fill="#91a3bb" font-size="10">'+escapeHtml(points[0].date)+'</text><text x="'+(width-pad)+'" y="'+(height-5)+'" text-anchor="end" fill="#91a3bb" font-size="10">'+escapeHtml(points[points.length-1].date)+'</text></svg>';
+}
 function coldRows(last){return last.map((v,i)=>({n:String(i).padStart(2,'0'),gap:v<0?draws.length:v,seen:v<0?'Chưa xuất hiện':draws[v].date})).sort((a,b)=>b.gap-a.gap)}
 async function loadData(){if(loading)return;loading=true;$('refreshBtn').classList.add('loading');try{const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const csv=await r.text();const parsed=parseCsv(csv);if(!parsed.length)throw Error('CSV không có dữ liệu');draws=parsed;setStatus('Đã tải '+draws.length.toLocaleString('vi-VN')+' kỳ, từ '+draws[draws.length-1].date+' đến '+draws[0].date+'. Lô tô và Đặc biệt được thống kê riêng.');render()}catch(e){setStatus('Không đọc được kho CSV trên GitHub ('+e.message+'). Vui lòng thử làm mới.',false);$('latestResults').textContent='Không có dữ liệu để hiển thị.';toast('Lỗi tải dữ liệu: '+e.message)}finally{loading=false;$('refreshBtn').classList.remove('loading')}}
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
-function go(page){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',special:'Thống kê giải Đặc biệt'})[page]}
-$('refreshBtn').addEventListener('click',loadData);$('dateFilter').addEventListener('change',renderAllRows);$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);
+function go(page){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ'})[page]}
+$('refreshBtn').addEventListener('click',loadData);$('convWindow').addEventListener('change',renderConvergence);$('dateFilter').addEventListener('change',renderAllRows);$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);
 $('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu lịch sử từ GitHub…';loadData();
 </script></body></html>
