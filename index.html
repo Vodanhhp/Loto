@@ -256,7 +256,21 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
    <div class="resultbox"><div class="prizelabel">Độ biến thiên khoảng cách đợt (CV)</div><div><b id="motionCv">—</b><div class="muted" style="font-size:11px">p mô phỏng: <b id="motionCvP">—</b></div></div></div>
   </div>
  </div>
- <div class="motion-note" style="margin-top:16px"><b>Kết luận kiểm định hiện tại:</b> với 2.000 lần hoán vị cặp S–R, chưa phát hiện bằng chứng về chu kỳ ổn định. p tương quan lớn nhất ≈ 0,875; p độ biến thiên khoảng cách giữa các đợt ≈ 0,390. Các mức vận động cao không cho thấy giai đoạn ổn định sau đó khác biệt có ý nghĩa. Không diễn giải các đợt này thành tín hiệu dự báo.</div>
+
+ <div class="card" style="margin-top:16px">
+  <div class="sectionhead"><div><h2>Độ nhạy theo cửa sổ 3–14 kỳ</h2><p>Thay đổi cửa sổ đo, giữ nguyên định nghĩa M = √(ΔS² + ΔR²)</p></div><span class="tag">500 HOÁN VỊ / CỬA SỔ</span></div>
+  <div class="tablewrap"><table class="motion-table"><thead><tr><th>Cửa sổ</th><th>M TB</th><th>P90</th><th>Số đợt</th><th>Gap TB</th><th>CV gap</th><th>p đều đặn</th></tr></thead><tbody>
+   <tr><td>3 kỳ</td><td>4,057</td><td>8,272</td><td>338</td><td>22,57</td><td>0,537</td><td>0,617</td></tr>
+   <tr><td>5 kỳ</td><td>4,080</td><td>8,269</td><td>244</td><td>31,25</td><td>0,416</td><td>0,828</td></tr>
+   <tr><td>7 kỳ</td><td>4,076</td><td>8,197</td><td>200</td><td>38,10</td><td>0,272</td><td>0,060</td></tr>
+   <tr><td>10 kỳ</td><td>4,082</td><td>8,255</td><td>157</td><td>48,41</td><td>0,217</td><td>0,341</td></tr>
+   <tr><td>14 kỳ</td><td>4,081</td><td>8,226</td><td>116</td><td>65,87</td><td>0,166</td><td>0,545</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="font-size:11px;margin-top:10px">Sự kiện được tách nhau tối thiểu 4 lần độ dài cửa sổ. p đều đặn là kiểm định một phía xem khoảng cách giữa các đợt có đều hơn mô phỏng hoán vị cặp S–R hay không. Các p riêng lẻ không vượt kiểm định đa so sánh.</p>
+ </div>
+ <div class="motion-note" style="margin-top:14px"><b>Hiệu ứng sau sự kiện:</b> có một tín hiệu đơn lẻ ở cửa sổ 3 kỳ: M tại +6 kỳ thấp hơn null (p = 0,004). Tuy nhiên, khi hiệu chỉnh đồng thời 20 phép so sánh giữa 5 cửa sổ và 4 mốc sau sự kiện, p toàn cục ≈ 0,030 (500 hoán vị). Đây là dấu hiệu cần tái kiểm định độc lập, không đủ để kết luận có chu kỳ; các cửa sổ khác không cho mẫu nhất quán.</div>
+ <p class="muted" style="font-size:11px;margin-top:10px">Toàn bộ dữ liệu 7.633 kỳ từ 01/10/2005 đến 03/12/2026. Phép kiểm định nhạy cảm dùng 500 hoán vị vì phải lặp lại cả 5 cửa sổ và toàn bộ sự kiện; p toàn cục có độ phân giải hữu hạn. Bảng là kết quả tính toán offline đã lưu, không phải kết quả tính lại ở trình duyệt.</p>
+\n <div class="motion-note" style="margin-top:16px"><b>Kết luận kiểm định hiện tại:</b> với 2.000 lần hoán vị cặp S–R, chưa phát hiện bằng chứng về chu kỳ ổn định. p tương quan lớn nhất ≈ 0,875; p độ biến thiên khoảng cách giữa các đợt ≈ 0,390. Các mức vận động cao không cho thấy giai đoạn ổn định sau đó khác biệt có ý nghĩa. Không diễn giải các đợt này thành tín hiệu dự báo.</div>
  <p class="muted" style="font-size:11px;margin-top:12px">Dữ liệu: 7.633 kỳ, 01/10/2005–03/12/2026. Ngưỡng vận động mạnh: M ≥ 8,272. Khoảng cách tối thiểu 16 kỳ giữa các sự kiện để giảm đếm trùng. Do Δ được tính bằng cửa sổ 3 kỳ chồng lấn, phép kiểm định xáo trộn trực tiếp M không được dùng; thay vào đó hoán vị S và R rồi tính lại M để bảo toàn hiệu ứng chồng lấn.</p>
 </section>
 </main></div><div class="toast" id="toast"></div>
