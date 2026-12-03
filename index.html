@@ -216,6 +216,9 @@ function renderVirtualCenter(){
  const peakList=counts.map((count,i)=>({count,center:i})).filter(x=>x.count>=counts[(x.center+99)%100]&&x.count>=counts[(x.center+1)%100]).sort((a,b)=>b.count-a.count);
  const peaks=[];
  for(const p of peakList){if(peaks.every(q=>circularDistance(q.center,p.center)>10))peaks.push(p);if(peaks.length===2)break}
+ const sorted=history.slice().sort((a,b)=>a-b),gaps=sorted.map((v,i)=>i===sorted.length-1?sorted[0]+100-v:sorted[i+1]-v),largestGap=Math.max(...gaps);
+ const secondRatio=peaks.length>1?peaks[1].count/Math.max(1,peaks[0].count):0;
+ const twoPeak=peaks.length>1&&circularDistance(peaks[0].center,peaks[1].center)>=12&&secondRatio>=.75;
  const significant=rayleighP<.05&&scanP<.05;
  const evidenceP=Math.max(rayleighP,scanP);
  const clarity=significant?Math.max(0,Math.min(1,(.05-evidenceP)/.045)):0;
@@ -228,7 +231,9 @@ function renderVirtualCenter(){
  $('virtualDate').textContent='Cửa sổ '+w+' kỳ gần nhất, đến ngày '+asc[asc.length-1].date+' · '+n+' số G1–G7, không gồm ĐB';
  $('virtualClarity').textContent=(clarity*100).toFixed(1)+'%';
  $('virtualRadius').textContent=radius.toFixed(2);
- $('virtualBand').textContent=peaks.map(p=>String(p.center).padStart(2,'0')+' ('+p.count+')').join(' · ')||'Chưa rõ';\n $('virtualShape').textContent=twoPeak?'Có dáng hai đỉnh':'Chưa rõ hai đỉnh';\n $('virtualGap').textContent='Khoảng trống lớn nhất: '+largestGap+' bước';
+ $('virtualBand').textContent=peaks.map(p=>String(p.center).padStart(2,'0')+' ('+p.count+')').join(' · ')||'Chưa rõ';
+ $('virtualShape').textContent=twoPeak?'Có dáng hai đỉnh':'Chưa rõ hai đỉnh';
+ $('virtualGap').textContent='Khoảng trống lớn nhất: '+largestGap+' bước';
  $('virtualLegend').textContent=significant?'Có tín hiệu cần theo dõi':'Chưa qua kiểm định';
  $('virtualEvidence').textContent='Rayleigh p='+rayleighP.toFixed(3)+' · kiểm tra mật độ 100 tâm, p đã hiệu chỉnh='+scanP.toFixed(3)+' · đỉnh thử: '+(peaks.map(p=>String(p.center).padStart(2,'0')+' ['+p.count+'/'+n+']').join(', ')||'không rõ')+'. Hình thái hai đỉnh: '+(twoPeak?'có, nhưng chưa đủ chứng minh':'chưa rõ')+'. Chỉ làm nét khi cả hai phép kiểm định cùng đạt ngưỡng 0,05.';
  const cells=[];
