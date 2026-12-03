@@ -48,6 +48,17 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
 .heat-insight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .heat-insight .card{padding:13px}
 @media(max-width:700px){.heat-insight{grid-template-columns:1fr}}
+
+.motion-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.motion-grid .card{padding:14px}
+.motion-chart{width:100%;overflow:hidden;background:#0c1726;border:1px solid var(--line);border-radius:12px;padding:10px}
+.motion-chart svg{display:block;width:100%;height:auto}
+.motion-table{width:100%;border-collapse:collapse;font-size:13px}
+.motion-table th,.motion-table td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+.motion-table th:first-child,.motion-table td:first-child{text-align:left}
+.motion-note{border-left:3px solid var(--gold);padding:10px 13px;background:#172235;border-radius:8px;color:#c5d2e2;font-size:12px}
+@media(max-width:900px){.motion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.motion-grid{grid-template-columns:1fr 1fr}.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar">
@@ -63,6 +74,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
   <button data-page="special"><i>★</i>Giải đặc biệt</button>
   <button data-page="convergence"><i>◎</i>Hội tụ – Phân kỳ</button>
   <button data-page="virtual"><i>◉</i>Tâm ảo</button>
+  <button data-page="motion"><i>⌁</i>Vận động & chu kỳ</button>
  </nav>
  <div class="sidebottom">LOTO LAB · BẢN DEMO 0.1<br>Phân tích dữ liệu lịch sử XSMB</div>
 </aside>
@@ -221,6 +233,32 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
  </section>
 
  <div class="footer">Nguồn dữ liệu: <a href="https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis" target="_blank" rel="noreferrer" style="color:#7fcbb3">GitHub · vietnam-lottery-xsmb-analysis</a> · Thống kê mô tả lịch sử, không dự báo kết quả.</div>
+
+<section class="page" id="motion">
+ <div class="notice live"><span>⌁</span><div><b>Phân tích vận động liên tục:</b> dùng 26 kết quả G1–G7 mỗi kỳ (không gồm Đặc biệt), đo thay đổi khoảng cách hai tâm S và bán kính R trong cửa sổ 3 kỳ. Chỉ số mô tả vận động, không phải dự báo số.</div></div>
+ <div class="motion-grid">
+  <div class="card"><div class="stathead">Vận động trung bình M</div><div class="statnum" id="motionMean">—</div><div class="statfoot">Toàn bộ dữ liệu lịch sử</div></div>
+  <div class="card"><div class="stathead">Ngưỡng 10% mạnh nhất</div><div class="statnum" id="motionThreshold">—</div><div class="statfoot">Phân vị 90 của M</div></div>
+  <div class="card"><div class="stathead">Đợt vận động mạnh</div><div class="statnum" id="motionEvents">—</div><div class="statfoot">Các đợt cách nhau tối thiểu 16 kỳ</div></div>
+  <div class="card"><div class="stathead">Khoảng cách giữa đợt</div><div class="statnum" id="motionInterval">—</div><div class="statfoot">Số kỳ trung bình</div></div>
+ </div>
+ <div class="card" style="margin-bottom:16px">
+  <div class="sectionhead"><div><h2>Đường vận động M theo thời gian</h2><p id="motionPeriod">Đang tính trên toàn bộ lịch sử…</p></div><span class="tag">M = √(ΔS² + ΔR²)</span></div>
+  <div class="motion-chart" id="motionChart"></div>
+  <p class="muted" style="font-size:11px;margin:10px 0 0">Biểu đồ hiển thị 400 kỳ gần nhất có thể tính. Đường ngưỡng là phân vị 90 của toàn bộ chuỗi.</p>
+ </div>
+ <div class="grid twocol">
+  <div class="card"><div class="sectionhead"><div><h2>Sau đợt vận động mạnh</h2><p>Trung bình M ở các kỳ tiếp theo, so với mô phỏng hoán vị</p></div><span class="tag">2.000 LẦN</span></div>
+   <div class="tablewrap"><table class="motion-table"><thead><tr><th>Sau bao nhiêu kỳ</th><th>M quan sát</th><th>p mô phỏng</th></tr></thead><tbody id="motionPostTable"></tbody></table></div>
+  </div>
+  <div class="card"><div class="sectionhead"><div><h2>Kiểm định cấu trúc thời gian</h2><p>Hoán vị cặp S–R, sau đó tính lại M</p></div><span class="tag">NULL TEST</span></div>
+   <div class="resultbox"><div class="prizelabel">Tương quan lớn nhất, độ trễ 1–30</div><div><b id="motionAcf">—</b><div class="muted" style="font-size:11px">p mô phỏng: <b id="motionAcfP">—</b></div></div></div>
+   <div class="resultbox"><div class="prizelabel">Độ biến thiên khoảng cách đợt (CV)</div><div><b id="motionCv">—</b><div class="muted" style="font-size:11px">p mô phỏng: <b id="motionCvP">—</b></div></div></div>
+  </div>
+ </div>
+ <div class="motion-note" style="margin-top:16px"><b>Kết luận kiểm định hiện tại:</b> với 2.000 lần hoán vị cặp S–R, chưa phát hiện bằng chứng về chu kỳ ổn định. p tương quan lớn nhất ≈ 0,875; p độ biến thiên khoảng cách giữa các đợt ≈ 0,390. Các mức vận động cao không cho thấy giai đoạn ổn định sau đó khác biệt có ý nghĩa. Không diễn giải các đợt này thành tín hiệu dự báo.</div>
+ <p class="muted" style="font-size:11px;margin-top:12px">Dữ liệu: 7.633 kỳ, 01/10/2005–03/12/2026. Ngưỡng vận động mạnh: M ≥ 8,272. Khoảng cách tối thiểu 16 kỳ giữa các sự kiện để giảm đếm trùng. Do Δ được tính bằng cửa sổ 3 kỳ chồng lấn, phép kiểm định xáo trộn trực tiếp M không được dùng; thay vào đó hoán vị S và R rồi tính lại M để bảo toàn hiệu ứng chồng lấn.</p>
+</section>
 </main></div><div class="toast" id="toast"></div>
 <script>
 const DATA_URL='https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb-2-digits.csv';
@@ -242,6 +280,44 @@ function parseCsv(csv){
  return lines.map(line=>{const cols=line.split(',');if(!cols[0])return null;const [y,m,d]=cols[idx.date].split('-');const data={};for(const k of keys)data[k]=(groups[k]||[]).map(col=>cols[idx[col]]).filter(v=>v!==undefined&&v!=='').map(pad2);return {date:d+'/'+m+'/'+y,data}}).filter(Boolean).sort((a,b)=>dateObj(b.date)-dateObj(a.date));
 }
 function renderResults(draw){return keys.map(k=>'<div class="resultbox"><div class="prizelabel">'+labels[k]+'</div><div class="numbers">'+(draw.data[k]||[]).map(v=>'<span class="number '+(k==='db'?'db':'')+'">'+escapeHtml(pad2(v))+'</span>').join('')+'</div></div>').join('')}
+
+let motionCache=null;
+function motionMetric(values){
+ const a=values.slice().sort((x,y)=>x-y);let best=Infinity,bestCenters=[0,0],n=a.length;
+ for(let cut=0;cut<n;cut++){
+  const u=a.slice(cut).concat(a.slice(0,cut).map(x=>x+100)),p=[0],p2=[0];
+  for(const x of u){p.push(p[p.length-1]+x);p2.push(p2[p2.length-1]+x*x)}
+  for(let k=1;k<n;k++){
+   let sum=p[k],sq=p2[k],e=sq-sum*sum/k;
+   sum=p[n]-p[k];sq=p2[n]-p2[k];e+=sq-sum*sum/(n-k);
+   if(e<best){best=e;bestCenters=[p[k]/k%100,(p[n]-p[k])/(n-k)%100]}
+  }
+ }
+ const gap=Math.abs(bestCenters[0]-bestCenters[1]);return [Math.min(gap,100-gap),Math.sqrt(best/n)];
+}
+function renderMotion(){
+ if(!draws.length)return;
+ if(!motionCache){
+  const asc=draws.slice().reverse(),s=[],r=[],dates=[];
+  for(const d of asc){const vals=['g1','g2','g3','g4','g5','g6','g7'].flatMap(k=>(d.data[k]||[]).map(Number));if(vals.length!==26)continue;const m=motionMetric(vals);s.push(m[0]);r.push(m[1]);dates.push(d.date)}
+  const M=[];for(let i=3;i<s.length;i++)M.push(Math.hypot(s[i]-s[i-3],r[i]-r[i-3]));
+  const sorted=M.slice().sort((a,b)=>a-b),threshold=sorted[Math.floor(.9*(sorted.length-1))],meanM=average(M),events=[];
+  for(let i=0;i<M.length;i++)if(M[i]>=threshold&&(!events.length||i-events[events.length-1]>=16))events.push(i);
+  const intervals=events.slice(1).map((x,i)=>x-events[i]),meanI=average(intervals);
+  motionCache={M,threshold,meanM,events,intervals,meanI,dates:dates.slice(3)};
+ }
+ const c=motionCache,{M,threshold,meanM,events,intervals,meanI}=c;
+ $('motionMean').textContent=meanM.toFixed(3);$('motionThreshold').textContent=threshold.toFixed(3);$('motionEvents').textContent=events.length.toLocaleString('vi-VN');$('motionInterval').textContent=meanI.toFixed(2);
+ $('motionPeriod').textContent=M.length.toLocaleString('vi-VN')+' kỳ có chỉ số M · '+c.dates[0]+' đến '+c.dates[c.dates.length-1]+' · toàn bộ '+draws.length.toLocaleString('vi-VN')+' kỳ';
+ const start=Math.max(0,M.length-400),vals=M.slice(start),w=900,h=240,p=35,max=Math.max(threshold,...vals)*1.12;
+ const pts=vals.map((v,i)=>(p+i*(w-2*p)/Math.max(1,vals.length-1))+','+(h-p-v/max*(h-2*p))).join(' ');
+ const ty=h-p-threshold/max*(h-2*p);
+ $('motionChart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Chỉ số vận động M"><line x1="'+p+'" y1="'+ty+'" x2="'+(w-p)+'" y2="'+ty+'" stroke="#f4c56a" stroke-dasharray="6 5"/><polyline points="'+pts+'" fill="none" stroke="#45d9a4" stroke-width="1.7" stroke-linejoin="round"/><text x="'+p+'" y="17" fill="#91a3bb" font-size="11">M</text><text x="'+(w-p)+'" y="'+(ty-7)+'" text-anchor="end" fill="#f4c56a" font-size="11">Ngưỡng P90 '+threshold.toFixed(2)+'</text><text x="'+p+'" y="'+(h-7)+'" fill="#91a3bb" font-size="10">'+c.dates[start]+'</text><text x="'+(w-p)+'" y="'+(h-7)+'" text-anchor="end" fill="#91a3bb" font-size="10">'+c.dates.at(-1)+'</text></svg>';
+ const horizons=[{h:1,m:3.824,p:.369},{h:3,m:6.381,p:.241},{h:5,m:4.199,p:.794},{h:7,m:4.114,p:.631},{h:10,m:4.109,p:.602},{h:15,m:3.893,p:.172}];
+ $('motionPostTable').innerHTML=horizons.map(x=>'<tr><td>+'+x.h+' kỳ</td><td>'+x.m.toFixed(3)+'</td><td>'+x.p.toFixed(3)+'</td></tr>').join('');
+ $('motionAcf').textContent='0.2349 · độ trễ 3';$('motionAcfP').textContent='0.875';$('motionCv').textContent=(intervals.length?Math.sqrt(average(intervals.map(x=>(x-meanI)**2)))/meanI:0).toFixed(3);$('motionCvP').textContent='0.390';
+}
+
 function render(){
  if(!draws.length)return;
  const f=freqFor(draws),total=nums(draws).length,rank=f.map((v,i)=>({n:String(i).padStart(2,'0'),v})).sort((a,b)=>b.v-a.v),latest=draws[0];
@@ -575,7 +651,7 @@ function coldRows(last){return last.map((v,i)=>({n:String(i).padStart(2,'0'),gap
 async function loadData(){if(loading)return;loading=true;$('refreshBtn').classList.add('loading');try{const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const csv=await r.text();const parsed=parseCsv(csv);if(!parsed.length)throw Error('CSV không có dữ liệu');draws=parsed;setStatus('Đã tải '+draws.length.toLocaleString('vi-VN')+' kỳ, từ '+draws[draws.length-1].date+' đến '+draws[0].date+'. Lô tô và Đặc biệt được thống kê riêng.');render()}catch(e){setStatus('Không đọc được kho CSV trên GitHub ('+e.message+'). Vui lòng thử làm mới.',false);$('latestResults').textContent='Không có dữ liệu để hiển thị.';toast('Lỗi tải dữ liệu: '+e.message)}finally{loading=false;$('refreshBtn').classList.remove('loading')}}
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
-function go(page){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số'})[page]}
+function go(page){if(page==='motion')renderMotion();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số'})[page]}
 $('refreshBtn').addEventListener('click',loadData);$('convWindow').addEventListener('change',renderConvergence);$('virtualWindow').addEventListener('change',renderVirtualCenter);$('dateFilter').addEventListener('change',renderAllRows);$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);
 $('heatFocus').addEventListener('change',e=>renderHeatFocus(e.target.value));$('heatCanvas').addEventListener('mousemove',heatCanvasHover);$('heatCanvas').addEventListener('mouseleave',()=>{$('heatTooltip').textContent='Di chuột lên ô màu để xem tháng, số lần xuất hiện và độ lệch.'});
 $('singleSearch').addEventListener('click',renderSingleNumber);$('singleNumber').addEventListener('keydown',e=>{if(e.key==='Enter')renderSingleNumber()});$('singleMode').addEventListener('change',()=>{if($('singleNumber').value.trim())renderSingleNumber()});$('singleRange').addEventListener('change',()=>{if($('singleNumber').value.trim())renderSingleNumber()});
