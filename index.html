@@ -19,6 +19,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
   <button data-page="results"><i>▤</i>Sổ kết quả</button>
   <button data-page="frequency"><i>▦</i>Tần suất 00–99</button>
   <button data-page="gan"><i>◷</i>Lô gan</button>
+  <button data-page="special"><i>★</i>Giải đặc biệt</button>
  </nav>
  <div class="sidebottom">LOTO LAB · BẢN DEMO 0.1<br>Phân tích dữ liệu lịch sử XSMB</div>
 </aside>
@@ -39,7 +40,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
   <div class="card"><div class="sectionhead"><div><h2>Lịch sử gần đây</h2><p>Kết quả giải đặc biệt và loto 2 số cuối</p></div><button class="btn" data-goto="results">Xem tất cả →</button></div><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Giải đặc biệt</th><th>Giải nhất</th><th>Loto cuối ngày</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
  </section>
  <section class="page" id="results">
-  <div class="card"><div class="sectionhead"><div><h2>Sổ kết quả xổ số miền Bắc</h2><p>Lọc theo ngày, tìm kiếm và tải thêm lịch sử cũ</p></div><div class="filters"><input id="dateFilter" type="date" aria-label="Lọc ngày"><button class="btn" id="clearDate">Xóa lọc</button></div></div><div class="tablewrap"><table><thead><tr><th>Ngày quay</th><th>ĐB</th><th>G1</th><th>G2</th><th>G3</th><th>G4–G7</th></tr></thead><tbody id="allRows"></tbody></table></div><div style="display:flex;justify-content:center;padding-top:18px"><button class="btn primary" id="loadMore">↓ Tải thêm kỳ cũ</button></div></div>
+  <div class="card"><div class="sectionhead"><div><h2>Sổ kết quả xổ số miền Bắc</h2><p>Lọc theo ngày, tìm kiếm và tải thêm lịch sử cũ</p></div><div class="filters"><input id="dateFilter" type="date" aria-label="Lọc ngày"><button class="btn" id="clearDate">Xóa lọc</button></div></div><div class="tablewrap"><table><thead><tr><th>Ngày quay</th><th>ĐB (2 số cuối)</th><th>27 số cuối trong ngày</th></tr></thead><tbody id="allRows"></tbody></table></div><div style="display:flex;justify-content:center;padding-top:18px"><span class="tag">Đã tải toàn bộ dữ liệu có trong kho GitHub</span></div></div>
  </section>
  <section class="page" id="frequency">
   <div class="card"><div class="sectionhead"><div><h2>Bảng tần suất 00–99</h2><p>Đếm số lần xuất hiện của 2 số cuối trong toàn bộ giải</p></div><div class="filters"><select id="freqRange"><option value="all">Toàn bộ dữ liệu</option><option value="7">7 kỳ gần nhất</option><option value="30">30 kỳ gần nhất</option><option value="60">60 kỳ gần nhất</option></select></div></div><div class="freqgrid" id="freqGrid"></div></div>
@@ -47,34 +48,69 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
  <section class="page" id="gan">
   <div class="card"><div class="sectionhead"><div><h2>Bảng lô gan</h2><p>Số kỳ kể từ lần xuất hiện gần nhất — không phải dự đoán</p></div><span class="tag">00–99</span></div><div class="tablewrap"><table><thead><tr><th>Con số</th><th>Số kỳ gan</th><th>Lần xuất hiện gần nhất</th><th>Trạng thái</th></tr></thead><tbody id="ganRows"></tbody></table></div></div>
  </section>
- <div class="footer">Nguồn dữ liệu khi kết nối: <a href="https://www.xosovnm.net/" target="_blank" rel="noreferrer" style="color:#7fcbb3">Xổ Số VN API</a> · Số liệu thống kê chỉ mô tả lịch sử, không dự báo kết quả.</div>
+ <section class="page" id="special">
+  <div class="grid stats">
+   <div class="card"><div class="stathead">Số kỳ ĐB đã thống kê <span class="staticon">★</span></div><div class="statnum" id="dbDrawCount">—</div><div class="statfoot">Chỉ giải Đặc biệt</div></div>
+   <div class="card"><div class="stathead">ĐB xuất hiện nhiều nhất <span class="staticon">↗</span></div><div class="statnum" id="dbHotNumber">—</div><div class="statfoot" id="dbHotCount">Tần suất cao nhất</div></div>
+   <div class="card"><div class="stathead">ĐB gan dài nhất <span class="staticon">◷</span></div><div class="statnum" id="dbColdNumber">—</div><div class="statfoot" id="dbColdCount">Chưa xuất hiện gần đây</div></div>
+   <div class="card"><div class="stathead">Ngày ĐB gần nhất <span class="staticon">▤</span></div><div class="statnum" id="dbLatestDate" style="font-size:19px">—</div><div class="statfoot" id="dbLatestValue">Hai số cuối giải ĐB</div></div>
+  </div>
+  <div class="grid twocol">
+   <div class="card"><div class="sectionhead"><div><h2>Tần suất 2 số cuối ĐB</h2><p>Chỉ tính giải Đặc biệt, tách biệt với lô tô</p></div><span class="tag">00–99</span></div><div class="freqgrid" id="dbFreqGrid"></div></div>
+   <div class="card"><div class="sectionhead"><div><h2>Lịch sử giải Đặc biệt</h2><p>Hai số cuối theo ngày quay</p></div><span class="tag">XSMB</span></div><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>2 số cuối ĐB</th></tr></thead><tbody id="dbHistoryRows"></tbody></table></div></div>
+  </div>
+  <div class="card"><div class="sectionhead"><div><h2>Bảng gan Đặc biệt</h2><p>Số kỳ kể từ lần xuất hiện gần nhất trong giải ĐB</p></div></div><div class="tablewrap"><table><thead><tr><th>Số</th><th>Số kỳ gan</th><th>Lần xuất hiện gần nhất</th></tr></thead><tbody id="dbGanRows"></tbody></table></div></div>
+ </section>
+ <div class="footer">Nguồn dữ liệu: <a href="https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis" target="_blank" rel="noreferrer" style="color:#7fcbb3">GitHub · vietnam-lottery-xsmb-analysis</a> · Thống kê mô tả lịch sử, không dự báo kết quả.</div>
 </main></div><div class="toast" id="toast"></div>
 <script>
-const API='https://api.xosovnm.net/api/lottery/region/mien-bac';
-let draws=[],demoMode=true,loading=false;
+const DATA_URL='https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb-2-digits.csv';
+let draws=[],loading=false;
 const $=id=>document.getElementById(id);
-const prizeKeys=['db','g1','g2','g3','g4','g5','g6','g7'];
-const demoDraws=Array.from({length:30},(_,i)=>{const d=new Date();d.setDate(d.getDate()-i);const pad=n=>String(n).padStart(2,'0');const date=pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();const seed=(i*7919+20261);const make=(n,len)=>Array.from({length:n},(_,j)=>String((seed*(j+3)*17+j*431+i*23)%Math.pow(10,len)).padStart(len,'0'));return {date,data:{db:make(1,5),g1:make(1,5),g2:make(2,5),g3:make(6,5),g4:make(4,4),g5:make(6,4),g6:make(3,3),g7:make(4,2)}}});
+const keys=['db','g1','g2','g3','g4','g5','g6','g7'];
+const labels={db:'Đặc biệt',g1:'Giải nhất',g2:'Giải nhì',g3:'Giải ba',g4:'Giải tư',g5:'Giải năm',g6:'Giải sáu',g7:'Giải bảy'};
+const pad2=v=>String(v??'').trim().padStart(2,'0').slice(-2);
 function dateObj(s){const [d,m,y]=String(s||'').split('/');return new Date(+y,+m-1,+d)}
-function fmtDate(s){return String(s||'').replaceAll('/','-')}
-function nums(draw){return prizeKeys.flatMap(k=>(draw.data?.[k]||[]).map(v=>String(v).slice(-2).padStart(2,'0')))}
-function freqFor(list){const f=Array(100).fill(0);list.forEach(d=>nums(d).forEach(n=>f[+n]++));return f}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function setNotice(isDemo,msg){demoMode=isDemo;$('notice').className='notice'+(isDemo?'':' live');$('notice').innerHTML='<span>'+(isDemo?'ⓘ':'✓')+'</span><div><b>'+(isDemo?'Chế độ xem trước:':'Đã kết nối dữ liệu:')+'</b> '+msg+'</div>';$('statusText').textContent=isDemo?'Dữ liệu minh họa':'API trực tuyến';$('statusDot').style.background=isDemo?'#e7b85d':'#38d39f'}
-function renderResults(draw){const d=draw.data||{};const labels=[['Đặc biệt','db'],['Giải nhất','g1'],['Giải nhì','g2'],['Giải ba','g3'],['Giải tư','g4'],['Giải năm','g5'],['Giải sáu','g6'],['Giải bảy','g7']];return labels.map(([label,k])=>'<div class="resultbox"><div class="prizelabel">'+label+'</div><div class="numbers">'+(d[k]||[]).map(v=>'<span class="number '+(k==='db'?'db':'')+'">'+escapeHtml(v)+'</span>').join('')+'</div></div>').join('')}
-function render(){if(!draws.length)return;const f=freqFor(draws),total=nums(draws).length,rank=f.map((v,i)=>({n:String(i).padStart(2,'0'),v})).sort((a,b)=>b.v-a.v),latest=draws[0];$('drawCount').textContent=draws.length.toLocaleString('vi-VN');$('lotoCount').textContent=total.toLocaleString('vi-VN');$('hotNumber').textContent=rank[0].n;$('hotCount').textContent=rank[0].v+' lần xuất hiện';const lastSeen=Array(100).fill(-1);draws.forEach((d,i)=>nums(d).forEach(n=>{if(lastSeen[+n]===-1)lastSeen[+n]=i}));const cold=lastSeen.map((v,i)=>({n:String(i).padStart(2,'0'),gap:v===-1?draws.length:v})).sort((a,b)=>b.gap-a.gap)[0];$('coldNumber').textContent=cold.n;$('coldCount').textContent=cold.gap+' kỳ chưa xuất hiện';$('latestDate').textContent='Ngày '+latest.date;$('latestResults').className='';$('latestResults').innerHTML=renderResults(latest);
-$('frequencyChart').innerHTML=rank.slice(0,10).reverse().map(x=>'<div class="baritem"><b>'+x.v+'</b><div class="bar" style="height:'+Math.max(6,x.v/rank[0].v*100)+'%"></div><small>'+x.n+'</small></div>').join('');
-$('recentRows').innerHTML=draws.slice(0,7).map(d=>'<tr><td>'+escapeHtml(d.date)+'</td><td class="dbtext">'+escapeHtml((d.data.db||[])[0]||'—')+'</td><td>'+escapeHtml((d.data.g1||[])[0]||'—')+'</td><td>'+nums(d).slice(-8).map(n=>'<span class="number small">'+n+'</span>').join(' ')+'</td></tr>').join('');
-renderAllRows();renderFreq();renderGan()}
-function renderAllRows(){const filter=$('dateFilter').value;const list=draws.filter(d=>!filter||filter===d.date.split('/').reverse().join('-'));$('allRows').innerHTML=list.map(d=>'<tr><td>'+escapeHtml(d.date)+'</td><td class="dbtext">'+escapeHtml((d.data.db||[]).join(', ')||'—')+'</td><td>'+escapeHtml((d.data.g1||[]).join(', ')||'—')+'</td><td>'+escapeHtml((d.data.g2||[]).join(', ')||'—')+'</td><td>'+escapeHtml((d.data.g3||[]).join(', ')||'—')+'</td><td>'+['g4','g5','g6','g7'].map(k=>(d.data[k]||[]).join(', ')).join(' · ')+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">Không tìm thấy kỳ quay phù hợp</td></tr>'}
+function nums(draw){return keys.flatMap(k=>(draw.data?.[k]||[]).map(pad2))}
+function dbNum(draw){return pad2((draw.data?.db||[])[0]??'')}
+function freqFor(list,selector=nums){const f=Array(100).fill(0);list.forEach(d=>selector(d).forEach(n=>f[+n]++));return f}
+function setStatus(msg,live=true){$('notice').className='notice'+(live?' live':'');$('notice').innerHTML='<span>'+(live?'✓':'ⓘ')+'</span><div><b>'+(live?'Đã tải dữ liệu GitHub:':'Chưa tải được dữ liệu:')+'</b> '+msg+'</div>';$('statusText').textContent=live?'Kho GitHub':'Lỗi dữ liệu';$('statusDot').style.background=live?'#38d39f':'#e7b85d'}
+function parseCsv(csv){
+ const lines=csv.trim().split(/\r?\n/),head=lines.shift().split(',');
+ const groups={db:['special'],g1:['prize1'],g2:['prize2_1','prize2_2'],g3:Array.from({length:6},(_,i)=>'prize3_'+(i+1)),g4:Array.from({length:4},(_,i)=>'prize4_'+(i+1)),g5:Array.from({length:6},(_,i)=>'prize5_'+(i+1)),g6:Array.from({length:3},(_,i)=>'prize6_'+(i+1)),g7:Array.from({length:4},(_,i)=>'prize7_'+(i+1))};
+ const idx=Object.fromEntries(head.map((h,i)=>[h,i]));
+ return lines.map(line=>{const cols=line.split(',');if(!cols[0])return null;const [y,m,d]=cols[idx.date].split('-');const data={};for(const k of keys)data[k]=(groups[k]||[]).map(col=>cols[idx[col]]).filter(v=>v!==undefined&&v!=='').map(pad2);return {date:d+'/'+m+'/'+y,data}}).filter(Boolean).sort((a,b)=>dateObj(b.date)-dateObj(a.date));
+}
+function renderResults(draw){return keys.map(k=>'<div class="resultbox"><div class="prizelabel">'+labels[k]+'</div><div class="numbers">'+(draw.data[k]||[]).map(v=>'<span class="number '+(k==='db'?'db':'')+'">'+escapeHtml(pad2(v))+'</span>').join('')+'</div></div>').join('')}
+function render(){
+ if(!draws.length)return;
+ const f=freqFor(draws),total=nums(draws).length,rank=f.map((v,i)=>({n:String(i).padStart(2,'0'),v})).sort((a,b)=>b.v-a.v),latest=draws[0];
+ $('drawCount').textContent=draws.length.toLocaleString('vi-VN');$('lotoCount').textContent=total.toLocaleString('vi-VN');$('hotNumber').textContent=rank[0].n;$('hotCount').textContent=rank[0].v+' lần xuất hiện';
+ const lastSeen=Array(100).fill(-1);draws.forEach((d,i)=>nums(d).forEach(n=>{if(lastSeen[+n]===-1)lastSeen[+n]=i}));
+ const cold=lastSeen.map((v,i)=>({n:String(i).padStart(2,'0'),gap:v===-1?draws.length:v})).sort((a,b)=>b.gap-a.gap)[0];
+ $('coldNumber').textContent=cold.n;$('coldCount').textContent=cold.gap+' kỳ chưa xuất hiện';$('latestDate').textContent='Ngày '+latest.date;$('latestResults').className='';$('latestResults').innerHTML=renderResults(latest);
+ $('frequencyChart').innerHTML=rank.slice(0,10).reverse().map(x=>'<div class="baritem"><b>'+x.v+'</b><div class="bar" style="height:'+Math.max(6,x.v/rank[0].v*100)+'%"></div><small>'+x.n+'</small></div>').join('');
+ $('recentRows').innerHTML=draws.slice(0,7).map(d=>'<tr><td>'+escapeHtml(d.date)+'</td><td class="dbtext">'+escapeHtml(dbNum(d))+'</td><td>'+nums(d).map(n=>'<span class="number small">'+n+'</span>').join(' ')+'</td></tr>').join('');
+ renderAllRows();renderFreq();renderGan();renderSpecial();
+}
+function renderAllRows(){const filter=$('dateFilter').value;const list=draws.filter(d=>!filter||filter===d.date.split('/').reverse().join('-'));$('allRows').innerHTML=list.map(d=>'<tr><td>'+escapeHtml(d.date)+'</td><td class="dbtext">'+escapeHtml(dbNum(d))+'</td><td>'+nums(d).map(n=>'<span class="number small">'+n+'</span>').join(' ')+'</td></tr>').join('')||'<tr><td colspan="3" class="empty">Không tìm thấy kỳ quay phù hợp</td></tr>'}
 function renderFreq(){const n=$('freqRange').value,list=n==='all'?draws:draws.slice(0,+n),f=freqFor(list),max=Math.max(...f);$('freqGrid').innerHTML=f.map((v,i)=>'<div class="freqcell '+(v===max&&v>0?'hot':v===0?'cold':'')+'"><b>'+String(i).padStart(2,'0')+'</b><small>'+v+' lần</small></div>').join('')}
 function renderGan(){const f=Array(100).fill(-1);draws.forEach((d,i)=>nums(d).forEach(n=>{if(f[+n]===-1)f[+n]=i}));$('ganRows').innerHTML=f.map((v,i)=>({n:String(i).padStart(2,'0'),gap:v<0?draws.length:v,seen:v<0?'Chưa có trong dữ liệu':draws[v].date})).sort((a,b)=>b.gap-a.gap).map(x=>'<tr><td><b>'+x.n+'</b></td><td>'+x.gap+'</td><td>'+escapeHtml(x.seen)+'</td><td><span class="tag">'+(x.gap>=10?'Gan dài':x.gap>=4?'Đang gan':'Vừa xuất hiện')+'</span></td></tr>').join('')}
-function normalize(payload){const arr=payload?.data||[];return arr.filter(x=>x?.date&&x?.data).map(x=>({date:x.date,data:Object.fromEntries(prizeKeys.map(k=>[k,Array.isArray(x.data[k])?x.data[k].map(String):[]]))})).sort((a,b)=>dateObj(b.date)-dateObj(a.date))}
-async function loadLatest(){if(loading)return;loading=true;$('refreshBtn').classList.add('loading');try{const r=await fetch(API+'?limit=30',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();const real=normalize(j);if(!real.length)throw Error('API chưa trả dữ liệu');draws=real;setNotice(false,'Dữ liệu lấy trực tiếp từ API Xổ Số VN.');render()}catch(e){if(!draws.length){draws=demoDraws;setNotice(true,'Không lấy được API lúc này; đang dùng số giả lập để bạn thử giao diện.');render()}toast('Chưa kết nối được API: '+e.message)}finally{loading=false;$('refreshBtn').classList.remove('loading')}}
-async function loadOlder(){if(loading||!draws.length)return;loading=true;const btn=$('loadMore');btn.disabled=true;btn.textContent='Đang tải…';try{const before=draws[draws.length-1].date;const url=API+'/load-more?beforeDate='+encodeURIComponent(before)+'&limit=31';const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();const old=normalize(j);const known=new Set(draws.map(d=>d.date));const fresh=old.filter(d=>!known.has(d.date));if(!fresh.length){toast('Không có kỳ cũ hơn từ nguồn dữ liệu.');}else{draws=[...draws,...fresh].sort((a,b)=>dateObj(b.date)-dateObj(a.date));setNotice(false,'Đã tải '+draws.length+' kỳ từ API.');render();toast('Đã tải thêm '+fresh.length+' kỳ.')}}catch(e){toast('Tải lịch sử chưa thành công: '+e.message)}finally{loading=false;btn.disabled=false;btn.textContent='↓ Tải thêm kỳ cũ'}}
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>$('toast').style.display='none',3200)}
+function renderSpecial(){
+ const dbf=freqFor(draws,d=>[dbNum(d)]),rank=dbf.map((v,i)=>({n:String(i).padStart(2,'0'),v})).sort((a,b)=>b.v-a.v);
+ const last=Array(100).fill(-1);draws.forEach((d,i)=>{const n=+dbNum(d);if(last[n]===-1)last[n]=i});
+ const cold=last.map((v,i)=>({n:String(i).padStart(2,'0'),gap:v<0?draws.length:v,seen:v<0?'Chưa xuất hiện':draws[v].date})).sort((a,b)=>b.gap-a.gap)[0];
+ $('dbDrawCount').textContent=draws.length.toLocaleString('vi-VN');$('dbHotNumber').textContent=rank[0].n;$('dbHotCount').textContent=rank[0].v+' lần về ĐB';$('dbColdNumber').textContent=cold.n;$('dbColdCount').textContent=cold.gap+' kỳ chưa về ĐB';$('dbLatestDate').textContent=draws[0].date;$('dbLatestValue').textContent='ĐB: '+dbNum(draws[0]);
+ const max=Math.max(...dbf);$('dbFreqGrid').innerHTML=dbf.map((v,i)=>'<div class="freqcell '+(v===max&&v>0?'hot':v===0?'cold':'')+'"><b>'+String(i).padStart(2,'0')+'</b><small>'+v+' lần</small></div>').join('');
+ $('dbHistoryRows').innerHTML=draws.slice(0,35).map(d=>'<tr><td>'+escapeHtml(d.date)+'</td><td class="dbtext">'+escapeHtml(dbNum(d))+'</td></tr>').join('');
+ $('dbGanRows').innerHTML=coldRows(last).map(x=>'<tr><td><b>'+x.n+'</b></td><td>'+x.gap+'</td><td>'+escapeHtml(x.seen)+'</td></tr>').join('');
+}
+function coldRows(last){return last.map((v,i)=>({n:String(i).padStart(2,'0'),gap:v<0?draws.length:v,seen:v<0?'Chưa xuất hiện':draws[v].date})).sort((a,b)=>b.gap-a.gap)}
+async function loadData(){if(loading)return;loading=true;$('refreshBtn').classList.add('loading');try{const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const csv=await r.text();const parsed=parseCsv(csv);if(!parsed.length)throw Error('CSV không có dữ liệu');draws=parsed;setStatus('Đã tải '+draws.length.toLocaleString('vi-VN')+' kỳ, từ '+draws[draws.length-1].date+' đến '+draws[0].date+'. Lô tô và Đặc biệt được thống kê riêng.');render()}catch(e){setStatus('Không đọc được kho CSV trên GitHub ('+e.message+'). Vui lòng thử làm mới.',false);$('latestResults').textContent='Không có dữ liệu để hiển thị.';toast('Lỗi tải dữ liệu: '+e.message)}finally{loading=false;$('refreshBtn').classList.remove('loading')}}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
-function go(page){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả',frequency:'Tần suất 00–99',gan:'Thống kê lô gan'})[page]}
-$('refreshBtn').addEventListener('click',loadLatest);$('loadMore').addEventListener('click',loadOlder);$('dateFilter').addEventListener('change',renderAllRows);$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);
-draws=demoDraws;setNotice(true,'Đang khởi tạo dữ liệu. Số hiển thị chỉ là dữ liệu minh họa, không dùng để dò thưởng.');render();loadLatest();
+function go(page){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',special:'Thống kê giải Đặc biệt'})[page]}
+$('refreshBtn').addEventListener('click',loadData);$('dateFilter').addEventListener('change',renderAllRows);$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);
+$('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu lịch sử từ GitHub…';loadData();
 </script></body></html>
