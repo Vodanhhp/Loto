@@ -75,6 +75,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
   <button data-page="convergence"><i>◎</i>Hội tụ – Phân kỳ</button>
   <button data-page="virtual"><i>◉</i>Tâm ảo</button>
   <button data-page="motion"><i>⌁</i>Vận động & chu kỳ</button>
+  <button data-page="research"><i>▣</i>Nhật ký nghiên cứu</button>
  </nav>
  <div class="sidebottom">LOTO LAB · BẢN DEMO 0.1<br>Phân tích dữ liệu lịch sử XSMB</div>
 </aside>
@@ -288,6 +289,47 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
  <p class="muted" style="font-size:11px;margin-top:12px">Dữ liệu: 7.633 kỳ, 01/10/2005–03/12/2026. Ngưỡng vận động mạnh: M ≥ 8,272. Khoảng cách tối thiểu 16 kỳ giữa các sự kiện để giảm đếm trùng. Do Δ được tính bằng cửa sổ 3 kỳ chồng lấn, phép kiểm định xáo trộn trực tiếp M không được dùng; thay vào đó hoán vị S và R rồi tính lại M để bảo toàn hiệu ứng chồng lấn.</p>
 </section>
 </main></div><div class="toast" id="toast"></div>
+
+ <section class="page" id="research">
+  <div class="notice live"><span>▣</span><div><b>Sổ nghiên cứu LotoLab:</b> ghi lại giả thuyết, phương pháp, kết quả kiểm định và quyết định nghiên cứu. Đây là hồ sơ nghiên cứu mô tả, không phải công cụ bảo đảm dự đoán.</div></div>
+  <div class="grid stats">
+   <div class="card"><div class="stathead">Phạm vi dữ liệu <span class="staticon">▤</span></div><div class="statnum">7.633</div><div class="statfoot">Kỳ XSMB · 01/10/2005–03/12/2026 theo bản dữ liệu đã kiểm tra</div></div>
+   <div class="card"><div class="stathead">Số quan sát mỗi kỳ <span class="staticon">#</span></div><div class="statnum">26</div><div class="statfoot">G1–G7 · không gồm giải Đặc biệt</div></div>
+   <div class="card"><div class="stathead">Miền phân tích <span class="staticon">◎</span></div><div class="statnum">00–99</div><div class="statfoot">Vòng tròn 100 vị trí</div></div>
+   <div class="card"><div class="stathead">Trạng thái dự báo <span class="staticon">⚑</span></div><div class="statnum">Chưa xác nhận</div><div class="statfoot">Chưa có lợi thế dự báo ổn định được kiểm chứng</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Nguyên tắc nghiên cứu</h2><p>Tiêu chuẩn áp dụng cho mọi thử nghiệm tiếp theo</p></div><span class="tag">QUY TRÌNH</span></div>
+   <div class="grid twocol">
+    <div><b>1. Tách mô tả và dự báo</b><p class="muted">Một hiện tượng nhìn thấy trong dữ liệu quá khứ chưa phải tín hiệu dự báo. Mọi tuyên bố dự báo phải được đánh giá trên kỳ tương lai chưa dùng để xây dựng giả thuyết.</p><b>2. Có đối chứng ngẫu nhiên</b><p class="muted">So sánh với mô phỏng phù hợp, giữ nguyên cấu trúc thời gian khi cần; hiệu chỉnh khi thử nhiều ngưỡng, cửa sổ hoặc thời điểm.</p></div>
+    <div><b>3. Chia tập theo thời gian</b><p class="muted">Không xáo trộn train/test ngẫu nhiên. Chốt phương pháp trên giai đoạn cũ, kiểm định độc lập trên giai đoạn mới.</p><b>4. Công khai giới hạn</b><p class="muted">Ghi rõ số mẫu, ngưỡng, cách chọn sự kiện, dữ liệu thiếu và kiểm định chưa hoàn tất. Không biến tương quan thành quan hệ nhân quả.</p></div>
+   </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Nhật ký các hướng nghiên cứu đã thực hiện</h2><p>Kết quả được giữ lại để tránh lặp lại thử nghiệm và tránh diễn giải quá mức</p></div><span class="tag">HỒ SƠ</span></div>
+   <div class="tablewrap"><table><thead><tr><th>Hướng nghiên cứu</th><th>Phương pháp / kết quả chính</th><th>Kết luận hiện tại</th></tr></thead><tbody>
+    <tr><td><b>Tâm ảo một tâm</b></td><td>Tâm vòng tròn trên cửa sổ trượt; so sánh tâm trung bình, medoid và tâm mật độ. Độ tập trung không cho thấy ý nghĩa nổi bật so với ngẫu nhiên.</td><td><span class="tag">Mô tả</span> Chưa có bằng chứng dự báo.</td></tr>
+    <tr><td><b>Hai cụm trên vòng 00–99</b></td><td>Cắt vòng tròn thành hai đoạn liên tiếp, tối thiểu hóa tổng SSE; tính hai tâm, bán kính, khoảng cách tâm và kích thước cụm. Thuật toán luôn có thể tạo hai cụm, kể cả trên dữ liệu ngẫu nhiên.</td><td><span class="tag">Khám phá</span> Cần đối chứng hình thái chuyên biệt.</td></tr>
+    <tr><td><b>Hội tụ mạnh và hồi giãn</b></td><td>Nhóm hội tụ mạnh là 10% kỳ có khoảng cách hai tâm nhỏ nhất; nhóm đối chứng ở phân vị 40–60%; chọn sự kiện cách nhau tối thiểu 16 kỳ. Nhóm hội tụ có xu hướng tăng khoảng cách tâm sau đó.</td><td><span class="tag">Chưa xác nhận</span> Có thể là hồi quy về trung bình do chọn điểm cực trị.</td></tr>
+    <tr><td><b>Phân tán D và khoảng cách S</b></td><td>So sánh thay đổi S và D giữa nhóm hội tụ với đối chứng bằng hoán vị ghép cặp; các p-value đã ghi nhận không cho thấy khác biệt ổn định.</td><td><span class="tag">Không thấy tín hiệu</span> Không đủ cơ sở dự báo.</td></tr>
+    <tr><td><b>Bốn trạng thái ΔS–ΔR</b></td><td>Chia trạng thái theo các phân vị 25/75 của thay đổi 3 kỳ. Mô hình bổ sung ΔS/ΔR chỉ cải thiện sai số ngoài mẫu khoảng 0,01–0,47%; chuyển trạng thái không khác rõ mô phỏng hoán vị.</td><td><span class="tag">Không có cải thiện đáng kể</span></td></tr>
+    <tr><td><b>Vận động đa cửa sổ</b></td><td>Đo độ dịch chuyển trong không gian (S,R) với cửa sổ 3, 5, 7, 10, 14 kỳ; kiểm tra khoảng cách sự kiện và tính chu kỳ. Không có nhịp lặp ổn định.</td><td><span class="tag">Không thấy chu kỳ</span></td></tr>
+    <tr><td><b>Sự kiện vận động và hậu kiểm</b></td><td>Một hiệu ứng khám phá ban đầu ở một số chân trời không vượt qua kiểm định độc lập 2017–2026; kiểm định block permutation cho p≈0,967.</td><td><span class="tag">Không tái lập</span> Không xem là tín hiệu.</td></tr>
+    <tr><td><b>Bán kính nhỏ/lớn</b></td><td>Sắp bán kính theo thứ tự nhỏ/lớn ở từng kỳ để tránh nhãn cụm bị tráo. Nhóm hội tụ bắt đầu với bán kính nhỏ hơn; mức tăng sau đó có thể là hồi quy về trung bình.</td><td><span class="tag">Đang nghiên cứu</span> Hoán vị chuyên biệt chưa hoàn tất.</td></tr>
+    <tr><td><b>Bản đồ nhiệt theo tháng</b></td><td>Chuẩn hóa tần suất trên 100 kỳ và Z-score riêng từng số; hiển thị xu hướng 00–99 theo tháng.</td><td><span class="tag">Mô tả</span> Không dùng màu nóng/lạnh làm dự báo.</td></tr>
+   </tbody></table></div>
+  </div>
+  <div class="grid twocol">
+   <div class="card"><div class="sectionhead"><div><h2>Việc cần triển khai tiếp</h2><p>Ưu tiên theo tính kiểm chứng được</p></div></div>
+    <ol class="muted"><li>Kiểm định hướng dịch chuyển có dấu của hai tâm; ghép nhãn tâm giữa hai kỳ bằng tổng khoảng cách ghép tối thiểu.</li><li>Đo độ thay đổi thành viên hai cụm, tách thay đổi do cắt vòng với thay đổi thực.</li><li>Hoàn thiện kiểm định hoán vị theo block cho hình thái hai cụm; giữ nguyên quy trình chọn sự kiện trong mỗi lần mô phỏng.</li><li>Đánh giá ngoài mẫu theo thời gian, so sánh với baseline ngẫu nhiên và baseline tần suất.</li><li>Chỉ đưa chỉ báo lên bảng tổng quan khi đã tái lập trên tập kiểm định độc lập.</li></ol>
+   </div>
+   <div class="card"><div class="sectionhead"><div><h2>Quy ước lưu trữ</h2><p>Thay thế bảng tính rời rạc</p></div></div>
+    <p class="muted">Mã nguồn và giao diện được quản lý trong GitHub. Mỗi lần cập nhật nghiên cứu cần có ngày, dữ liệu/phiên bản, giả thuyết, phương pháp, số mẫu, kết quả, kiểm định và trạng thái. Nhật ký chính thức được lưu thành tệp văn bản/JSON trong repository để có lịch sử commit và không phụ thuộc Excel.</p>
+    <p class="muted">Dữ liệu nguồn hiện được tải từ kho CSV GitHub bên ngoài. Khi đóng gói cho hosting riêng, cần kiểm tra chính sách CORS/kết nối và lưu một bản dữ liệu đã xác minh kèm ngày cập nhật.</p>
+   </div>
+  </div>
+ </section>
+
 <script>
 const DATA_URL='https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb-2-digits.csv';
 let draws=[],loading=false;
@@ -679,7 +721,7 @@ function coldRows(last){return last.map((v,i)=>({n:String(i).padStart(2,'0'),gap
 async function loadData(){if(loading)return;loading=true;$('refreshBtn').classList.add('loading');try{const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const csv=await r.text();const parsed=parseCsv(csv);if(!parsed.length)throw Error('CSV không có dữ liệu');draws=parsed;setStatus('Đã tải '+draws.length.toLocaleString('vi-VN')+' kỳ, từ '+draws[draws.length-1].date+' đến '+draws[0].date+'. Lô tô và Đặc biệt được thống kê riêng.');render()}catch(e){setStatus('Không đọc được kho CSV trên GitHub ('+e.message+'). Vui lòng thử làm mới.',false);$('latestResults').textContent='Không có dữ liệu để hiển thị.';toast('Lỗi tải dữ liệu: '+e.message)}finally{loading=false;$('refreshBtn').classList.remove('loading')}}
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
-function go(page){if(page==='motion')renderMotion();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số'})[page]}
+function go(page){if(page==='motion')renderMotion();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu'})[page]}
 $('refreshBtn').addEventListener('click',loadData);$('convWindow').addEventListener('change',renderConvergence);$('virtualWindow').addEventListener('change',renderVirtualCenter);$('dateFilter').addEventListener('change',renderAllRows);$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);
 $('heatFocus').addEventListener('change',e=>renderHeatFocus(e.target.value));$('heatCanvas').addEventListener('mousemove',heatCanvasHover);$('heatCanvas').addEventListener('mouseleave',()=>{$('heatTooltip').textContent='Di chuột lên ô màu để xem tháng, số lần xuất hiện và độ lệch.'});
 $('singleSearch').addEventListener('click',renderSingleNumber);$('singleNumber').addEventListener('keydown',e=>{if(e.key==='Enter')renderSingleNumber()});$('singleMode').addEventListener('change',()=>{if($('singleNumber').value.trim())renderSingleNumber()});$('singleRange').addEventListener('change',()=>{if($('singleNumber').value.trim())renderSingleNumber()});
