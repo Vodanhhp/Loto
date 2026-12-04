@@ -71,3 +71,16 @@ Cập nhật: 04/12/2026
 ## Trạng thái chung
 
 Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn định từ các chỉ báo tâm ảo, hội tụ/phân kỳ hoặc chu kỳ đã khảo sát. LotoLab hiện là nền tảng phân tích và kiểm chứng giả thuyết; mọi chỉ báo phải vượt qua đối chứng và kiểm định ngoài mẫu trước khi được xem là có giá trị dự báo.
+
+
+### Chuyển cụm và độ bền sau chuyển dịch — 04/12/2026
+- Dữ liệu: 7.633 kỳ, 01/10/2005–03/12/2026; mỗi kỳ 26 số G1–G7, bỏ giải đặc biệt.
+- Mỗi kỳ chia hai đoạn liên tiếp trên vòng 00–99 bằng cách tối thiểu hóa SSE, mỗi đoạn tối thiểu 2 quan sát. Ghép nhãn cụm qua hai kỳ liên tiếp bằng cách chọn hoán vị hai tâm có tổng khoảng cách vòng tròn nhỏ nhất.
+- Một quan sát chỉ được đưa vào khi một số xuất hiện ở kỳ t, kỳ t+1 và kỳ đánh giá t+2 hoặc t+3. “Chuyển cụm” nghĩa là nhãn của số đổi giữa t và t+1; “ở lại cụm mới” nghĩa là nhãn ở kỳ đánh giá trùng nhãn tại t+1.
+- Chân trời +2: nhóm chuyển cụm ở lại cụm mới 70,51% (n=1.770); nhóm không chuyển 83,77% (n=7.712); chênh lệch −13,26 điểm phần trăm.
+- Chân trời +3: nhóm chuyển cụm ở lại cụm mới 64,18% (n=1.622); nhóm không chuyển 72,02% (n=7.715); chênh lệch −7,84 điểm phần trăm.
+- Giữ lại 2017–2026 ở +3: nhóm chuyển 64,43% (n=745); nhóm không chuyển 72,29% (n=3.616); chênh lệch −7,86 điểm phần trăm.
+- Hoán vị thăm dò 2.000 lần: xáo trộn nhãn chuyển/không chuyển trong từng ngày, giữ số lượt chuyển của ngày; p<0,001 ở +2 và +3.
+- Giới hạn: các quan sát cùng số qua nhiều ngày và các ngày lân cận có phụ thuộc. Hoán vị trong ngày chưa bảo toàn toàn bộ phụ thuộc theo thời gian; p-value chỉ mang tính thăm dò, cần block permutation theo chuỗi số và kiểm định độc lập trước khi kết luận. Cách phân cụm cũng tạo ranh giới bắt buộc, nên hiện tượng chuyển nhãn có thể chịu ảnh hưởng của thuật toán.
+- Kết luận: có khác biệt mô tả về độ bền sau chuyển cụm, tái xuất hiện ở giai đoạn giữ lại; chưa đủ cơ sở gọi đây là tín hiệu dự báo xổ số.
+- Mã tái lập: `research/cluster-membership-switch.js`; chạy bằng Node.js với tệp CSV nguồn. Mã dùng seed cố định 20261204 cho hoán vị.
