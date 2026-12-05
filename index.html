@@ -206,6 +206,26 @@ tbody tr:hover{background:#f7faf9}
 .loading-track span{background:#176b5c}
 .loading-foot{color:#71827b}
 @media(max-width:700px){.sidebar{background:#102f2b}.main{background:var(--bg)}}
+
+/* Desktop layout repair: prevent research pages from overlapping the header
+   and keep the document vertically scrollable. */
+@media (min-width:701px){
+ html,body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
+ body{position:static!important}
+ .app{display:grid;grid-template-columns:245px minmax(0,1fr);align-items:start;min-height:100vh;width:100%;overflow:visible}
+ .sidebar{position:sticky;top:0;align-self:start;height:100vh;max-height:100vh;overflow-y:auto;overflow-x:hidden;z-index:5}
+ .main{display:block;width:100%;min-width:0;max-width:none;margin:0;padding:30px clamp(18px,3vw,42px) 60px;overflow:visible}
+ .page,.page.active,#convergence,#virtual{width:100%;min-width:0;height:auto;min-height:0;max-height:none;overflow:visible}
+ .topbar{min-width:0;flex-wrap:wrap;align-items:flex-start}
+ .topbar>div,.topbar h1{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .grid,.twocol,.stats,.virtual-meta,.cluster-summary{min-width:0}
+ .card{min-width:0}
+ .tablewrap,.cluster-chart,.motion-chart{max-width:100%;min-width:0;overflow:auto}
+}
+@media (min-width:701px) and (max-width:1050px){
+ .app{grid-template-columns:205px minmax(0,1fr)}
+}
+
 </style></head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
  <div class="loading-card">
