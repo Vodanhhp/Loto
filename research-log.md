@@ -115,3 +115,14 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Thẻ số gan dài nhất ở Tổng quan cũng hiển thị số ngày.
 - Bảng tự tính lại sau khi dữ liệu được tải lúc mở trang hoặc khi người dùng bấm Làm mới; không bật polling nền.
 - Commit: 49d745f4427d62ee9e13d4d1c3a32053f1ee9971.
+
+
+## 2026-12-05 — Bổ sung mục Dự đoán với danh sách ứng viên co giãn
+
+- Thêm mục “Dự đoán thử nghiệm” riêng trên LotoLab, danh sách từ 4 đến tối đa 27 số.
+- Số lượng ứng viên được điều chỉnh bằng điểm tổng hợp gồm: độ tập trung (bán kính so với mốc vòng tròn 25), độ ổn định của tâm giữa các cửa sổ lịch sử và bằng chứng thống kê tập trung (Rayleigh + kiểm tra quét mật độ).
+- Tâm tham chiếu lấy từ các số G1–G7 trong cửa sổ đã chọn; không dùng giải Đặc biệt.
+- Ứng viên xếp theo khoảng cách vòng tròn đến tâm; nếu bằng khoảng cách thì ưu tiên tần suất trong 30 kỳ gần nhất.
+- Cửa sổ có thể chọn 3, 5, 7, 14, 21, 30 hoặc 60 kỳ. Mặc định 7 kỳ.
+- Điểm và số lượng ứng viên là quy tắc nghiên cứu ban đầu, chưa được backtest ngoài mẫu và chưa chứng minh cải thiện tỷ lệ trúng. Cần kiểm định rolling-origin, so sánh baseline chọn ngẫu nhiên 4–27 số, đánh giá hit-rate/coverage và hiệu chỉnh ngưỡng trước khi dùng thực tế.
+- Commit giao diện + logic: 0df937151dfe3226785d837922ac977f99eeeb27.
