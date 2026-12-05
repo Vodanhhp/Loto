@@ -126,3 +126,12 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Cửa sổ có thể chọn 3, 5, 7, 14, 21, 30 hoặc 60 kỳ. Mặc định 7 kỳ.
 - Điểm và số lượng ứng viên là quy tắc nghiên cứu ban đầu, chưa được backtest ngoài mẫu và chưa chứng minh cải thiện tỷ lệ trúng. Cần kiểm định rolling-origin, so sánh baseline chọn ngẫu nhiên 4–27 số, đánh giá hit-rate/coverage và hiệu chỉnh ngưỡng trước khi dùng thực tế.
 - Commit giao diện + logic: 0df937151dfe3226785d837922ac977f99eeeb27.
+
+
+## 2026-12-05 — Sửa mục thống kê một số
+- Sửa lỗi xác thực đầu vào số 00–99 do biểu thức chính quy bị escape sai.
+- Chuẩn hóa phạm vi thống kê từ 01/01/2025 đến kỳ mới nhất đang có trong kho dữ liệu.
+- Tách riêng số lần xuất hiện của số đang tra trong 26 vị trí lô tô G1–G7 và số lần xuất hiện ở 2 số cuối giải Đặc biệt.
+- Tính số ngày kể từ lần xuất hiện gần nhất theo chênh lệch ngày lịch giữa lần về gần nhất và ngày kỳ mới nhất; hiển thị riêng cho lô tô và Đặc biệt.
+- Bổ sung biểu đồ tần suất theo tháng và diễn biến 60 kỳ gần nhất, phân biệt hai chuỗi lô tô/Đặc biệt; bổ sung bảng lịch sử các kỳ có số.
+- Đây là thống kê mô tả dữ liệu đã tải, không phải dự báo. Nếu dữ liệu lịch sử thiếu kỳ hoặc chưa cập nhật, kết quả phản ánh đúng phần dữ liệu hiện có.
