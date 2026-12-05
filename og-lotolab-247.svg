@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f7fcff"/><stop offset="1" stop-color="#d9f0f5"/></linearGradient>
+ <linearGradient id="wave" x2="1" y2="0"><stop stop-color="#176b5c"/><stop offset=".55" stop-color="#159b83"/><stop offset="1" stop-color="#0d6b73"/></linearGradient>
+ <linearGradient id="ball" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9d8ee"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<g opacity=".25" stroke="#6eb7d9" stroke-width="1">
+<path d="M40 20V590"/><path d="M106 20V590"/><path d="M172 20V590"/><path d="M238 20V590"/><path d="M304 20V590"/><path d="M370 20V590"/><path d="M436 20V590"/><path d="M502 20V590"/><path d="M568 20V590"/><path d="M634 20V590"/><path d="M700 20V590"/><path d="M766 20V590"/><path d="M832 20V590"/><path d="M898 20V590"/><path d="M964 20V590"/><path d="M1030 20V590"/><path d="M1096 20V590"/><path d="M1162 20V590"/>
+<path d="M20 30H1180"/><path d="M20 96H1180"/><path d="M20 162H1180"/><path d="M20 228H1180"/><path d="M20 294H1180"/><path d="M20 360H1180"/><path d="M20 426H1180"/><path d="M20 492H1180"/><path d="M20 558H1180"/>
+</g>
+<g fill="#4b86aa" opacity=".72" font-family="Arial,sans-serif" font-size="23">
+<text x="42" y="70">00</text><text x="95" y="70">01</text><text x="148" y="70">02</text><text x="201" y="70">03</text><text x="254" y="70">04</text><text x="307" y="70">05</text><text x="360" y="70">06</text><text x="413" y="70">07</text><text x="466" y="70">08</text><text x="519" y="70">09</text><text x="42" y="108">10</text><text x="95" y="108">11</text><text x="148" y="108">12</text><text x="201" y="108">13</text><text x="254" y="108">14</text><text x="307" y="108">15</text><text x="360" y="108">16</text><text x="413" y="108">17</text><text x="466" y="108">18</text><text x="519" y="108">19</text><text x="42" y="146">20</text><text x="95" y="146">21</text><text x="148" y="146">22</text><text x="201" y="146">23</text><text x="254" y="146">24</text><text x="307" y="146">25</text><text x="360" y="146">26</text><text x="413" y="146">27</text><text x="466" y="146">28</text><text x="519" y="146">29</text><text x="42" y="184">30</text><text x="95" y="184">31</text><text x="148" y="184">32</text><text x="201" y="184">33</text><text x="254" y="184">34</text><text x="307" y="184">35</text><text x="360" y="184">36</text><text x="413" y="184">37</text><text x="466" y="184">38</text><text x="519" y="184">39</text><text x="42" y="222">40</text><text x="95" y="222">41</text><text x="148" y="222">42</text><text x="201" y="222">43</text><text x="254" y="222">44</text><text x="307" y="222">45</text><text x="360" y="222">46</text><text x="413" y="222">47</text><text x="466" y="222">48</text><text x="519" y="222">49</text>
+<text x="665" y="70">50</text><text x="714" y="70">51</text><text x="763" y="70">52</text><text x="812" y="70">53</text><text x="861" y="70">54</text><text x="910" y="70">55</text><text x="959" y="70">56</text><text x="1008" y="70">57</text><text x="1057" y="70">58</text><text x="1106" y="70">59</text><text x="665" y="108">60</text><text x="714" y="108">61</text><text x="763" y="108">62</text><text x="812" y="108">63</text><text x="861" y="108">64</text><text x="910" y="108">65</text><text x="959" y="108">66</text><text x="1008" y="108">67</text><text x="1057" y="108">68</text><text x="1106" y="108">69</text><text x="665" y="146">70</text><text x="714" y="146">71</text><text x="763" y="146">72</text><text x="812" y="146">73</text><text x="861" y="146">74</text><text x="910" y="146">75</text><text x="959" y="146">76</text><text x="1008" y="146">77</text><text x="1057" y="146">78</text><text x="1106" y="146">79</text><text x="665" y="184">80</text><text x="714" y="184">81</text><text x="763" y="184">82</text><text x="812" y="184">83</text><text x="861" y="184">84</text><text x="910" y="184">85</text><text x="959" y="184">86</text><text x="1008" y="184">87</text><text x="1057" y="184">88</text><text x="1106" y="184">89</text><text x="665" y="222">90</text><text x="714" y="222">91</text><text x="763" y="222">92</text><text x="812" y="222">93</text><text x="861" y="222">94</text><text x="910" y="222">95</text><text x="959" y="222">96</text><text x="1008" y="222">97</text><text x="1057" y="222">98</text><text x="1106" y="222">99</text>
+</g>
+<path d="M40 245L150 195 260 220 370 155 480 190 590 115 700 145 810 92 920 150 1030 110 1160 155" fill="none" stroke="#238dc8" stroke-width="5" opacity=".75"/>
+<g fill="#238dc8"><circle cx="150" cy="195" r="7"/><circle cx="370" cy="155" r="7"/><circle cx="590" cy="115" r="7"/><circle cx="810" cy="92" r="7"/><circle cx="1030" cy="110" r="7"/></g>
+<g transform="translate(64 215) scale(.78)">
+ <rect width="512" height="512" rx="112" fill="#176B5C"/>
+ <rect x="20" y="20" width="472" height="472" rx="98" fill="none" stroke="#B9D1C8" stroke-opacity=".72" stroke-width="10"/>
+ <text x="78" y="337" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="220" font-weight="800" letter-spacing="-18">24</text>
+ <text x="325" y="337" fill="#B9D1C8" font-family="Arial, Helvetica, sans-serif" font-size="220" font-weight="800">7</text>
+</g>
+<text x="520" y="355" fill="#075b4c" font-family="Arial,sans-serif" font-size="112" font-weight="800">LotoLab</text>
+<rect x="525" y="378" width="625" height="64" rx="32" fill="#159b83"/>
+<text x="555" y="421" fill="#fff" font-family="Arial,sans-serif" font-size="35" font-weight="700" letter-spacing="1">THỐNG KÊ &amp; NGHIÊN CỨU XSMB</text>
+<text x="535" y="488" fill="#174c79" font-family="Arial,sans-serif" font-size="32" font-style="italic" font-weight="700">Dữ liệu • Chu kỳ • Hội tụ – Phân kỳ</text>
+<g opacity=".8" fill="#2998d5">
+<rect x="35" y="560" width="24" height="28" rx="3"/><rect x="72" y="546" width="24" height="42" rx="3"/><rect x="109" y="532" width="24" height="56" rx="3"/><rect x="146" y="518" width="24" height="70" rx="3"/><rect x="183" y="504" width="24" height="84" rx="3"/><rect x="220" y="560" width="24" height="28" rx="3"/><rect x="257" y="546" width="24" height="42" rx="3"/><rect x="294" y="532" width="24" height="56" rx="3"/><rect x="331" y="518" width="24" height="70" rx="3"/><rect x="368" y="504" width="24" height="84" rx="3"/><rect x="405" y="560" width="24" height="28" rx="3"/><rect x="442" y="546" width="24" height="42" rx="3"/><rect x="479" y="532" width="24" height="56" rx="3"/>
+</g>
+<g fill="url(#ball)" stroke="#a7cde1" stroke-width="3">
+<circle cx="930" cy="550" r="42"/><circle cx="1030" cy="535" r="62"/><circle cx="1130" cy="555" r="40"/>
+</g>
+<g fill="#174c79" font-family="Arial,sans-serif" font-weight="800" text-anchor="middle"><text x="930" y="561" font-size="30">07</text><text x="1030" y="554" font-size="48">47</text><text x="1130" y="566" font-size="29">99</text></g>
+<path d="M0 600Q300 535 580 590T1200 560V630H0Z" fill="url(#wave)"/>
+</svg>
