@@ -768,7 +768,7 @@ function calendarDaysBetween(from,to){
 }
 function renderSingleNumber(){
  const raw=$('singleNumber').value.trim();
- if(!/^\\d{1,2}$/.test(raw)){
+ if(!/^\d{1,2}$/.test(raw)){
   $('singleMessage').textContent='Vui lòng nhập một số từ 00 đến 99.';
   $('singleResults').style.display='none';return;
  }
