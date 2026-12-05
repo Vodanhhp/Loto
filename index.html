@@ -465,16 +465,16 @@ tbody tr:hover{background:#f7faf9}
  <section class="page" id="prediction">
   <div class="notice"><span>⚠</span><div><b>Danh sách ứng viên nghiên cứu:</b> số lượng thay đổi theo mức tập trung và độ ổn định của tâm. Đây không phải xác suất trúng hay dự báo đã được chứng minh; cần kiểm định ngoài mẫu trước khi tin dùng.</div></div>
   <div class="card" style="margin-bottom:16px">
-   <div class="sectionhead"><div><h2>Danh sách số cho kỳ tiếp theo</h2><p id="predictionDate">Đang chờ dữ liệu</p></div><div class="filters"><label for="predictionWindow" class="muted">Cửa sổ phân tích</label><select id="predictionWindow"><option value="3">3 kỳ</option><option value="5">5 kỳ</option><option value="7" selected>7 kỳ</option><option value="14">14 kỳ</option><option value="21">21 kỳ</option><option value="30">30 kỳ</option><option value="60">60 kỳ</option></select></div></div>
+   <div class="sectionhead"><div><h2>Danh sách số dự đoán trong ngày</h2><p id="predictionDate">Đang chờ dữ liệu · một bộ số dùng chung trong ngày</p></div><span class="tag">Khóa theo ngày</span></div>
    <div class="grid stats">
     <div class="card"><div class="muted">Số ứng viên đề xuất</div><div class="statnum" id="predictionCount">—</div><div class="statfoot">Từ 4 đến tối đa 27 số</div></div>
     <div class="card"><div class="muted">Điểm hội tụ tổng hợp</div><div class="statnum" id="predictionScore">—</div><div class="statfoot">0–100, chỉ số thử nghiệm</div></div>
     <div class="card"><div class="muted">Tâm tham chiếu</div><div class="statnum" id="predictionCenter">—</div><div class="statfoot" id="predictionRadius">Bán kính —</div></div>
     <div class="card"><div class="muted">Độ ổn định tâm</div><div class="statnum" id="predictionStability">—</div><div class="statfoot">So với các cửa sổ liền trước</div></div>
    </div>
-   <div class="sectionhead" style="margin-top:18px"><div><h2>Các số được giữ lại</h2><p>Sắp xếp từ gần tâm nhất; tối đa 27 ứng viên</p></div><span class="tag" id="predictionState">Đang tính</span></div>
+   <div class="sectionhead" style="margin-top:18px"><div><h2>Các số được giữ lại</h2><p>Xếp hạng tổng hợp từ các mô hình nghiên cứu; tối đa 27 số</p></div><span class="tag" id="predictionState">Đang tính</span></div>
    <div id="predictionNumbers" class="freqgrid"></div>
-   <p class="muted" id="predictionExplanation" style="font-size:12px;margin-top:14px">Danh sách được tính lại sau khi tải dữ liệu mới.</p>
+   <p class="muted" id="predictionExplanation" style="font-size:12px;margin-top:14px">Bộ số được tạo một lần mỗi ngày và lưu trên máy chủ; mọi lần mở lại trong ngày đều dùng cùng kết quả.</p>
   </div>
   <div class="card"><h2 style="font-size:15px;margin-top:0">Nguyên tắc thu hẹp danh sách</h2><p class="muted" style="font-size:12px">Khi dữ liệu phân tán hoặc tâm dịch chuyển nhiều, hệ thống giữ danh sách rộng. Khi bán kính nhỏ hơn mức tham chiếu ngẫu nhiên, tâm ổn định qua nhiều cửa sổ và kiểm định tập trung cùng ủng hộ, số ứng viên mới giảm dần. Chỉ khi điểm tổng hợp rất cao mới thu hẹp về 4–5 số. Đây là quy tắc nghiên cứu cần được backtest, không phải bằng chứng rằng các số đó dễ xuất hiện hơn.</p></div>
  </section>
@@ -918,31 +918,79 @@ function renderVirtualCenter(){
  $('virtualGrid').innerHTML=cells.join('');
 }
 
-function renderPrediction(){
+async function renderPrediction(){
  if(!draws.length||!$('predictionNumbers'))return;
- const w=+$('predictionWindow').value||7,model=twoClusterHistory;
- if(!model.length)return;
- const latest=model[model.length-1],recent=model.slice(-Math.min(w,model.length));
- const prior=model.slice(-Math.min(w*2,model.length),-Math.min(w,model.length));
- const mean=(arr,key)=>arr.length?average(arr.map(x=>x[key])):0;
- const longSep=mean(model,'separation'),longRadius=mean(model.map(x=>({v:average(x.radii)})),'v');
- const recentSep=mean(recent,'separation'),priorSep=mean(prior,'separation');
- const delta=prior.length?recentSep-priorSep:0;
- const concentration=Math.max(0,Math.min(1,1-longRadius/25));
- const convergence=Math.max(0,Math.min(1,.5-delta/50));
- const historicalPosition=Math.max(0,Math.min(1,.5+(longSep-latest.separation)/50));
- const score=Math.max(0,Math.min(1,.40*concentration+.35*convergence+.25*historicalPosition));
- const count=Math.max(4,Math.min(27,27-Math.round(score*23)));
- const recentFreq=freqFor(draws.slice(0,Math.min(30,draws.length)));
- const centers=latest.centers;
- const ranked=Array.from({length:100},(_,v)=>({v,d:Math.min(circularDistance(v,centers[0]),circularDistance(v,centers[1])),f:recentFreq[v]})).sort((a,b)=>a.d-b.d||b.f-a.f||a.v-b.v).slice(0,count);
- $('predictionDate').textContent='Mô hình 2 cụm trên toàn bộ '+model.length.toLocaleString('vi-VN')+' kỳ · cập nhật đến '+draws[0].date+' · cửa sổ xu hướng '+w+' kỳ';
- $('predictionCount').textContent=count+' / 27';$('predictionScore').textContent=(score*100).toFixed(1);$('predictionCenter').textContent=String(centers[0]).padStart(2,'0')+' – '+String(centers[1]).padStart(2,'0');$('predictionRadius').textContent='Bán kính TB '+longRadius.toFixed(2)+' / 25';
- $('predictionStability').textContent=(Math.max(0,Math.min(100,100*(1-Math.abs(delta)/25)))).toFixed(1)+'%';
- $('predictionState').textContent=delta<-.04?'Khoảng cách hai cụm đang thu hẹp':delta>.04?'Khoảng cách hai cụm đang mở rộng':'Hai cụm tương đối ổn định';
- $('predictionNumbers').style.gridTemplateColumns='repeat(10,minmax(0,1fr))';
- $('predictionNumbers').innerHTML=ranked.map((x,i)=>'<div class="freqcell '+(i<5?'hot':'')+'"><b>'+String(x.v).padStart(2,'0')+'</b><small>Δ '+x.d+' · '+x.f+' lần</small></div>').join('');
- $('predictionExplanation').textContent='Điểm nghiên cứu '+(score*100).toFixed(1)+'/100 = độ gọn trung bình hai cụm trên toàn lịch sử '+(concentration*100).toFixed(1)+'% · xu hướng khoảng cách gần đây '+(convergence*100).toFixed(1)+'% · vị trí so với mức phân tách dài hạn '+(historicalPosition*100).toFixed(1)+'%. Khoảng cách hai tâm: hiện tại '+latest.separation.toFixed(2)+'; trung bình lịch sử '+longSep.toFixed(2)+'; biến động trong cửa sổ '+w+' kỳ: '+(delta>=0?'+':'')+delta.toFixed(3)+'. Danh sách ưu tiên số gần một trong hai tâm cụm hiện tại, hòa điểm thì ưu tiên tần suất 30 kỳ gần nhất. Đây là chỉ báo nghiên cứu, chưa phải xác suất trúng và chưa được xác nhận có lợi thế dự báo.';
+ const dateParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const part=k=>dateParts.find(x=>x.type===k)?.value||'';
+ const today=part('year')+'-'+part('month')+'-'+part('day');
+ const supa='https://dwugmvuzmsclqxqlsldz.supabase.co/rest/v1/lotolab_daily_predictions';
+ const headers={'apikey':'sb_publishable_iDAzLmHQC4wOVBFWoelfwA_ERQgGjrJ','Authorization':'Bearer sb_publishable_iDAzLmHQC4wOVBFWoelfwA_ERQgGjrJ'};
+ const readToday=async()=>{
+  const r=await fetch(supa+'?prediction_date=eq.'+today+'&select=payload',{headers,cache:'no-store'});
+  if(!r.ok)throw Error('Không đọc được bộ dự đoán trong ngày (HTTP '+r.status+')');
+  const rows=await r.json();return rows[0]?.payload||null;
+ };
+ try{
+  let saved=await readToday();
+  if(!saved){
+   const model=twoClusterHistory;if(!model.length)return;
+   const w=7,latest=model[model.length-1],recent=model.slice(-Math.min(w,model.length));
+   const prior=model.slice(-Math.min(w*2,model.length),-Math.min(w,model.length));
+   const mean=(arr,key)=>arr.length?average(arr.map(x=>x[key])):0;
+   const longSep=mean(model,'separation'),longRadius=mean(model.map(x=>({v:average(x.radii)})),'v');
+   const recentSep=mean(recent,'separation'),priorSep=mean(prior,'separation');
+   const delta=prior.length?recentSep-priorSep:0;
+   const concentration=Math.max(0,Math.min(1,1-longRadius/25));
+   const convergence=Math.max(0,Math.min(1,.5-delta/50));
+   const historicalPosition=Math.max(0,Math.min(1,.5+(longSep-latest.separation)/50));
+   const score=Math.max(0,Math.min(1,.40*concentration+.35*convergence+.25*historicalPosition));
+   const count=Math.max(4,Math.min(27,27-Math.round(score*23)));
+   const centers=latest.centers;
+   const virtualHistory=draws.slice(0,7).flatMap(d=>nums(d).map(Number));
+   const virtualCenter=circularCenter(virtualHistory);
+   const virtualStrength=virtualHistory.length?Math.min(1,Math.hypot(virtualHistory.reduce((a,v)=>a+Math.cos(2*Math.PI*v/100),0),virtualHistory.reduce((a,v)=>a+Math.sin(2*Math.PI*v/100),0))/virtualHistory.length):0;
+   const recentFreq=freqFor(draws.slice(0,Math.min(30,draws.length)));
+   const asc=draws.slice().reverse(),occurrences=Array.from({length:100},()=>[]);
+   asc.forEach((d,i)=>nums(d).forEach(v=>{const n=Number(v);if(n>=0&&n<100)occurrences[n].push(i)}));
+   const cycleScore=occurrences.map((hits,n)=>{
+    if(hits.length<4)return 0;
+    const gaps=hits.slice(1).map((v,i)=>v-hits[i]);
+    const avg=average(gaps),sd=Math.sqrt(average(gaps.map(g=>(g-avg)**2)));
+    if(avg<=0)return 0;
+    const cv=sd/avg,currentGap=asc.length-1-hits[hits.length-1];
+    const phase=Math.exp(-Math.abs(currentGap-avg)/Math.max(1,avg));
+    return Math.max(0,Math.min(1,.6*phase+.4*Math.exp(-cv)));
+   });
+   const maxFreq=Math.max(1,...recentFreq);
+   const ranked=Array.from({length:100},(_,v)=>{
+    const dCluster=Math.min(circularDistance(v,centers[0]),circularDistance(v,centers[1]));
+    const dVirtual=virtualCenter===null?50:circularDistance(v,virtualCenter);
+    const clusterScore=1-dCluster/50,virtualScore=1-dVirtual/50;
+    const frequencyScore=recentFreq[v]/maxFreq;
+    const total=.40*clusterScore+.25*virtualScore*virtualStrength+.20*cycleScore[v]+.15*frequencyScore;
+    return {v,score:total,clusterDistance:dCluster,virtualDistance:dVirtual,cycle:cycleScore[v],frequency:recentFreq[v]};
+   }).sort((a,b)=>b.score-a.score||a.v-b.v).slice(0,count);
+   saved={date:today,generatedAt:new Date().toISOString(),dataThrough:draws[0].date,count,score:Number((score*100).toFixed(1)),centers,virtualCenter,virtualStrength:Number(virtualStrength.toFixed(3)),longRadius:Number(longRadius.toFixed(2)),stability:Number(Math.max(0,Math.min(100,100*(1-Math.abs(delta)/25))).toFixed(1)),state:delta<-.04?'Khoảng cách hai cụm đang thu hẹp':delta>.04?'Khoảng cách hai cụm đang mở rộng':'Hai cụm tương đối ổn định',ranked:ranked.map(x=>({v:x.v,score:Number(x.score.toFixed(4))})),explanation:'Bộ số được xếp hạng bằng điểm tổng hợp: 40% mức gần hai tâm hội tụ–phân kỳ, 25% mức gần tâm ảo (có điều chỉnh theo độ tập trung), 20% chỉ báo chu kỳ vận động từ khoảng cách giữa các lần xuất hiện, và 15% tần suất 30 kỳ gần nhất. Chỉ báo chu kỳ đo tính đều đặn và vị trí tương đối trong nhịp lịch sử; không có nghĩa số đã gan thì chắc chắn sắp về. Bộ dự đoán được khóa theo ngày Việt Nam và dùng chung cho mọi lượt truy cập.'};
+   try{
+    await fetch(supa,{method:'POST',headers:{...headers,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({prediction_date:today,payload:saved})});
+    const winner=await readToday();if(winner)saved=winner;
+   }catch(writeError){console.warn('Không lưu được bộ dự đoán ngày lên máy chủ:',writeError)}
+  }
+  $('predictionDate').textContent='Bộ dự đoán ngày '+today.split('-').reverse().join('/')+' · dữ liệu đến '+(saved.dataThrough||draws[0].date)+' · cố định trong ngày';
+  $('predictionCount').textContent=(saved.count||saved.ranked.length)+' / 27';
+  $('predictionScore').textContent=Number(saved.score||0).toFixed(1);
+  $('predictionCenter').textContent=(saved.centers||[]).map(v=>String(v).padStart(2,'0')).join(' – ')||'—';
+  $('predictionRadius').textContent='Bán kính TB '+Number(saved.longRadius||0).toFixed(2)+' / 25';
+  $('predictionStability').textContent=Number(saved.stability||0).toFixed(1)+'%';
+  $('predictionState').textContent=saved.state||'Đã khóa bộ số hôm nay';
+  $('predictionNumbers').style.gridTemplateColumns='repeat(10,minmax(0,1fr))';
+  $('predictionNumbers').innerHTML=(saved.ranked||[]).map((x,i)=>'<div class="freqcell '+(i<5?'hot':'')+'"><b>'+String(x.v).padStart(2,'0')+'</b></div>').join('');
+  $('predictionExplanation').textContent=saved.explanation||'Bộ số được lưu cố định trong ngày; mở lại trang sẽ không tạo bộ số mới.';
+ }catch(e){
+  console.error('Prediction daily snapshot error:',e);
+  $('predictionDate').textContent='Chưa thể tải bộ dự đoán cố định hôm nay: '+e.message;
+  $('predictionState').textContent='Chưa đồng bộ';
+ }
 }
 function prizeNums(draw){return ['g1','g2','g3','g4','g5','g6','g7'].flatMap(k=>(draw.data?.[k]||[]).map(Number))}
 function fitTwoCircularClusters(values){
