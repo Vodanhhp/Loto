@@ -141,27 +141,25 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
 
  <section class="page" id="single-number">
   <div class="card" style="margin-bottom:16px">
-   <div class="sectionhead"><div><h2>Tra cứu thống kê một con số</h2><p>Nhập số từ 00 đến 99 để xem lịch sử xuất hiện và tần suất theo thời gian</p></div><span class="tag">00–99</span></div>
+   <div class="sectionhead"><div><h2>Tra cứu thống kê một con số</h2><p>Thống kê cố định từ 01/01/2025 đến kỳ mới nhất có trong dữ liệu</p></div><span class="tag">00–99</span></div>
    <div class="filters">
     <label class="muted" for="singleNumber">Con số</label><input id="singleNumber" type="text" inputmode="numeric" maxlength="2" placeholder="Ví dụ: 27" style="width:100px;font-size:20px;font-weight:800;text-align:center">
-    <label class="muted" for="singleMode">Phạm vi</label><select id="singleMode"><option value="loto">Lô tô G1–G7 (26 số/kỳ)</option><option value="db">Giải Đặc biệt (2 số cuối)</option></select>
-    <label class="muted" for="singleRange">Khoảng thời gian</label><select id="singleRange"><option value="all">Toàn bộ dữ liệu</option><option value="30">30 kỳ gần nhất</option><option value="90">90 kỳ gần nhất</option><option value="365">365 kỳ gần nhất</option><option value="1000">1.000 kỳ gần nhất</option></select>
     <button class="btn primary" id="singleSearch">Thống kê</button>
    </div>
-   <p id="singleMessage" class="muted" style="font-size:11px;margin:12px 0 0">Chọn một số để bắt đầu tra cứu.</p>
+   <p id="singleMessage" class="muted" style="font-size:11px;margin:12px 0 0">Nhập một số từ 00 đến 99 để bắt đầu.</p>
   </div>
   <div id="singleResults" style="display:none">
    <div class="grid stats">
-    <div class="card"><div class="stathead">Tổng số lần xuất hiện</div><div class="statnum" id="singleTotal">—</div><div class="statfoot" id="singleTotalNote">—</div></div>
-    <div class="card"><div class="stathead">Tỷ lệ kỳ có xuất hiện</div><div class="statnum" id="singleRate">—</div><div class="statfoot" id="singleRateNote">—</div></div>
-    <div class="card"><div class="stathead">Đang gan</div><div class="statnum" id="singleGap">—</div><div class="statfoot" id="singleGapNote">Số kỳ từ lần gần nhất</div></div>
-    <div class="card"><div class="stathead">Khoảng cách TB giữa lần về</div><div class="statnum" id="singleAvgGap">—</div><div class="statfoot">Tính theo số kỳ</div></div>
+    <div class="card"><div class="stathead">Lần xuất hiện trong 26 số lô tô</div><div class="statnum" id="singleTotal">—</div><div class="statfoot" id="singleTotalNote">—</div></div>
+    <div class="card"><div class="stathead">Lần xuất hiện ở giải Đặc biệt</div><div class="statnum" id="singleDbTotal">—</div><div class="statfoot" id="singleDbNote">—</div></div>
+    <div class="card"><div class="stathead">Số ngày chưa về lô tô</div><div class="statnum" id="singleGap">—</div><div class="statfoot" id="singleGapNote">—</div></div>
+    <div class="card"><div class="stathead">Số ngày chưa về Đặc biệt</div><div class="statnum" id="singleDbGap">—</div><div class="statfoot" id="singleDbGapNote">—</div></div>
    </div>
    <div class="grid twocol">
-    <div class="card"><div class="sectionhead"><div><h2>Tần suất theo tháng</h2><p>Số lần xuất hiện trong từng tháng của khoảng đã chọn</p></div><span class="tag" id="singleChartTag">—</span></div><div id="singleMonthChart" class="chart" style="height:190px;gap:5px"></div></div>
-    <div class="card"><div class="sectionhead"><div><h2>Diễn biến từng kỳ gần đây</h2><p>Số lần xuất hiện trong mỗi kỳ, tối đa 60 kỳ mới nhất</p></div><span class="tag">THEO KỲ</span></div><div id="singleDrawChart" class="chart" style="height:190px;gap:3px"></div></div>
+    <div class="card"><div class="sectionhead"><div><h2>Tần suất theo tháng từ 2025</h2><p>Số lần xuất hiện trong 26 số thường và giải Đặc biệt</p></div><span class="tag" id="singleChartTag">—</span></div><div id="singleMonthChart" class="chart" style="height:220px;gap:5px"></div><div class="cluster-legend"><span><i class="cluster-dot" style="background:#45d9a4"></i>26 số lô tô</span><span><i class="cluster-dot" style="background:#bd8cf2"></i>Đặc biệt</span></div></div>
+    <div class="card"><div class="sectionhead"><div><h2>Diễn biến 60 kỳ gần nhất</h2><p>Số lần xuất hiện trong mỗi kỳ (lô tô và Đặc biệt)</p></div><span class="tag">THEO KỲ</span></div><div id="singleDrawChart" class="chart" style="height:220px;gap:3px"></div></div>
    </div>
-   <div class="card"><div class="sectionhead"><div><h2>Lịch sử những lần xuất hiện</h2><p id="singleHistoryNote">Ngày quay và số lần xuất hiện trong kỳ</p></div><span class="tag" id="singleHistoryCount">—</span></div><div class="tablewrap"><table><thead><tr><th>Ngày quay</th><th>Số lần</th><th>Kết quả chứa số</th><th>Số kỳ cách lần trước</th></tr></thead><tbody id="singleHistoryRows"></tbody></table></div></div>
+   <div class="card"><div class="sectionhead"><div><h2>Lịch sử những lần xuất hiện</h2><p id="singleHistoryNote">Ngày quay và vị trí xuất hiện</p></div><span class="tag" id="singleHistoryCount">—</span></div><div class="tablewrap"><table><thead><tr><th>Ngày quay</th><th>26 số lô tô</th><th>Giải Đặc biệt</th></tr></thead><tbody id="singleHistoryRows"></tbody></table></div></div>
   </div>
  </section>
 
@@ -749,41 +747,63 @@ function heatCanvasHover(e){
  const m=heatData.months[col];$('heatTooltip').textContent='Số '+String(n).padStart(2,'0')+' · '+m.label+' · '+m.counts[n]+' lần / '+m.draws+' kỳ · '+(m.rates[n]).toFixed(2)+' lượt/100 kỳ · Z '+m.z[n].toFixed(2);
 }
 
+function calendarDaysBetween(from,to){
+ const parse=s=>{const [d,m,y]=String(s||'').split('/').map(Number);return Date.UTC(y,m-1,d)};
+ return Math.max(0,Math.floor((parse(to)-parse(from))/86400000));
+}
 function renderSingleNumber(){
  const raw=$('singleNumber').value.trim();
- if(!/^\\d{1,2}$/.test(raw)){ $('singleMessage').textContent='Vui lòng nhập một số từ 00 đến 99.';$('singleResults').style.display='none';return; }
- const number=raw.padStart(2,'0'),mode=$('singleMode').value,range=$('singleRange').value;
- const list=range==='all'?draws:draws.slice(0,+range),asc=list.slice().reverse();
- const occurrences=[];
- asc.forEach((d,i)=>{
-  const values=mode==='db'?[dbNum(d)]:nums(d);
-  const matched=values.filter(v=>pad2(v)===number);
-  if(matched.length)occurrences.push({date:d.date,index:i,count:matched.length,values:matched});
- });
- const total=occurrences.reduce((s,x)=>s+x.count,0),hitRate=list.length?occurrences.length/list.length:0;
- const currentGap=occurrences.length?asc.length-1-occurrences[occurrences.length-1].index:asc.length;
- const gaps=occurrences.slice(1).map((x,i)=>x.index-occurrences[i].index);
- const avgGap=gaps.length?average(gaps):null;
- $('singleResults').style.display='block';
- $('singleMessage').textContent='Đang thống kê số '+number+' · '+(mode==='db'?'riêng giải Đặc biệt':'lô tô G1–G7')+' · '+list.length.toLocaleString('vi-VN')+' kỳ, từ '+(list[list.length-1]?.date||'—')+' đến '+(list[0]?.date||'—')+'.';
- $('singleTotal').textContent=total.toLocaleString('vi-VN');
- $('singleTotalNote').textContent=occurrences.length.toLocaleString('vi-VN')+' kỳ có số này';
- $('singleRate').textContent=(hitRate*100).toFixed(2)+'%';
- $('singleRateNote').textContent=occurrences.length+' / '+list.length+' kỳ có xuất hiện';
- $('singleGap').textContent=currentGap.toLocaleString('vi-VN');
- $('singleGapNote').textContent=occurrences.length?'Tính từ kỳ mới nhất đến lần gần nhất':'Chưa xuất hiện trong khoảng dữ liệu';
- $('singleAvgGap').textContent=avgGap===null?'—':avgGap.toFixed(1);
- $('singleChartTag').textContent=number+' · '+occurrences.length+' kỳ';
+ if(!/^\\d{1,2}$/.test(raw)){
+  $('singleMessage').textContent='Vui lòng nhập một số từ 00 đến 99.';
+  $('singleResults').style.display='none';return;
+ }
+ if(!draws.length){$('singleMessage').textContent='Chưa có dữ liệu để thống kê.';return;}
+ const number=raw.padStart(2,'0');
+ const list=draws.filter(d=>{const [dd,mm,yy]=d.date.split('/').map(Number);return yy>=2025;});
+ if(!list.length){$('singleMessage').textContent='Kho dữ liệu hiện chưa có kỳ nào từ năm 2025.';$('singleResults').style.display='none';return;}
+ const asc=list.slice().reverse(),lotoOccurrences=[],dbOccurrences=[];
  const monthMap=new Map();
- occurrences.forEach(o=>{const [dd,mm,yy]=o.date.split('/'),key=mm+'/'+yy;monthMap.set(key,(monthMap.get(key)||0)+o.count)});
- const months=Array.from(monthMap.entries()).slice(-18),monthMax=Math.max(1,...months.map(x=>x[1]));
- $('singleMonthChart').innerHTML=months.length?months.map(([label,v])=>'<div class="single-bar"><b>'+v+'</b><div class="bar" style="height:'+Math.max(4,v/monthMax*100)+'%"></div><small>'+label+'</small></div>').join(''):'<div class="single-empty">Chưa có lần xuất hiện</div>';
- const recent=asc.slice(-60),drawVals=recent.map(d=>{const vals=mode==='db'?[dbNum(d)]:nums(d);return vals.filter(v=>pad2(v)===number).length}),drawMax=Math.max(1,...drawVals);
- $('singleDrawChart').innerHTML=recent.length?recent.map((d,i)=>'<div class="single-bar" title="'+escapeHtml(d.date)+': '+drawVals[i]+' lần"><b>'+drawVals[i]+'</b><div class="bar" style="height:'+Math.max(3,drawVals[i]/drawMax*100)+'%;opacity:'+(drawVals[i]?'1':'.22')+'"></div><small>'+(i%Math.max(1,Math.ceil(recent.length/8))===0?d.date.slice(0,5):'')+'</small></div>').join(''):'<div class="single-empty">Chưa có dữ liệu</div>';
- $('singleHistoryCount').textContent=occurrences.length+' kỳ xuất hiện';
- $('singleHistoryNote').textContent='Hiển thị tối đa 200 lần gần nhất · khoảng cách tính theo kỳ';
- const shown=occurrences.slice(-200).reverse();
- $('singleHistoryRows').innerHTML=shown.length?shown.map((o,i)=>{const prev=occurrences[occurrences.length-1-(i+1)];const gap=prev?o.index-prev.index:'—';return '<tr><td>'+escapeHtml(o.date)+'</td><td><b>'+o.count+'</b></td><td>'+o.values.map(v=>'<span class="number small">'+escapeHtml(v)+'</span>').join(' ')+'</td><td>'+(gap==='—'?'—':gap)+'</td></tr>'}).join(''):'<tr><td colspan="4" class="single-empty">Số '+number+' chưa xuất hiện trong khoảng dữ liệu này.</td></tr>';
+ const firstMonth='2025-01',latestParts=list[0].date.split('/').map(Number);
+ const latestKey=latestParts[2]+'-'+String(latestParts[1]).padStart(2,'0');
+ let cursor=new Date(Date.UTC(2025,0,1)),last=new Date(Date.UTC(latestParts[2],latestParts[1]-1,1));
+ while(cursor<=last){const key=cursor.getUTCFullYear()+'-'+String(cursor.getUTCMonth()+1).padStart(2,'0');monthMap.set(key,{label:String(cursor.getUTCMonth()+1).padStart(2,'0')+'/'+cursor.getUTCFullYear(),loto:0,db:0});cursor.setUTCMonth(cursor.getUTCMonth()+1);}
+ asc.forEach((d,i)=>{
+  const key=d.date.split('/').slice(1).join('/');
+  const monthKey=d.date.split('/')[2]+'-'+d.date.split('/')[1];
+  const month=monthMap.get(monthKey);
+  const values=nums(d).map(pad2),matched=values.filter(v=>v===number);
+  const dbMatch=dbNum(d)===number;
+  if(matched.length){lotoOccurrences.push({date:d.date,index:i,values:matched});if(month)month.loto+=matched.length;}
+  if(dbMatch){dbOccurrences.push({date:d.date,index:i,value:dbNum(d)});if(month)month.db++;}
+ });
+ const latestDate=list[0].date,lastLoto=lotoOccurrences.at(-1)?.date||null,lastDb=dbOccurrences.at(-1)?.date||null;
+ const lotoDays=lastLoto?calendarDaysBetween(lastLoto,latestDate):null;
+ const dbDays=lastDb?calendarDaysBetween(lastDb,latestDate):null;
+ const lotoTotal=lotoOccurrences.reduce((n,x)=>n+x.values.length,0),months=[...monthMap.values()];
+ $('singleResults').style.display='block';
+ $('singleMessage').textContent='Số '+number+' · từ 01/01/2025 đến '+latestDate+' · '+list.length.toLocaleString('vi-VN')+' kỳ có trong dữ liệu.';
+ $('singleTotal').textContent=lotoTotal.toLocaleString('vi-VN');
+ $('singleTotalNote').textContent=lotoOccurrences.length.toLocaleString('vi-VN')+' kỳ có mặt · đếm trên 26 vị trí lô tô/kỳ';
+ $('singleDbTotal').textContent=dbOccurrences.length.toLocaleString('vi-VN');
+ $('singleDbNote').textContent='Số lần về ở 2 số cuối giải Đặc biệt';
+ $('singleGap').textContent=lotoDays===null?'—':lotoDays.toLocaleString('vi-VN');
+ $('singleGapNote').textContent=lastLoto?'Lần gần nhất: '+lastLoto:'Chưa xuất hiện trong dữ liệu từ 2025';
+ $('singleDbGap').textContent=dbDays===null?'—':dbDays.toLocaleString('vi-VN');
+ $('singleDbGapNote').textContent=lastDb?'Lần gần nhất: '+lastDb:'Chưa xuất hiện trong dữ liệu từ 2025';
+ $('singleChartTag').textContent=number+' · '+months.length+' tháng';
+ const maxMonth=Math.max(1,...months.flatMap(m=>[m.loto,m.db]));
+ $('singleMonthChart').innerHTML=months.length?months.map(m=>'<div class="single-bar" title="'+m.label+' · Lô tô '+m.loto+' lần · ĐB '+m.db+' lần"><b>'+m.loto+(m.db?' / '+m.db:'')+'</b><div style="display:flex;align-items:end;gap:2px;height:100%;width:100%;justify-content:center"><div class="bar" style="height:'+Math.max(2,m.loto/maxMonth*100)+'%;background:linear-gradient(180deg,#45d9a4,#1a8d83)"></div><div class="bar" style="height:'+Math.max(2,m.db/maxMonth*100)+'%;background:linear-gradient(180deg,#bd8cf2,#7650a8)"></div></div><small>'+m.label+'</small></div>').join(''):'<div class="single-empty">Chưa có dữ liệu theo tháng</div>';
+ const recent=asc.slice(-60),drawVals=recent.map(d=>({loto:nums(d).filter(v=>pad2(v)===number).length,db:dbNum(d)===number?1:0}));
+ const drawMax=Math.max(1,...drawVals.flatMap(x=>[x.loto,x.db]));
+ $('singleDrawChart').innerHTML=recent.length?recent.map((d,i)=>'<div class="single-bar" title="'+escapeHtml(d.date)+': lô tô '+drawVals[i].loto+' lần, ĐB '+drawVals[i].db+' lần"><b>'+drawVals[i].loto+(drawVals[i].db?' / 1':'')+'</b><div style="display:flex;align-items:end;gap:1px;height:100%;width:100%;justify-content:center"><div class="bar" style="height:'+Math.max(2,drawVals[i].loto/drawMax*100)+'%"></div><div class="bar" style="height:'+Math.max(2,drawVals[i].db/drawMax*100)+'%;background:#bd8cf2"></div></div><small>'+(i%Math.max(1,Math.ceil(recent.length/8))===0?d.date.slice(0,5):'')+'</small></div>').join(''):'<div class="single-empty">Chưa có dữ liệu</div>';
+ const totalHits=lotoOccurrences.length+dbOccurrences.length;
+ $('singleHistoryCount').textContent=totalHits.toLocaleString('vi-VN')+' lượt';
+ $('singleHistoryNote').textContent='Các kỳ có số '+number+' · từ 01/01/2025 đến '+latestDate;
+ const rows=asc.filter(d=>nums(d).some(v=>pad2(v)===number)||dbNum(d)===number).reverse();
+ $('singleHistoryRows').innerHTML=rows.length?rows.map(d=>{
+  const vals=nums(d).filter(v=>pad2(v)===number),db=dbNum(d)===number;
+  return '<tr><td>'+escapeHtml(d.date)+'</td><td>'+(vals.length?vals.map(()=>'<span class="number small">'+number+'</span>').join(' '):'—')+'</td><td>'+(db?'<span class="dbtext">'+number+'</span>':'—')+'</td></tr>';
+ }).join(''):'<tr><td colspan="3" class="single-empty">Số '+number+' chưa xuất hiện từ năm 2025 trong dữ liệu hiện có.</td></tr>';
 }
 function coldRows(last){return last.map((v,i)=>({n:String(i).padStart(2,'0'),gap:v<0?draws.length:v,seen:v<0?'Chưa xuất hiện':draws[v].date})).sort((a,b)=>b.gap-a.gap)}
 function parseLiveApi(payload){
