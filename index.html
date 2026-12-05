@@ -681,7 +681,8 @@ function matchTwoClusters(prev,current){
 }
 function renderTwoClusterView(){
  if(!draws.length)return;
- const asc=draws.slice().reverse(),fits=[];
+ // Biểu đồ chỉ hiển thị 120 kỳ mới nhất; không cần fit toàn bộ lịch sử 7.600+ kỳ mỗi lần tải.
+ const asc=draws.slice(0,120).reverse(),fits=[];
  let prev=null;
  for(const draw of asc){
   const fit=fitTwoCircularClusters(prizeNums(draw));
