@@ -948,7 +948,14 @@ async function renderPrediction(){
    const centers=latest.centers;
    const virtualHistory=draws.slice(0,7).flatMap(d=>nums(d).map(Number));
    const virtualCenter=circularCenter(virtualHistory);
-   const virtualStrength=virtualHistory.length?Math.min(1,Math.hypot(virtualHistory.reduce((a,v)=>a+Math.cos(2*Math.PI*v/100),0),virtualHistory.reduce((a,v)=>a+Math.sin(2*Math.PI*v/100),0))/virtualHistory.length):0;
+   const vx=virtualHistory.reduce((a,v)=>a+Math.cos(2*Math.PI*v/100),0),vy=virtualHistory.reduce((a,v)=>a+Math.sin(2*Math.PI*v/100),0);
+   const vn=virtualHistory.length,vr=vn?Math.hypot(vx,vy)/vn:0,vz=vn*vr*vr;
+   const rayleighP=vn?Math.min(1,Math.exp(-vz)*(1+(2*vz-vz*vz)/(4*vn)-(24*vz-132*vz*vz+76*vz*vz*vz-9*vz*vz*vz*vz)/(288*vn*vn))):1;
+   const densityCounts=Array.from({length:100},(_,c)=>virtualHistory.reduce((n,v)=>n+(circularDistance(v,c)<=5?1:0),0));
+   const maxDensity=Math.max(0,...densityCounts);let tail=0,comb=Math.pow(.89,vn);
+   for(let k=0;k<=vn;k++){if(k>=maxDensity)tail+=comb;comb*=((vn-k)/(k+1))*(.11/.89)}
+   const scanP=Math.min(1,tail*100),virtualEvidence=Math.max(rayleighP,scanP);
+   const virtualStrength=rayleighP<.05&&scanP<.05?Math.max(0,Math.min(1,(.05-virtualEvidence)/.045)):0;
    const recentFreq=freqFor(draws.slice(0,Math.min(30,draws.length)));
    const asc=draws.slice().reverse(),occurrences=Array.from({length:100},()=>[]);
    asc.forEach((d,i)=>nums(d).forEach(v=>{const n=Number(v);if(n>=0&&n<100)occurrences[n].push(i)}));
