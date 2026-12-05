@@ -747,7 +747,7 @@ function parseLiveApi(payload){
   for(const k of keys)data[k]=Array.isArray(src[k])?src[k].map(v=>String(v??'').trim()).filter(Boolean):[];
   const date=String(row.date||'').trim();
   const total=['db','g1','g2','g3','g4','g5','g6','g7'].reduce((n,k)=>n+data[k].length,0);
-  if(!/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(date)||total!==27)return null;
+  if(!/^\d{2}\/\d{2}\/\d{4}$/.test(date)||total!==27)return null;
   return {date,data};
  }).filter(Boolean);
 }
