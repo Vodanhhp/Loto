@@ -971,10 +971,11 @@ async function renderPrediction(){
     return {v,score:total,clusterDistance:dCluster,virtualDistance:dVirtual,cycle:cycleScore[v],frequency:recentFreq[v]};
    }).sort((a,b)=>b.score-a.score||a.v-b.v).slice(0,count);
    saved={date:today,generatedAt:new Date().toISOString(),dataThrough:draws[0].date,count,score:Number((score*100).toFixed(1)),centers,virtualCenter,virtualStrength:Number(virtualStrength.toFixed(3)),longRadius:Number(longRadius.toFixed(2)),stability:Number(Math.max(0,Math.min(100,100*(1-Math.abs(delta)/25))).toFixed(1)),state:delta<-.04?'Khoảng cách hai cụm đang thu hẹp':delta>.04?'Khoảng cách hai cụm đang mở rộng':'Hai cụm tương đối ổn định',ranked:ranked.map(x=>({v:x.v,score:Number(x.score.toFixed(4))})),explanation:'Bộ số được xếp hạng bằng điểm tổng hợp: 40% mức gần hai tâm hội tụ–phân kỳ, 25% mức gần tâm ảo (có điều chỉnh theo độ tập trung), 20% chỉ báo chu kỳ vận động từ khoảng cách giữa các lần xuất hiện, và 15% tần suất 30 kỳ gần nhất. Chỉ báo chu kỳ đo tính đều đặn và vị trí tương đối trong nhịp lịch sử; không có nghĩa số đã gan thì chắc chắn sắp về. Bộ dự đoán được khóa theo ngày Việt Nam và dùng chung cho mọi lượt truy cập.'};
-   try{
-    await fetch(supa,{method:'POST',headers:{...headers,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({prediction_date:today,payload:saved})});
-    const winner=await readToday();if(winner)saved=winner;
-   }catch(writeError){console.warn('Không lưu được bộ dự đoán ngày lên máy chủ:',writeError)}
+   const writeResponse=await fetch(supa,{method:'POST',headers:{...headers,'Content-Type':'application/json','Prefer':'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({prediction_date:today,payload:saved})});
+   if(!writeResponse.ok)throw Error('Không thể khóa bộ dự đoán trên máy chủ (HTTP '+writeResponse.status+')');
+   const winner=await readToday();
+   if(!winner)throw Error('Máy chủ chưa xác nhận bộ dự đoán đã được lưu');
+   saved=winner;
   }
   $('predictionDate').textContent='Bộ dự đoán ngày '+today.split('-').reverse().join('/')+' · dữ liệu đến '+(saved.dataThrough||draws[0].date)+' · cố định trong ngày';
   $('predictionCount').textContent=(saved.count||saved.ranked.length)+' / 27';
