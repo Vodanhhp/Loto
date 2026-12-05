@@ -143,7 +143,16 @@ ${css}
 @keyframes loto-progress{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
 @media(prefers-reduced-motion:reduce){.loading-spinner,.loading-track span{animation:none}}
 </style></head>
-<body>${html}<div class="app">
+<body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
+ <div class="loading-card">
+  <div class="loading-spinner" aria-hidden="true"></div>
+  <div class="loading-title" id="loadingTitle">LotoLab đang khởi động</div>
+  <div class="loading-message" id="loadingMessage">Vui lòng chờ trong giây lát, chương trình đang tải dữ liệu lịch sử.</div>
+  <div class="loading-track" aria-hidden="true"><span></span></div>
+  <div class="loading-foot" id="loadingFoot">Đang kết nối nguồn dữ liệu…</div>
+ </div>
+</div>
+<div class="app">
 <aside class="sidebar">
  <div class="brand"><img class="brand-logo" src="/icon-247.svg" alt="247"><div><b>LotoLab</b><small>HỆ SINH THÁI 247</small></div></div>
  <div class="navlabel">KHÔNG GIAN LÀM VIỆC</div>
