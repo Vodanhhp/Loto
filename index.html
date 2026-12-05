@@ -1089,6 +1089,7 @@ async function loadData(forceNetwork=false){if(loading)return;loading=true;setLo
   if(live.length)setStatus('Đã tải mới và lưu bộ nhớ tạm · '+live.length+' kỳ từ Xổ Số VN API; tổng kho '+draws.length.toLocaleString('vi-VN')+' kỳ. Kỳ mới nhất: '+draws[0].date+'.');
   else setStatus('Đã tải kho lịch sử và lưu bộ nhớ tạm ('+draws.length.toLocaleString('vi-VN')+' kỳ). API mới chưa khả dụng: '+liveError+'.',false);
   render();
+  const activePage=document.querySelector('.page.active')?.id||'overview';if(activePage!=='overview')await ensurePageRendered(activePage);
  }catch(e){setStatus('Không tải được dữ liệu: '+e.message,false);$('latestResults').textContent='Không có dữ liệu để hiển thị.';toast('Lỗi tải dữ liệu: '+e.message)}
  finally{loading=false;$('refreshBtn').classList.remove('loading');hideLoading()}
 }
