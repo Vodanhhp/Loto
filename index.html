@@ -142,6 +142,69 @@ ${css}
 @keyframes loto-spin{to{transform:rotate(360deg)}}
 @keyframes loto-progress{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
 @media(prefers-reduced-motion:reduce){.loading-spinner,.loading-track span{animation:none}}
+
+/* LotoLab / 247 shared light workspace theme */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f3f6f5;--panel:#fff;--panel2:#f7faf9;--line:#e6ece9;--text:#172b28;--muted:#5f7268;--green:#176b5c;--gold:#b77a2d;--red:#c25850;--blue:#4d7ec5;color-scheme:light}
+body{background:var(--bg);color:var(--text);font-family:'Be Vietnam Pro',Arial,sans-serif}
+.sidebar{background:#102f2b;border-color:#294640;color:#dce9e6}
+.brand b{color:#fff}.brand small{color:#a9c5bc}
+.brand-logo{width:40px;height:40px;object-fit:contain}
+.navlabel{color:#a9c5bc}
+.nav button{color:#b9cfca}
+.nav button.active,.nav button:hover{background:#1e4943;color:#fff}
+.nav button.active{box-shadow:inset 3px 0 #56c4a8}
+.sidebottom{color:#a9c5bc;border-color:#294640}
+.main{color:var(--text)}
+.eyebrow{color:#60736f}
+.topbar h1{color:#18332f}
+.pill{border-color:#e6ece9;background:#fff;color:#52665f}
+.btn{border:1px solid #176b5c;background:#176b5c;color:#fff}
+.btn:hover{background:#10594c}
+.btn.primary{background:#176b5c;color:#fff;border-color:#176b5c}
+.notice{border-color:#f0d8ad;background:#fff5e7;color:#95601f}
+.notice.live{border-color:#bfe5d5;background:#e9f7f0;color:#23835f}
+.card{background:#fff;border-color:#e6ece9;box-shadow:0 3px 12px #163d330a}
+.stathead,.sectionhead p,.prizelabel,.muted{color:#5f7268}
+.statfoot{color:#71827b}.statfoot strong{color:#176b5c}
+.staticon{background:#edf3f0;color:#176b5c}
+.tag{color:#176b5c;background:#edf3f0}
+.resultbox{border-color:#e6ece9}
+.number{background:#f2f6f4;border-color:#dce7e2;color:#18332f}
+.number.db{background:#fff5e7;border-color:#f0d8ad;color:#95601f}
+th{color:#60736f;background:#f7faf9;border-color:#e6ece9}
+td{border-color:#e6ece9;color:#263b35}
+tbody tr:hover{background:#f7faf9}
+.filters input,.filters select,.heat-focus select{background:#fff;border-color:#d8e4e0;color:#18332f}
+.freqcell{background:#f7faf9;border-color:#e1eae6;color:#18332f}
+.freqcell small{color:#60736f}
+.freqcell.hot{border-color:#9bd4bd;background:#e9f7f0}
+.freqcell.cold{border-color:#efd8ad;background:#fff5e7}
+.empty{color:#71827b}
+.footer{color:#71827b}
+.toast{background:#e9f7f0;border-color:#bfe5d5;color:#176b5c;box-shadow:0 8px 24px #163d3318}
+.virtual-cell{background:#f2f6f4;border-color:#d8e4e0;color:#18332f}
+.virtual-cell.focus{background:#e2f2eb;color:#10594c;border-color:#38a889;box-shadow:0 0 12px #176b5c22}
+.virtual-hero{border-color:#cfe0d9;background:radial-gradient(circle,#e2f2eb,#f7faf9 70%)}
+.virtual-number{color:#176b5c;text-shadow:none}
+.cluster-num{background:#edf3f0;color:#60736f}
+.cluster-num.a{background:#d7f1e5;color:#145d49;outline-color:#38a889}
+.cluster-num.b{background:#eee3fa;color:#62418a;outline-color:#bd8cf2}
+.cluster-num.center-a{background:#38a889;color:#fff}
+.cluster-num.center-b{background:#bd8cf2;color:#fff}
+.heat-scroll,.motion-chart{background:#fff;border-color:#e6ece9}
+.heat-tooltip{color:#18332f}
+.motion-note{background:#fff8e8;color:#79551a;border-left-color:#e6b85c}
+.single-bar b,.baritem b{color:#18332f}
+.single-bar small,.baritem small{color:#60736f}
+.loading-overlay{background:rgba(16,47,43,.42)}
+.loading-card{background:#fff;color:#18332f;border:1px solid #d8e4e0;box-shadow:0 20px 70px #163d3326}
+.loading-spinner{border-color:#dce9e3;border-top-color:#176b5c}
+.loading-message{color:#52665f}
+.loading-track{background:#e6ece9}
+.loading-track span{background:#176b5c}
+.loading-foot{color:#71827b}
+@media(max-width:700px){.sidebar{background:#102f2b}.main{background:var(--bg)}}
 </style></head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
  <div class="loading-card">
