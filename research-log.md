@@ -135,3 +135,12 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Tính số ngày kể từ lần xuất hiện gần nhất theo chênh lệch ngày lịch giữa lần về gần nhất và ngày kỳ mới nhất; hiển thị riêng cho lô tô và Đặc biệt.
 - Bổ sung biểu đồ tần suất theo tháng và diễn biến 60 kỳ gần nhất, phân biệt hai chuỗi lô tô/Đặc biệt; bổ sung bảng lịch sử các kỳ có số.
 - Đây là thống kê mô tả dữ liệu đã tải, không phải dự báo. Nếu dữ liệu lịch sử thiếu kỳ hoặc chưa cập nhật, kết quả phản ánh đúng phần dữ liệu hiện có.
+
+
+## 2026-12-05 — Sửa tra cứu một số và tối ưu Sổ kết quả
+
+- Sửa lỗi nghiêm trọng ở xác thực đầu vào mục “Thống kê một số”: biểu thức chính quy bị escape thừa khiến số nhập hợp lệ không được chấp nhận. Đồng thời bỏ hai event listener tham chiếu đến phần tử không tồn tại (`singleMode`, `singleRange`), vốn có thể làm dừng toàn bộ quá trình khởi tạo JavaScript.
+- Giữ phạm vi thống kê số từ 01/01/2025 đến kỳ mới nhất hiện có: đếm riêng số lần xuất hiện trong 26 vị trí G1–G7 và số lần về ở 2 số cuối giải Đặc biệt; tính ngày chưa xuất hiện theo ngày lịch; biểu đồ theo tháng và 60 kỳ gần nhất.
+- Mục “Sổ kết quả” bổ sung bộ lọc 1 tuần, 1 tháng, 1 năm, 10 năm và tất cả. Mặc định là 1 tuần gần nhất; có thể lọc ngày cụ thể và xóa lọc để quay lại khoảng thời gian đã chọn.
+- Sổ kết quả chỉ dựng các dòng thuộc khoảng thời gian được chọn, kèm số kỳ đang hiển thị/tổng số kỳ. Dữ liệu lịch sử đầy đủ vẫn được nạp làm nguồn chung cho các mục phân tích khác; thay đổi này tối ưu phần hiển thị sổ kết quả, chưa thay đổi chiến lược tải kho CSV tổng thể.
+- Commit giao diện: ca7ce7140c26a98824791dccbdea1930b05a88e3.
