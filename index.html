@@ -418,6 +418,7 @@ tbody tr:hover{background:#f7faf9}
  </div>
 </section>
  <section class="page" id="convergence">
+  <div id="convergenceBuildStatus" class="notice live" style="display:none;margin-bottom:16px"><span>◌</span><div><b id="convergenceBuildTitle">Đang chuẩn bị phân tích</b><p id="convergenceBuildMessage" style="margin:5px 0 0">LotoLab đang chuẩn bị dữ liệu.</p><div style="height:6px;background:#dce8e3;border-radius:8px;overflow:hidden;margin-top:10px"><div id="convergenceBuildBar" style="height:100%;width:8%;background:#176b5c;border-radius:8px;transition:width .2s"></div></div></div></div>
   <div class="notice live"><span>◎</span><div><b>Mô hình tâm động:</b> mỗi kỳ được so với tâm tính từ các kỳ trước đó. Chỉ dùng 26 số G1–G7, không dùng giải Đặc biệt. Đây là phép thử thống kê, không phải dự đoán chắc chắn.</div></div>
   <div class="card" style="margin-bottom:16px">
    <div class="sectionhead"><div><h2>Thiết lập cửa sổ tâm ảo</h2><p>Tâm được tính từ các kỳ trước; sau đó đo 26 số của kỳ kế tiếp</p></div><div class="filters"><label for="convWindow" class="muted">Số kỳ làm nền</label><select id="convWindow"><option value="3">3 kỳ</option><option value="5">5 kỳ</option><option value="7" selected>7 kỳ</option><option value="14">14 kỳ</option><option value="21">21 kỳ</option><option value="30">30 kỳ</option><option value="60">60 kỳ</option></select></div></div>
@@ -526,9 +527,7 @@ tbody tr:hover{background:#f7faf9}
  <div class="motion-note" style="margin-top:16px"><b>Kết luận kiểm định hiện tại:</b> với 2.000 lần hoán vị cặp S–R, chưa phát hiện bằng chứng về chu kỳ ổn định. p tương quan lớn nhất ≈ 0,875; p độ biến thiên khoảng cách giữa các đợt ≈ 0,390. Các mức vận động cao không cho thấy giai đoạn ổn định sau đó khác biệt có ý nghĩa. Không diễn giải các đợt này thành tín hiệu dự báo.</div>
  <p class="muted" style="font-size:11px;margin-top:12px">Dữ liệu: 7.633 kỳ, 01/10/2005–03/12/2026. Ngưỡng vận động mạnh: M ≥ 8,272. Khoảng cách tối thiểu 16 kỳ giữa các sự kiện để giảm đếm trùng. Do Δ được tính bằng cửa sổ 3 kỳ chồng lấn, phép kiểm định xáo trộn trực tiếp M không được dùng; thay vào đó hoán vị S và R rồi tính lại M để bảo toàn hiệu ứng chồng lấn.</p>
 </section>
-</main></div><div class="toast" id="toast"></div>
-
- <section class="page" id="research">
+<section class="page" id="research">
   <div class="notice live"><span>▣</span><div><b>Sổ nghiên cứu LotoLab:</b> ghi lại giả thuyết, phương pháp, kết quả kiểm định và quyết định nghiên cứu. Đây là hồ sơ nghiên cứu mô tả, không phải công cụ bảo đảm dự đoán.</div></div>
   <div class="grid stats">
    <div class="card"><div class="stathead">Phạm vi dữ liệu <span class="staticon">▤</span></div><div class="statnum">7.633</div><div class="statfoot">Kỳ XSMB · 01/10/2005–03/12/2026 theo bản dữ liệu đã kiểm tra</div></div>
@@ -584,6 +583,9 @@ tbody tr:hover{background:#f7faf9}
    <p class="muted" style="font-size:11px">Diễn giải: có dấu hiệu kém ổn định sau khi chuyển cụm, nhưng đây là tính chất của cách phân hoạch và dữ liệu lịch sử; chưa chứng minh khả năng dự báo kết quả xổ số.</p>
   </div>
  </section>
+</main></div><div class="toast" id="toast"></div>
+
+ 
 
 <script>
 const DATA_URL='https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb-2-digits.csv';
@@ -1103,7 +1105,19 @@ async function ensurePageRendered(page){
  else if(page==='frequency')renderFreq();
  else if(page==='gan')renderGan();
  else if(page==='special')renderSpecial();
- else if(page==='convergence'){renderConvergence();await renderTwoClusterView()}
+ else if(page==='convergence'){
+  const box=$('convergenceBuildStatus');box.style.display='flex';$('convergenceBuildTitle').textContent='Đang kiểm tra bộ nhớ mô hình';$('convergenceBuildMessage').textContent='Đang đọc kết quả phân tích đã lưu trên thiết bị. Nếu chưa có, LotoLab sẽ xây dựng mô hình từ toàn bộ lịch sử.';$('convergenceBuildBar').style.width='8%';
+  await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+  try{
+   const cached=await readTwoClusterCache(),key=lotoModelKey();
+   if(cached&&cached.key===key&&Array.isArray(cached.model)&&cached.model.length){$('convergenceBuildTitle').textContent='Đã tìm thấy mô hình đã lưu';$('convergenceBuildMessage').textContent='Đang dựng biểu đồ và các chỉ số từ mô hình đã lưu.';$('convergenceBuildBar').style.width='88%'}
+   else{$('convergenceBuildTitle').textContent='Đang xây dựng mô hình hai cụm';$('convergenceBuildMessage').textContent='Đang phân tích toàn bộ '+draws.length.toLocaleString('vi-VN')+' kỳ lịch sử. Bạn có thể chờ tại đây; không có dữ liệu nào bị cắt bớt.';$('convergenceBuildBar').style.width='12%'}
+   await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+   renderConvergence();await renderTwoClusterView();
+   $('convergenceBuildBar').style.width='100%';$('convergenceBuildTitle').textContent='Phân tích hoàn tất';$('convergenceBuildMessage').textContent='Đã dựng xong kết quả từ toàn bộ lịch sử.';box.className='notice live';
+   setTimeout(()=>{box.style.display='none'},1800);
+  }catch(e){$('convergenceBuildTitle').textContent='Chưa thể hoàn tất phân tích';$('convergenceBuildMessage').textContent=e.message;box.className='notice';throw e}
+ }
  else if(page==='virtual')renderVirtualCenter();
  else if(page==='prediction'){await ensureTwoClusterHistory();renderPrediction()}
  else if(page==='heatmap')renderHeatmap();
