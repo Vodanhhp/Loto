@@ -161,3 +161,12 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Sửa menu di động: thay thanh điều hướng cuộn ngang bằng nút mở/đóng danh mục; menu mở dạng lưới hai cột, chuyển một cột trên màn hình rất hẹp; tự đóng sau khi chọn trang; cập nhật `aria-expanded` và `aria-controls`.
 - Đồng bộ màu nền, sidebar, thẻ, nút, trạng thái, bảng, biểu đồ và thành phần dữ liệu theo bảng màu 247; giữ nguyên cấu trúc và logic thống kê.
 - Cần kiểm tra deployment production sau khi Vercel hoàn tất; chưa khẳng định đã kiểm thử tương tác thực tế trên thiết bị.
+
+
+## 2026-12-05 — Khắc phục chậm/đơ mục Hội tụ – Phân kỳ
+
+- Rà soát đường gọi menu: trang `convergence` đã được gắn đúng với nút điều hướng và hàm `renderConvergence()`.
+- Xác định điểm nghẽn đáng kể ở `renderTwoClusterView()`: trước đây thuật toán fit hai cụm chạy trên toàn bộ hơn 7.600 kỳ mỗi lần dữ liệu được tải, trong khi biểu đồ chỉ trình bày 120 kỳ gần nhất.
+- Tối ưu chỉ fit 120 kỳ mới nhất theo đúng phạm vi biểu đồ, vẫn giữ nguyên thuật toán phân cụm, thứ tự thời gian, trạng thái gần nhất và thống kê 29 chuyển tiếp.
+- Giữ nền sáng và bảng màu 247 hiện tại; không thay đổi công thức của trang hội tụ một tâm.
+- Cần kiểm tra trạng thái production và tải trang sau triển khai; chưa tuyên bố đã kiểm thử trực tiếp tương tác trên thiết bị người dùng.
