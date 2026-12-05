@@ -71,6 +71,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
   <button data-page="heatmap"><i>▧</i>Bản đồ nhiệt 100 số</button>
   <button data-page="single-number"><i>⌕</i>Thống kê một số</button>
   <button data-page="gan"><i>◷</i>Lô gan</button>
+  <button data-page="prediction"><i>✦</i>Dự đoán thử nghiệm</button>
   <button data-page="special"><i>★</i>Giải đặc biệt</button>
   <button data-page="convergence"><i>◎</i>Hội tụ – Phân kỳ</button>
   <button data-page="virtual"><i>◉</i>Tâm ảo</button>
@@ -107,6 +108,22 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
  </section>
  <section class="page" id="gan">
   <div class="card"><div class="sectionhead"><div><h2>Bảng lô gan</h2><p>Xếp hạng theo số ngày chưa xuất hiện; đồng thời hiển thị số kỳ gan để đối chiếu — không phải dự đoán</p></div><span class="tag">00–99</span></div><div class="tablewrap"><table><thead><tr><th>Xếp hạng</th><th>Con số</th><th>Số ngày gan</th><th>Số kỳ gan</th><th>Lần xuất hiện gần nhất</th><th>Trạng thái</th></tr></thead><tbody id="ganRows"></tbody></table></div></div>
+ </section>
+ <section class="page" id="prediction">
+  <div class="notice"><span>⚠</span><div><b>Danh sách ứng viên nghiên cứu:</b> số lượng thay đổi theo mức tập trung và độ ổn định của tâm. Đây không phải xác suất trúng hay dự báo đã được chứng minh; cần kiểm định ngoài mẫu trước khi tin dùng.</div></div>
+  <div class="card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Danh sách số cho kỳ tiếp theo</h2><p id="predictionDate">Đang chờ dữ liệu</p></div><div class="filters"><label for="predictionWindow" class="muted">Cửa sổ phân tích</label><select id="predictionWindow"><option value="3">3 kỳ</option><option value="5">5 kỳ</option><option value="7" selected>7 kỳ</option><option value="14">14 kỳ</option><option value="21">21 kỳ</option><option value="30">30 kỳ</option><option value="60">60 kỳ</option></select></div></div>
+   <div class="grid stats">
+    <div class="card"><div class="muted">Số ứng viên đề xuất</div><div class="statnum" id="predictionCount">—</div><div class="statfoot">Từ 4 đến tối đa 27 số</div></div>
+    <div class="card"><div class="muted">Điểm hội tụ tổng hợp</div><div class="statnum" id="predictionScore">—</div><div class="statfoot">0–100, chỉ số thử nghiệm</div></div>
+    <div class="card"><div class="muted">Tâm tham chiếu</div><div class="statnum" id="predictionCenter">—</div><div class="statfoot" id="predictionRadius">Bán kính —</div></div>
+    <div class="card"><div class="muted">Độ ổn định tâm</div><div class="statnum" id="predictionStability">—</div><div class="statfoot">So với các cửa sổ liền trước</div></div>
+   </div>
+   <div class="sectionhead" style="margin-top:18px"><div><h2>Các số được giữ lại</h2><p>Sắp xếp từ gần tâm nhất; tối đa 27 ứng viên</p></div><span class="tag" id="predictionState">Đang tính</span></div>
+   <div id="predictionNumbers" class="freqgrid"></div>
+   <p class="muted" id="predictionExplanation" style="font-size:12px;margin-top:14px">Danh sách được tính lại sau khi tải dữ liệu mới.</p>
+  </div>
+  <div class="card"><h2 style="font-size:15px;margin-top:0">Nguyên tắc thu hẹp danh sách</h2><p class="muted" style="font-size:12px">Khi dữ liệu phân tán hoặc tâm dịch chuyển nhiều, hệ thống giữ danh sách rộng. Khi bán kính nhỏ hơn mức tham chiếu ngẫu nhiên, tâm ổn định qua nhiều cửa sổ và kiểm định tập trung cùng ủng hộ, số ứng viên mới giảm dần. Chỉ khi điểm tổng hợp rất cao mới thu hẹp về 4–5 số. Đây là quy tắc nghiên cứu cần được backtest, không phải bằng chứng rằng các số đó dễ xuất hiện hơn.</p></div>
  </section>
  <section class="page" id="special">
   <div class="grid stats">
@@ -419,7 +436,7 @@ function render(){
  $('coldNumber').textContent=cold.n;$('coldCount').textContent=cold.days===null?'Chưa xuất hiện trong dữ liệu':cold.days+' ngày chưa xuất hiện';$('latestDate').textContent='Ngày '+latest.date;$('latestResults').className='';$('latestResults').innerHTML=renderResults(latest);
  $('frequencyChart').innerHTML=rank.slice(0,10).reverse().map(x=>'<div class="baritem"><b>'+x.v+'</b><div class="bar" style="height:'+Math.max(6,x.v/rank[0].v*100)+'%"></div><small>'+x.n+'</small></div>').join('');
  $('recentRows').innerHTML=draws.slice(0,7).map(d=>'<tr><td>'+escapeHtml(d.date)+'</td><td class="dbtext">'+escapeHtml(dbNum(d))+'</td><td>'+nums(d).map(n=>'<span class="number small">'+n+'</span>').join(' ')+'</td></tr>').join('');
- renderAllRows();renderFreq();renderGan();renderSpecial();renderConvergence();renderTwoClusterView();renderVirtualCenter();renderHeatmap();
+ renderAllRows();renderFreq();renderGan();renderSpecial();renderConvergence();renderTwoClusterView();renderVirtualCenter();renderPrediction();renderHeatmap();
 }
 function renderAllRows(){const filter=$('dateFilter').value;const list=draws.filter(d=>!filter||filter===d.date.split('/').reverse().join('-'));$('allRows').innerHTML=list.map(d=>'<tr><td>'+escapeHtml(d.date)+'</td><td class="dbtext">'+escapeHtml(dbNum(d))+'</td><td>'+nums(d).map(n=>'<span class="number small">'+n+'</span>').join(' ')+'</td></tr>').join('')||'<tr><td colspan="3" class="empty">Không tìm thấy kỳ quay phù hợp</td></tr>'}
 function renderFreq(){const n=$('freqRange').value,list=n==='all'?draws:draws.slice(0,+n),f=freqFor(list),max=Math.max(...f);$('freqGrid').innerHTML=f.map((v,i)=>'<div class="freqcell '+(v===max&&v>0?'hot':v===0?'cold':'')+'"><b>'+String(i).padStart(2,'0')+'</b><small>'+v+' lần</small></div>').join('')}
@@ -511,6 +528,34 @@ function renderVirtualCenter(){
  $('virtualGrid').innerHTML=cells.join('');
 }
 
+function renderPrediction(){
+ if(!draws.length||!$('predictionNumbers'))return;
+ const w=+$('predictionWindow').value||7,asc=draws.slice().reverse();
+ if(asc.length<w)return;
+ const getCenter=arr=>{let sx=0,sy=0;arr.forEach(v=>{const a=2*Math.PI*v/100;sx+=Math.cos(a);sy+=Math.sin(a)});return (Math.round(Math.atan2(sy,sx)*100/(2*Math.PI))+100)%100};
+ const history=asc.slice(-w).flatMap(d=>nums(d).map(Number)),center=getCenter(history),radius=average(history.map(v=>circularDistance(v,center)));
+ const n=history.length,z=n*Math.pow(Math.hypot(...[history.reduce((s,v)=>s+Math.cos(2*Math.PI*v/100),0),history.reduce((s,v)=>s+Math.sin(2*Math.PI*v/100),0)])/n,2);
+ const rayleighP=Math.min(1,Math.exp(-z)*(1+(2*z-z*z)/(4*n)-(24*z-132*z*z+76*z*z*z-9*z*z*z*z)/(288*n*n)));
+ const counts=Array.from({length:100},(_,c)=>history.reduce((s,v)=>s+(circularDistance(v,c)<=5?1:0),0)),maxCount=Math.max(...counts);
+ let tail=0,comb=Math.pow(.89,n);for(let k=0;k<=n;k++){if(k>=maxCount)tail+=comb;comb*=((n-k)/(k+1))*(.11/.89)}
+ const scanP=Math.min(1,tail*100),evidenceP=Math.max(rayleighP,scanP),evidence=Math.max(0,Math.min(1,1-evidenceP/.05));
+ const windowCenters=[];
+ for(let back=4;back>=0;back--){const end=asc.length-back*w;if(end>=w){const h=asc.slice(end-w,end).flatMap(d=>nums(d).map(Number));if(h.length)windowCenters.push(getCenter(h))}}
+ const shifts=[];for(let i=1;i<windowCenters.length;i++)shifts.push(circularDistance(windowCenters[i],windowCenters[i-1]));
+ const meanShift=shifts.length?average(shifts):25,stability=Math.max(0,Math.min(1,1-meanShift/25));
+ const concentration=Math.max(0,Math.min(1,(25-radius)/20));
+ const score=Math.max(0,Math.min(1,.40*concentration+.35*stability+.25*evidence));
+ const count=Math.max(4,Math.min(27,27-Math.round(score*23)));
+ const recentFreq=freqFor(asc.slice(-Math.min(30,asc.length)));
+ const ranked=Array.from({length:100},(_,v)=>({v,d:circularDistance(v,center),f:recentFreq[v]})).sort((a,b)=>a.d-b.d||b.f-a.f||a.v-b.v).slice(0,count);
+ $('predictionDate').textContent='Tính từ '+w+' kỳ gần nhất đến '+asc[asc.length-1].date+' · không dùng giải Đặc biệt';
+ $('predictionCount').textContent=count+' / 27';$('predictionScore').textContent=(score*100).toFixed(1);$('predictionCenter').textContent=String(center).padStart(2,'0');$('predictionRadius').textContent='Bán kính '+radius.toFixed(2)+' / 25';
+ $('predictionStability').textContent=(stability*100).toFixed(1)+'%';
+ $('predictionState').textContent=score>=.85?'Hội tụ rất rõ':score>=.60?'Đang hội tụ':score>=.30?'Tập trung yếu':'Phân tán / chưa rõ';
+ $('predictionNumbers').style.gridTemplateColumns='repeat(10,minmax(0,1fr))';
+ $('predictionNumbers').innerHTML=ranked.map((x,i)=>'<div class="freqcell '+(i<5?'hot':'')+'"><b>'+String(x.v).padStart(2,'0')+'</b><small>Δ '+x.d+' · '+x.f+' lần</small></div>').join('');
+ $('predictionExplanation').textContent='Điểm tổng hợp '+(score*100).toFixed(1)+'/100 = độ tập trung '+(concentration*100).toFixed(1)+'% · ổn định tâm '+(stability*100).toFixed(1)+'% · kiểm định tập trung '+(evidence*100).toFixed(1)+'%. Tâm dịch chuyển TB giữa các cửa sổ: '+meanShift.toFixed(2)+' bước; p kiểm định nghiêm ngặt nhất: '+evidenceP.toFixed(4)+'. Các số được chọn theo khoảng cách vòng tròn tới tâm, hòa điểm thì ưu tiên tần suất 30 kỳ gần nhất.';
+}
 function prizeNums(draw){return ['g1','g2','g3','g4','g5','g6','g7'].flatMap(k=>(draw.data?.[k]||[]).map(Number))}
 function fitTwoCircularClusters(values){
  const a=values.map(Number).filter(Number.isFinite).sort((x,y)=>x-y),n=a.length;
@@ -776,8 +821,8 @@ async function loadData(){if(loading)return;loading=true;$('refreshBtn').classLi
 }
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
-function go(page){if(page==='motion')renderMotion();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu'})[page]}
-$('refreshBtn').addEventListener('click',loadData);$('convWindow').addEventListener('change',renderConvergence);$('virtualWindow').addEventListener('change',renderVirtualCenter);$('dateFilter').addEventListener('change',renderAllRows);$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);
+function go(page){if(page==='motion')renderMotion();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán thử nghiệm',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu'})[page]}
+$('refreshBtn').addEventListener('click',loadData);$('predictionWindow').addEventListener('change',renderPrediction);$('convWindow').addEventListener('change',renderConvergence);$('virtualWindow').addEventListener('change',renderVirtualCenter);$('dateFilter').addEventListener('change',renderAllRows);$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);
 $('heatFocus').addEventListener('change',e=>renderHeatFocus(e.target.value));$('heatCanvas').addEventListener('mousemove',heatCanvasHover);$('heatCanvas').addEventListener('mouseleave',()=>{$('heatTooltip').textContent='Di chuột lên ô màu để xem tháng, số lần xuất hiện và độ lệch.'});
 $('singleSearch').addEventListener('click',renderSingleNumber);$('singleNumber').addEventListener('keydown',e=>{if(e.key==='Enter')renderSingleNumber()});$('singleMode').addEventListener('change',()=>{if($('singleNumber').value.trim())renderSingleNumber()});$('singleRange').addEventListener('change',()=>{if($('singleNumber').value.trim())renderSingleNumber()});
 $('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu lịch sử từ GitHub…';loadData();
