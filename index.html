@@ -1209,7 +1209,7 @@ const PAGE_VIEW_COUNTER_URL='https://dskeaiyvldiwlsfqkboq.supabase.co/functions/
 async function updatePageViewCounter(){
  const el=$('pageViews'); if(!el)return;
  try{
-  const response=await fetch(PAGE_VIEW_COUNTER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',cache:'no-store',keepalive:true});
+  const response=await fetch(PAGE_VIEW_COUNTER_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_zJr8Ni71uMzTloJzXmpmUg_KftRk0EY'},body:'{}',cache:'no-store',keepalive:true});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const result=await response.json();
   if(!Number.isFinite(Number(result.total)))throw new Error('Invalid counter response');
