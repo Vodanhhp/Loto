@@ -1277,11 +1277,11 @@ function go(page){document.querySelectorAll('.nav button').forEach(b=>b.classLis
 $('refreshBtn').addEventListener('click',()=>loadData(true));$('predictionWindow').addEventListener('change',renderPrediction);$('convWindow').addEventListener('change',renderConvergence);$('virtualWindow').addEventListener('change',renderVirtualCenter);$('dateFilter').addEventListener('change',renderAllRows);$('resultsPeriod').addEventListener('change',()=>{$('dateFilter').value='';renderAllRows()});$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);$('freqSort').addEventListener('change',renderFreq);
 $('heatFocus').addEventListener('change',e=>renderHeatFocus(e.target.value));$('heatCanvas').addEventListener('mousemove',heatCanvasHover);$('heatCanvas').addEventListener('mouseleave',()=>{$('heatTooltip').textContent='Di chuột lên ô màu để xem tháng, số lần xuất hiện và độ lệch.'});
 $('singleSearch').addEventListener('click',renderSingleNumber);$('singleNumber').addEventListener('keydown',e=>{if(e.key==='Enter')renderSingleNumber()});
-const PAGE_VIEW_COUNTER_URL='https://dskeaiyvldiwlsfqkboq.supabase.co/functions/v1/lotolab-page-views';
+const PAGE_VIEW_COUNTER_URL='https://dwugmvuzmsclqxqlsldz.supabase.co/functions/v1/lotolab-page-views';
 async function updatePageViewCounter(){
  const el=$('pageViews'); if(!el)return;
  try{
-  const response=await fetch(PAGE_VIEW_COUNTER_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_zJr8Ni71uMzTloJzXmpmUg_KftRk0EY'},body:'{}',cache:'no-store',keepalive:true});
+  const response=await fetch(PAGE_VIEW_COUNTER_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_iDAzLmHQC4wOVBFWoelfwA_ERQgGjrJ'},body:'{}',cache:'no-store',keepalive:true});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const result=await response.json();
   if(!Number.isFinite(Number(result.total)))throw new Error('Invalid counter response');
