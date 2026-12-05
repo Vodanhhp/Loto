@@ -105,3 +105,13 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Nút “Làm mới” và lúc mở trang đều gọi API; chưa thiết lập polling nền liên tục. API docs nêu dữ liệu có thể null/không đầy đủ trong giờ quay, không cam kết SLA/hạn mức công khai; do đó chưa kết luận API này luôn nhanh nhất về thời gian thực tế. Cần theo dõi thực tế và đối chiếu Minh Ngọc.
 - Tài liệu nguồn: https://www.xosovnm.net/nguon-api
 - Commit tích hợp API: 2e39c4be5fc29688c06d1fc9363a0d114ed27285.
+
+
+## 2026-12-05 — Chuẩn hóa bảng Lô gan 00–99 theo số ngày
+
+- Theo yêu cầu người dùng, bảng Lô gan phải liệt kê đầy đủ 100 số từ 00 đến 99, xếp hạng giảm dần theo số ngày kể từ lần xuất hiện gần nhất.
+- Bổ sung thứ hạng 1–100, số ngày gan theo chênh lệch ngày lịch giữa kỳ mới nhất trong dữ liệu và ngày xuất hiện gần nhất, số kỳ gan, ngày xuất hiện gần nhất và trạng thái.
+- Giữ riêng hai đại lượng “ngày gan” và “kỳ gan”; không dùng số kỳ thay cho số ngày. Trường hợp số chưa xuất hiện trong toàn bộ dữ liệu được ghi rõ, không gán ngày gan giả.
+- Thẻ số gan dài nhất ở Tổng quan cũng hiển thị số ngày.
+- Bảng tự tính lại sau khi dữ liệu được tải lúc mở trang hoặc khi người dùng bấm Làm mới; không bật polling nền.
+- Commit: 49d745f4427d62ee9e13d4d1c3a32053f1ee9971.
