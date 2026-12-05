@@ -828,6 +828,8 @@ async function ensureTwoClusterHistory(){
  if(twoClusterHistory.length===draws.length)return twoClusterHistory;
  if(twoClusterBuildPromise)return twoClusterBuildPromise;
  twoClusterBuildPromise=(async()=>{
+  const key=lotoModelKey();
+  try{const cached=await readTwoClusterCache();if(cached&&cached.key===key&&Array.isArray(cached.model)&&cached.model.length){twoClusterHistory=cached.model;return twoClusterHistory}}catch(e){console.warn('Two-cluster cache read failed',e)}
   const asc=draws.slice().reverse(),fits=[];let prev=null;
   setLoadingStage('Đang xây dựng mô hình hai cụm','Đang phân tích toàn bộ '+asc.length.toLocaleString('vi-VN')+' kỳ lịch sử.','Phép tính được chia thành từng đợt để trang không bị treo; không bỏ bớt dữ liệu.');
   for(let i=0;i<asc.length;i++){
@@ -835,7 +837,9 @@ async function ensureTwoClusterHistory(){
    if(fit){const matched=matchTwoClusters(prev,fit);fits.push({date:asc[i].date,...matched});prev=matched}
    if(i%160===159){$('loadingMessage').textContent='Đã xử lý '+(i+1).toLocaleString('vi-VN')+' / '+asc.length.toLocaleString('vi-VN')+' kỳ lịch sử.';await new Promise(resolve=>requestAnimationFrame(()=>resolve()))}
   }
-  twoClusterHistory=fits;return fits;
+  twoClusterHistory=fits;
+  try{await writeTwoClusterCache(fits)}catch(e){console.warn('Two-cluster cache write failed',e)}
+  return fits;
  })();
  try{return await twoClusterBuildPromise}
  finally{twoClusterBuildPromise=null;hideLoading()}
@@ -1062,6 +1066,9 @@ function hideLoading(){const overlay=$('loadingOverlay');if(overlay)overlay.styl
 function lotoCacheDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function openLotoCache(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(Error('IndexedDB không khả dụng'));return}const req=indexedDB.open('LotoLabCache',1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('datasets'))db.createObjectStore('datasets',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('Không mở được bộ nhớ tạm'))})}
 async function readLotoCache(){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readonly'),req=tx.objectStore('datasets').get('xsmb');req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}
+function lotoModelKey(){const first=draws[0],last=draws[draws.length-1];return [draws.length,first?.date||'',last?.date||'',first?prizeNums(first).join('.'):''].join('|')}
+async function readTwoClusterCache(){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readonly'),req=tx.objectStore('datasets').get('twoClusterModel');req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}
+async function writeTwoClusterCache(model){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readwrite');tx.objectStore('datasets').put({id:'twoClusterModel',key:lotoModelKey(),model});tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||Error('Không lưu được mô hình hai cụm'))};tx.onabort=()=>{db.close();reject(tx.error||Error('Lưu mô hình bị hủy'))}})}
 async function writeLotoCache(data){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readwrite');tx.objectStore('datasets').put({id:'xsmb',day:lotoCacheDay(),savedAt:Date.now(),draws:data});tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||Error('Không lưu được dữ liệu'))};tx.onabort=()=>{db.close();reject(tx.error||Error('Lưu bộ nhớ tạm bị hủy'))}})}
 async function loadData(forceNetwork=false){if(loading)return;loading=true;setLoadingStage('Đang mở LotoLab','Đang kiểm tra dữ liệu đã lưu trên thiết bị.','Nếu dữ liệu hôm nay đã có, trang sẽ mở mà không tải lại lịch sử.');$('refreshBtn').classList.add('loading');
  try{
