@@ -84,3 +84,13 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Giới hạn: các quan sát cùng số qua nhiều ngày và các ngày lân cận có phụ thuộc. Hoán vị trong ngày chưa bảo toàn toàn bộ phụ thuộc theo thời gian; p-value chỉ mang tính thăm dò, cần block permutation theo chuỗi số và kiểm định độc lập trước khi kết luận. Cách phân cụm cũng tạo ranh giới bắt buộc, nên hiện tượng chuyển nhãn có thể chịu ảnh hưởng của thuật toán.
 - Kết luận: có khác biệt mô tả về độ bền sau chuyển cụm, tái xuất hiện ở giai đoạn giữ lại; chưa đủ cơ sở gọi đây là tín hiệu dự báo xổ số.
 - Mã tái lập: `research/cluster-membership-switch.js`; chạy bằng Node.js với tệp CSV nguồn. Mã dùng seed cố định 20261204 cho hoán vị.
+
+
+## 2026-12-05 — Tích hợp nguồn kết quả trực tiếp Minh Ngọc
+
+- Người dùng chốt Minh Ngọc làm nguồn kết quả trực tiếp cho LotoLab.
+- Đã thêm khung nhúng chính thức của Minh Ngọc vào trang Tổng quan, kèm liên kết mở trang XSMB trực tiếp và ghi chú rằng kết quả trong lúc quay có thể được điều chỉnh; chỉ xem là cuối cùng sau khi nguồn xác nhận kỳ đã kết thúc.
+- Nguồn tham chiếu: https://www.minhngoc.net.vn/free/index.php (mã nhúng được Minh Ngọc công bố tại https://www.minhngoc.net.vn/tao-ma-nhung/ket-qua-xo-so.html).
+- Giới hạn hiện tại: đây là khung hiển thị trực tiếp, chưa thay thế kho dữ liệu lịch sử dùng cho thống kê. Chưa xác minh được API/CSV công khai hoặc cơ chế đồng bộ hàng loạt lịch sử từ Minh Ngọc. Kho CSV lịch sử hiện tại vẫn được giữ nguyên để tránh làm gián đoạn các phép phân tích.
+- Minh Ngọc khuyến nghị truy vấn tự động cách nhau ít nhất 5 giây; nếu xây bộ thu thập riêng cần tuân thủ giới hạn này và chỉ lưu kết quả sau trạng thái kết thúc/đã kiểm tra.
+- Commit tích hợp giao diện: 13067e0c062af6c5f74c8aa406bf4726b9491fbf.
