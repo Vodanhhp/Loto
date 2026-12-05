@@ -301,9 +301,19 @@ tbody tr:hover{background:#f7faf9}
  .sidebottom{display:none!important}
 }
 @media(max-width:390px){
- .nav.open{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .nav.open{grid-template-columns:1fr!important}
 }
 
+
+/* Final mobile menu correction: one column, fixed header, no inner scrolling or footer */
+@media(max-width:700px){
+ .sidebar{position:sticky!important;top:0!important;z-index:100!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important}
+ .nav,.nav.open{grid-template-columns:1fr!important;grid-auto-flow:row!important;max-height:none!important;height:auto!important;overflow:hidden!important;overscroll-behavior:none!important;touch-action:pan-x!important}
+ .nav.open{display:grid!important}
+ .nav button{width:100%!important;min-height:42px!important}
+ .sidebottom,.sidebar .sidebottom{display:none!important;visibility:hidden!important;height:0!important;margin:0!important;padding:0!important;border:0!important}
+}
+@media(max-width:390px){.nav.open{grid-template-columns:1fr!important}}
 
 /* Virtual center map: optical-lens / ghost-focus treatment */
 .virtual-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#f2fff9 0%,#ccefe1 24%,#a7d8c7 48%,#e8f5ef 74%,#f8fbfa 100%)!important;border:1px solid #a9d4c2!important;box-shadow:inset 0 0 35px #287e6330,0 8px 28px #287e6318!important}
