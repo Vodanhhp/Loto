@@ -235,6 +235,27 @@ tbody tr:hover{background:#f7faf9}
  .sidebar .sidebottom{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;flex:0 0 auto;margin-top:24px;padding-top:14px}
 }
 
+
+/* Mobile navigation: show a usable menu instead of the icon-only desktop rail. */
+@media(max-width:700px){
+ .sidebar{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;display:block!important;overflow:visible!important;padding:12px 14px!important;z-index:30}
+ .brand{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:10px!important;padding:0 4px 10px!important;margin:0!important;border-bottom:1px solid #31584f!important}
+ .brand>div{display:block!important}
+ .brand b{display:block!important;font-size:16px!important}
+ .brand small{display:block!important;font-size:10px!important}
+ .brand-logo{width:38px!important;height:38px!important}
+ .navlabel{display:none!important}
+ .menu-toggle{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;margin:10px 0 0!important;padding:10px 12px!important;border:1px solid #31584f!important;border-radius:9px!important;background:#176b5c!important;color:#fff!important;font-size:13px!important}
+ .nav{display:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;max-height:none!important;overflow:visible!important;margin-top:8px!important}
+ .nav.open{display:grid!important}
+ .nav button{display:flex!important;width:100%!important;height:auto!important;min-height:42px!important;justify-content:flex-start!important;gap:9px!important;white-space:normal!important;text-align:left!important;padding:9px 10px!important;font-size:12px!important;line-height:1.3!important;border:1px solid #31584f!important;border-radius:8px!important;background:#173b34!important;color:#e5f1ec!important}
+ .nav button i{display:inline-block!important;flex:0 0 18px!important;width:18px!important;font-size:15px!important;text-align:center!important}
+ .nav button.active{background:#176b5c!important;border-color:#70b7a2!important;box-shadow:inset 3px 0 #b9d1c8!important}
+ .sidebottom{display:none!important}
+ .main{margin:0!important;width:100%!important;padding:18px 13px 32px!important}
+}
+@media(max-width:390px){.nav.open{grid-template-columns:1fr!important}}
+
 </style></head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
  <div class="loading-card">
@@ -1035,26 +1056,28 @@ function parseLiveApi(payload){
 }
 function setLoadingStage(title,message,foot){const overlay=$('loadingOverlay');if(!overlay)return;overlay.style.display='flex';$('loadingTitle').textContent=title;$('loadingMessage').textContent=message;$('loadingFoot').textContent=foot||''}
 function hideLoading(){const overlay=$('loadingOverlay');if(overlay)overlay.style.display='none'}
-async function loadData(){if(loading)return;loading=true;setLoadingStage('Đang tải dữ liệu lịch sử','LotoLab đang lấy dữ liệu từ kho GitHub và kiểm tra kết quả mới nhất.','Vui lòng không đóng trang trong lúc xử lý.');$('refreshBtn').classList.add('loading');
+function lotoCacheDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function openLotoCache(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(Error('IndexedDB không khả dụng'));return}const req=indexedDB.open('LotoLabCache',1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('datasets'))db.createObjectStore('datasets',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('Không mở được bộ nhớ tạm'))})}
+async function readLotoCache(){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readonly'),req=tx.objectStore('datasets').get('xsmb');req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}
+async function writeLotoCache(data){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readwrite');tx.objectStore('datasets').put({id:'xsmb',day:lotoCacheDay(),savedAt:Date.now(),draws:data});tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||Error('Không lưu được dữ liệu'))};tx.onabort=()=>{db.close();reject(tx.error||Error('Lưu bộ nhớ tạm bị hủy'))}})}
+async function loadData(forceNetwork=false){if(loading)return;loading=true;setLoadingStage('Đang mở LotoLab','Đang kiểm tra dữ liệu đã lưu trên thiết bị.','Nếu dữ liệu hôm nay đã có, trang sẽ mở mà không tải lại lịch sử.');$('refreshBtn').classList.add('loading');
  try{
+  if(!forceNetwork){
+   try{const cached=await readLotoCache();if(cached&&cached.day===lotoCacheDay()&&Array.isArray(cached.draws)&&cached.draws.length){draws=cached.draws;setStatus('Đã mở bộ nhớ tạm trên thiết bị · '+draws.length.toLocaleString('vi-VN')+' kỳ · lưu lúc '+new Date(cached.savedAt).toLocaleTimeString('vi-VN')+'.');render();return}}
+   catch(cacheError){console.warn('LotoLab cache read failed',cacheError)}
+  }
+  setLoadingStage('Đang tải dữ liệu lịch sử','LotoLab đang lấy dữ liệu từ kho GitHub và kiểm tra kết quả mới nhất.','Chỉ cần tải đầy đủ lần đầu trong ngày; các lần mở sau sẽ dùng bộ nhớ tạm.');
   let historical=[];
   try{const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(r.ok)historical=parseCsv(await r.text())}catch(e){console.warn('CSV fallback unavailable',e)}
   let live=[],liveError='';
-  try{
-   const r=await fetch(LIVE_API_URL+'&_='+Date.now(),{cache:'no-store'});
-   if(!r.ok)throw Error('HTTP '+r.status);
-   const payload=await r.json();if(payload.success===false)throw Error(payload.error||'API báo lỗi');
-   live=parseLiveApi(payload);
-   if(!live.length)liveError='API chưa có kỳ hoàn tất đủ 27 số';
-  }catch(e){liveError=e.message}
+  try{const r=await fetch(LIVE_API_URL+'&_='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const payload=await r.json();if(payload.success===false)throw Error(payload.error||'API báo lỗi');live=parseLiveApi(payload);if(!live.length)liveError='API chưa có kỳ hoàn tất đủ 27 số'}catch(e){liveError=e.message}
   if(!historical.length&&!live.length)throw Error('Không tải được cả API Xổ Số VN lẫn kho lịch sử GitHub. '+liveError);
-  const byDate=new Map(historical.map(d=>[d.date,d]));
-  live.forEach(d=>byDate.set(d.date,d));
-  draws=[...byDate.values()].sort((a,b)=>dateObj(b.date)-dateObj(a.date));
-  setLoadingStage('Đang phân tích toàn bộ lịch sử','Đã tải '+draws.length.toLocaleString('vi-VN')+' kỳ. Chương trình đang tính toán mô hình Hội tụ – Phân kỳ trên toàn bộ chuỗi dữ liệu.','Bước này có thể mất thêm một chút thời gian trên điện thoại.');
+  const byDate=new Map(historical.map(d=>[d.date,d]));live.forEach(d=>byDate.set(d.date,d));draws=[...byDate.values()].sort((a,b)=>dateObj(b.date)-dateObj(a.date));
+  setLoadingStage('Đang phân tích toàn bộ lịch sử','Đã tải '+draws.length.toLocaleString('vi-VN')+' kỳ. Chương trình đang tính toán mô hình Hội tụ – Phân kỳ trên toàn bộ chuỗi dữ liệu.','Dữ liệu sẽ được lưu trên thiết bị để những lần mở tiếp theo trong ngày không phải tải lại.');
   await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
-  if(live.length)setStatus('Đã cập nhật '+live.length+' kỳ mới nhất từ Xổ Số VN API; tổng kho '+draws.length.toLocaleString('vi-VN')+' kỳ. Kỳ mới nhất: '+draws[0].date+'.');
-  else setStatus('Đang dùng kho lịch sử GitHub ('+draws.length.toLocaleString('vi-VN')+' kỳ). Chưa lấy được dữ liệu mới từ API: '+liveError+'.',false);
+  try{await writeLotoCache(draws)}catch(cacheError){console.warn('LotoLab cache write failed',cacheError)}
+  if(live.length)setStatus('Đã tải mới và lưu bộ nhớ tạm · '+live.length+' kỳ từ Xổ Số VN API; tổng kho '+draws.length.toLocaleString('vi-VN')+' kỳ. Kỳ mới nhất: '+draws[0].date+'.');
+  else setStatus('Đã tải kho lịch sử và lưu bộ nhớ tạm ('+draws.length.toLocaleString('vi-VN')+' kỳ). API mới chưa khả dụng: '+liveError+'.',false);
   render();
  }catch(e){setStatus('Không tải được dữ liệu: '+e.message,false);$('latestResults').textContent='Không có dữ liệu để hiển thị.';toast('Lỗi tải dữ liệu: '+e.message)}
  finally{loading=false;$('refreshBtn').classList.remove('loading');hideLoading()}
@@ -1063,7 +1086,7 @@ function toast(s){$('toast').textContent=s;$('toast').style.display='block';setT
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.page);$('mainNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false')}));
 $('menuToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open))});document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
 function go(page){if(page==='motion')renderMotion();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán thử nghiệm',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu'})[page]}
-$('refreshBtn').addEventListener('click',loadData);$('predictionWindow').addEventListener('change',renderPrediction);$('convWindow').addEventListener('change',renderConvergence);$('virtualWindow').addEventListener('change',renderVirtualCenter);$('dateFilter').addEventListener('change',renderAllRows);$('resultsPeriod').addEventListener('change',()=>{$('dateFilter').value='';renderAllRows()});$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);$('freqSort').addEventListener('change',renderFreq);
+$('refreshBtn').addEventListener('click',()=>loadData(true));$('predictionWindow').addEventListener('change',renderPrediction);$('convWindow').addEventListener('change',renderConvergence);$('virtualWindow').addEventListener('change',renderVirtualCenter);$('dateFilter').addEventListener('change',renderAllRows);$('resultsPeriod').addEventListener('change',()=>{$('dateFilter').value='';renderAllRows()});$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);$('freqSort').addEventListener('change',renderFreq);
 $('heatFocus').addEventListener('change',e=>renderHeatFocus(e.target.value));$('heatCanvas').addEventListener('mousemove',heatCanvasHover);$('heatCanvas').addEventListener('mouseleave',()=>{$('heatTooltip').textContent='Di chuột lên ô màu để xem tháng, số lần xuất hiện và độ lệch.'});
 $('singleSearch').addEventListener('click',renderSingleNumber);$('singleNumber').addEventListener('keydown',e=>{if(e.key==='Enter')renderSingleNumber()});
 $('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu lịch sử từ GitHub…';loadData();
