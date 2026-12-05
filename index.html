@@ -93,10 +93,9 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
    <div class="card"><div class="sectionhead"><div><h2>Kết quả kỳ gần nhất</h2><p id="latestDate">Chờ dữ liệu</p></div><span class="tag">XSMB</span></div><div id="latestResults" class="empty">Đang tải dữ liệu…</div></div>
    <div class="card"><div class="sectionhead"><div><h2>Top tần suất</h2><p>10 số xuất hiện nhiều nhất trong dữ liệu đã tải</p></div><span class="tag">TOP 10</span></div><div id="frequencyChart" class="chart"></div></div>
   </div>
-  <div class="card" id="minhNgocLive">
-   <div class="sectionhead"><div><h2>Kết quả trực tiếp từ Minh Ngọc</h2><p>Nguồn tham chiếu trực tiếp · tự cập nhật khi có giải mới</p></div><a class="btn" href="https://www.minhngoc.net.vn/xo-so-truc-tiep/mien-bac.html" target="_blank" rel="noopener">Mở Minh Ngọc ↗</a></div>
-   <iframe title="Kết quả xổ số miền Bắc trực tiếp từ Minh Ngọc" src="https://www.minhngoc.net.vn/free/index.php" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:760px;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>
-   <p class="muted" style="font-size:11px;margin:10px 0 0">Bảng kết quả do Minh Ngọc cung cấp và hiển thị trong khung nhúng. Khi đang quay, dữ liệu có thể thay đổi hoặc được hiệu chỉnh; chỉ coi là kết quả cuối sau khi Minh Ngọc xác nhận kỳ quay đã kết thúc. Thống kê và mô phỏng bên dưới vẫn dùng kho lịch sử riêng hiện tại.</p>
+  <div class="card" id="liveDataSource">
+   <div class="sectionhead"><div><h2>Nguồn kết quả tự động</h2><p>Xổ Số VN API là nguồn ưu tiên cho các kỳ mới; kho GitHub giữ vai trò dữ liệu lịch sử dự phòng</p></div><span class="tag">API · JSON</span></div>
+   <p class="muted" style="font-size:12px;margin:0">LotoLab sẽ lấy các kỳ mới từ API khi mở trang hoặc bấm “Làm mới”, sau đó ghép vào dữ liệu lịch sử theo ngày. Kết quả trong giờ quay có thể chưa đầy đủ; chỉ dùng kỳ đã có đủ 27 số để cập nhật thống kê. <a href="https://www.xosovnm.net/nguon-api" target="_blank" rel="noopener" style="color:var(--green)">Tài liệu API Xổ Số VN ↗</a> · <a href="https://www.minhngoc.net.vn/xo-so-truc-tiep/mien-bac.html" target="_blank" rel="noopener" style="color:var(--green)">Đối chiếu Minh Ngọc ↗</a></p>
   </div>
   <div class="card"><div class="sectionhead"><div><h2>Lịch sử gần đây</h2><p>Kết quả giải đặc biệt và loto 2 số cuối</p></div><button class="btn" data-goto="results">Xem tất cả →</button></div><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Giải đặc biệt</th><th>Giải nhất</th><th>Loto cuối ngày</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
  </section>
@@ -354,6 +353,7 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
 
 <script>
 const DATA_URL='https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb-2-digits.csv';
+const LIVE_API_URL='https://api.xosovnm.net/api/lottery/region/mien-bac?limit=100';
 let draws=[],loading=false;
 const $=id=>document.getElementById(id);
 const keys=['db','g1','g2','g3','g4','g5','g6','g7'];
@@ -740,7 +740,39 @@ function renderSingleNumber(){
  $('singleHistoryRows').innerHTML=shown.length?shown.map((o,i)=>{const prev=occurrences[occurrences.length-1-(i+1)];const gap=prev?o.index-prev.index:'—';return '<tr><td>'+escapeHtml(o.date)+'</td><td><b>'+o.count+'</b></td><td>'+o.values.map(v=>'<span class="number small">'+escapeHtml(v)+'</span>').join(' ')+'</td><td>'+(gap==='—'?'—':gap)+'</td></tr>'}).join(''):'<tr><td colspan="4" class="single-empty">Số '+number+' chưa xuất hiện trong khoảng dữ liệu này.</td></tr>';
 }
 function coldRows(last){return last.map((v,i)=>({n:String(i).padStart(2,'0'),gap:v<0?draws.length:v,seen:v<0?'Chưa xuất hiện':draws[v].date})).sort((a,b)=>b.gap-a.gap)}
-async function loadData(){if(loading)return;loading=true;$('refreshBtn').classList.add('loading');try{const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const csv=await r.text();const parsed=parseCsv(csv);if(!parsed.length)throw Error('CSV không có dữ liệu');draws=parsed;setStatus('Đã tải '+draws.length.toLocaleString('vi-VN')+' kỳ, từ '+draws[draws.length-1].date+' đến '+draws[0].date+'. Lô tô và Đặc biệt được thống kê riêng.');render()}catch(e){setStatus('Không đọc được kho CSV trên GitHub ('+e.message+'). Vui lòng thử làm mới.',false);$('latestResults').textContent='Không có dữ liệu để hiển thị.';toast('Lỗi tải dữ liệu: '+e.message)}finally{loading=false;$('refreshBtn').classList.remove('loading')}}
+function parseLiveApi(payload){
+ const rows=Array.isArray(payload?.data)?payload.data:[];
+ return rows.map(row=>{
+  const src=row?.data||{},data={};
+  for(const k of keys)data[k]=Array.isArray(src[k])?src[k].map(v=>String(v??'').trim()).filter(Boolean):[];
+  const date=String(row.date||'').trim();
+  const total=['db','g1','g2','g3','g4','g5','g6','g7'].reduce((n,k)=>n+data[k].length,0);
+  if(!/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(date)||total!==27)return null;
+  return {date,data};
+ }).filter(Boolean);
+}
+async function loadData(){if(loading)return;loading=true;$('refreshBtn').classList.add('loading');
+ try{
+  let historical=[];
+  try{const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(r.ok)historical=parseCsv(await r.text())}catch(e){console.warn('CSV fallback unavailable',e)}
+  let live=[],liveError='';
+  try{
+   const r=await fetch(LIVE_API_URL+'&_='+Date.now(),{cache:'no-store'});
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const payload=await r.json();if(payload.success===false)throw Error(payload.error||'API báo lỗi');
+   live=parseLiveApi(payload);
+   if(!live.length)liveError='API chưa có kỳ hoàn tất đủ 27 số';
+  }catch(e){liveError=e.message}
+  if(!historical.length&&!live.length)throw Error('Không tải được cả API Xổ Số VN lẫn kho lịch sử GitHub. '+liveError);
+  const byDate=new Map(historical.map(d=>[d.date,d]));
+  live.forEach(d=>byDate.set(d.date,d));
+  draws=[...byDate.values()].sort((a,b)=>dateObj(b.date)-dateObj(a.date));
+  if(live.length)setStatus('Đã cập nhật '+live.length+' kỳ mới nhất từ Xổ Số VN API; tổng kho '+draws.length.toLocaleString('vi-VN')+' kỳ. Kỳ mới nhất: '+draws[0].date+'.');
+  else setStatus('Đang dùng kho lịch sử GitHub ('+draws.length.toLocaleString('vi-VN')+' kỳ). Chưa lấy được dữ liệu mới từ API: '+liveError+'.',false);
+  render();
+ }catch(e){setStatus('Không tải được dữ liệu: '+e.message,false);$('latestResults').textContent='Không có dữ liệu để hiển thị.';toast('Lỗi tải dữ liệu: '+e.message)}
+ finally{loading=false;$('refreshBtn').classList.remove('loading')}
+}
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
 function go(page){if(page==='motion')renderMotion();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu'})[page]}
