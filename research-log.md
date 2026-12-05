@@ -152,3 +152,12 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Khi sắp xếp theo tần suất, mỗi ô hiển thị thứ hạng và số lần xuất hiện. Các số có cùng tần suất được đồng hạng theo kiểu competition ranking (1, 1, 3); trong cùng hạng, số được xếp tăng dần để kết quả ổn định.
 - Giữ nguyên bộ lọc dữ liệu: toàn bộ, 7, 30 hoặc 60 kỳ. Thay đổi thứ tự không làm thay đổi cách đếm tần suất.
 - Commit giao diện: 20c44433ac07a4af31c89620db7190bb13cf9c68.
+
+
+## 2026-12-05 — Sửa menu và đồng bộ nhận diện hệ sinh thái 247
+
+- Đối chiếu trực tiếp dự án `Vodanhhp/BaoTri_Mini`: màu nhận diện chính `#176B5C`, nền workspace `#F3F6F5`, sidebar `#102F2B`, màu chữ `#18332F`, viền `#D8E4E0`.
+- Sao chép biểu tượng ứng dụng `public/icon-247.svg` từ BaoTri_Mini sang LotoLab thành `/icon-247.svg`; dùng chung cho logo ở đầu menu và favicon / biểu tượng ứng dụng.
+- Sửa menu di động: thay thanh điều hướng cuộn ngang bằng nút mở/đóng danh mục; menu mở dạng lưới hai cột, chuyển một cột trên màn hình rất hẹp; tự đóng sau khi chọn trang; cập nhật `aria-expanded` và `aria-controls`.
+- Đồng bộ màu nền, sidebar, thẻ, nút, trạng thái, bảng, biểu đồ và thành phần dữ liệu theo bảng màu 247; giữ nguyên cấu trúc và logic thống kê.
+- Cần kiểm tra deployment production sau khi Vercel hoàn tất; chưa khẳng định đã kiểm thử tương tác thực tế trên thiết bị.
