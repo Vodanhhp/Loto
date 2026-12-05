@@ -130,8 +130,8 @@ tbody tr:hover{background:#f3f8f6}
  .sidebottom{display:none}
 }
 @media(max-width:390px){.nav.open{grid-template-columns:1fr}.menu-toggle{justify-content:flex-start}}
-</style></head>
-<body><div class="app">
+${css}</style></head>
+<body>${html}<div class="app">
 <aside class="sidebar">
  <div class="brand"><img class="brand-logo" src="/icon-247.svg" alt="247"><div><b>LotoLab</b><small>HỆ SINH THÁI 247</small></div></div>
  <div class="navlabel">KHÔNG GIAN LÀM VIỆC</div>
@@ -919,7 +919,9 @@ function parseLiveApi(payload){
   return {date,data};
  }).filter(Boolean);
 }
-async function loadData(){if(loading)return;loading=true;$('refreshBtn').classList.add('loading');
+function setLoadingStage(title,message,foot){const overlay=$('loadingOverlay');if(!overlay)return;overlay.style.display='flex';$('loadingTitle').textContent=title;$('loadingMessage').textContent=message;$('loadingFoot').textContent=foot||''}
+function hideLoading(){const overlay=$('loadingOverlay');if(overlay)overlay.style.display='none'}
+async function loadData(){if(loading)return;loading=true;setLoadingStage('Đang tải dữ liệu lịch sử','LotoLab đang lấy dữ liệu từ kho GitHub và kiểm tra kết quả mới nhất.','Vui lòng không đóng trang trong lúc xử lý.');$('refreshBtn').classList.add('loading');
  try{
   let historical=[];
   try{const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(r.ok)historical=parseCsv(await r.text())}catch(e){console.warn('CSV fallback unavailable',e)}
@@ -935,11 +937,13 @@ async function loadData(){if(loading)return;loading=true;$('refreshBtn').classLi
   const byDate=new Map(historical.map(d=>[d.date,d]));
   live.forEach(d=>byDate.set(d.date,d));
   draws=[...byDate.values()].sort((a,b)=>dateObj(b.date)-dateObj(a.date));
+  setLoadingStage('Đang phân tích toàn bộ lịch sử','Đã tải '+draws.length.toLocaleString('vi-VN')+' kỳ. Chương trình đang tính toán mô hình Hội tụ – Phân kỳ trên toàn bộ chuỗi dữ liệu.','Bước này có thể mất thêm một chút thời gian trên điện thoại.');
+  await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
   if(live.length)setStatus('Đã cập nhật '+live.length+' kỳ mới nhất từ Xổ Số VN API; tổng kho '+draws.length.toLocaleString('vi-VN')+' kỳ. Kỳ mới nhất: '+draws[0].date+'.');
   else setStatus('Đang dùng kho lịch sử GitHub ('+draws.length.toLocaleString('vi-VN')+' kỳ). Chưa lấy được dữ liệu mới từ API: '+liveError+'.',false);
   render();
  }catch(e){setStatus('Không tải được dữ liệu: '+e.message,false);$('latestResults').textContent='Không có dữ liệu để hiển thị.';toast('Lỗi tải dữ liệu: '+e.message)}
- finally{loading=false;$('refreshBtn').classList.remove('loading')}
+ finally{loading=false;$('refreshBtn').classList.remove('loading');hideLoading()}
 }
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.page);$('mainNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false')}));
