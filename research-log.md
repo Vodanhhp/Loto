@@ -144,3 +144,11 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Mục “Sổ kết quả” bổ sung bộ lọc 1 tuần, 1 tháng, 1 năm, 10 năm và tất cả. Mặc định là 1 tuần gần nhất; có thể lọc ngày cụ thể và xóa lọc để quay lại khoảng thời gian đã chọn.
 - Sổ kết quả chỉ dựng các dòng thuộc khoảng thời gian được chọn, kèm số kỳ đang hiển thị/tổng số kỳ. Dữ liệu lịch sử đầy đủ vẫn được nạp làm nguồn chung cho các mục phân tích khác; thay đổi này tối ưu phần hiển thị sổ kết quả, chưa thay đổi chiến lược tải kho CSV tổng thể.
 - Commit giao diện: ca7ce7140c26a98824791dccbdea1930b05a88e3.
+
+
+## 2026-12-05 — Bổ sung sắp xếp bảng tần suất 00–99
+
+- Thêm bộ chọn thứ tự hiển thị: theo số 00–99, tần suất cao → thấp, tần suất thấp → cao.
+- Khi sắp xếp theo tần suất, mỗi ô hiển thị thứ hạng và số lần xuất hiện. Các số có cùng tần suất được đồng hạng theo kiểu competition ranking (1, 1, 3); trong cùng hạng, số được xếp tăng dần để kết quả ổn định.
+- Giữ nguyên bộ lọc dữ liệu: toàn bộ, 7, 30 hoặc 60 kỳ. Thay đổi thứ tự không làm thay đổi cách đếm tần suất.
+- Commit giao diện: 20c44433ac07a4af31c89620db7190bb13cf9c68.
