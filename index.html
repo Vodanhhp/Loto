@@ -326,6 +326,12 @@ tbody tr:hover{background:#f7faf9}
 @keyframes virtualAura{to{transform:rotate(360deg)}}
 @media(max-width:700px){.virtual-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px!important;padding:9px!important}.virtual-cell{font-size:10px;min-height:29px;padding:5px 0}}
 
+
+.footer{margin:28px 0 0;padding:18px 16px 22px;border-top:1px solid rgba(130,160,185,.18);color:#91a3bb;font-size:11px;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px 18px}
+.footer-copy{color:#c2cfdd}.footer-copy strong{color:#e8f2fb;font-weight:700}
+.footer-contact a{color:#79cbb0;text-decoration:none}.footer-contact a:hover{text-decoration:underline}
+.footer-views{display:inline-flex;align-items:center;gap:6px;color:#91a3bb}.footer-views strong{color:#38d39f;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.footer{margin-top:20px;padding:16px 10px 24px;gap:8px 14px}}
 </style></head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
  <div class="loading-card">
@@ -531,7 +537,7 @@ tbody tr:hover{background:#f7faf9}
   </div>
  </section>
 
- <div class="footer">Nguồn dữ liệu: <a href="https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis" target="_blank" rel="noreferrer" style="color:#7fcbb3">GitHub · vietnam-lottery-xsmb-analysis</a> · Thống kê mô tả lịch sử, không dự báo kết quả.</div>
+ 
 
 <section class="page" id="motion">
  <div class="notice live"><span>⌁</span><div><b>Phân tích vận động liên tục:</b> dùng 26 kết quả G1–G7 mỗi kỳ (không gồm Đặc biệt), đo thay đổi khoảng cách hai tâm S và bán kính R trong cửa sổ 3 kỳ. Chỉ số mô tả vận động, không phải dự báo số.</div></div>
@@ -642,6 +648,11 @@ tbody tr:hover{background:#f7faf9}
    <p class="muted" style="font-size:11px">Diễn giải: có dấu hiệu kém ổn định sau khi chuyển cụm, nhưng đây là tính chất của cách phân hoạch và dữ liệu lịch sử; chưa chứng minh khả năng dự báo kết quả xổ số.</p>
   </div>
  </section>
+ <footer class="footer" aria-label="Thông tin bản quyền và lượt truy cập">
+  <div class="footer-copy">© 2026 <strong>Tuan Luong</strong>. All rights reserved.</div>
+  <div class="footer-contact"><a href="mailto:tuanluongpham@gmail.com">tuanluongpham@gmail.com</a></div>
+  <div class="footer-views"><span aria-hidden="true">◉</span> Lượt truy cập: <strong id="pageViews" aria-live="polite">Đang cập nhật…</strong></div>
+ </footer>
 </main></div><div class="toast" id="toast"></div>
 
  
@@ -1194,5 +1205,21 @@ function go(page){document.querySelectorAll('.nav button').forEach(b=>b.classLis
 $('refreshBtn').addEventListener('click',()=>loadData(true));$('predictionWindow').addEventListener('change',renderPrediction);$('convWindow').addEventListener('change',renderConvergence);$('virtualWindow').addEventListener('change',renderVirtualCenter);$('dateFilter').addEventListener('change',renderAllRows);$('resultsPeriod').addEventListener('change',()=>{$('dateFilter').value='';renderAllRows()});$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);$('freqSort').addEventListener('change',renderFreq);
 $('heatFocus').addEventListener('change',e=>renderHeatFocus(e.target.value));$('heatCanvas').addEventListener('mousemove',heatCanvasHover);$('heatCanvas').addEventListener('mouseleave',()=>{$('heatTooltip').textContent='Di chuột lên ô màu để xem tháng, số lần xuất hiện và độ lệch.'});
 $('singleSearch').addEventListener('click',renderSingleNumber);$('singleNumber').addEventListener('keydown',e=>{if(e.key==='Enter')renderSingleNumber()});
+const PAGE_VIEW_COUNTER_URL='https://dskeaiyvldiwlsfqkboq.supabase.co/functions/v1/lotolab-page-views';
+async function updatePageViewCounter(){
+ const el=$('pageViews'); if(!el)return;
+ try{
+  const response=await fetch(PAGE_VIEW_COUNTER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',cache:'no-store',keepalive:true});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const result=await response.json();
+  if(!Number.isFinite(Number(result.total)))throw new Error('Invalid counter response');
+  el.textContent=Number(result.total).toLocaleString('vi-VN');
+ }catch(error){
+  el.textContent='Chưa khả dụng';
+  console.warn('Không thể cập nhật lượt truy cập:',error);
+ }
+}
+updatePageViewCounter();
+
 $('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu lịch sử từ GitHub…';loadData();
 </script></body></html>
