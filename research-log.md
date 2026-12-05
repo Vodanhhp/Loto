@@ -94,3 +94,14 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Giới hạn hiện tại: đây là khung hiển thị trực tiếp, chưa thay thế kho dữ liệu lịch sử dùng cho thống kê. Chưa xác minh được API/CSV công khai hoặc cơ chế đồng bộ hàng loạt lịch sử từ Minh Ngọc. Kho CSV lịch sử hiện tại vẫn được giữ nguyên để tránh làm gián đoạn các phép phân tích.
 - Minh Ngọc khuyến nghị truy vấn tự động cách nhau ít nhất 5 giây; nếu xây bộ thu thập riêng cần tuân thủ giới hạn này và chỉ lưu kết quả sau trạng thái kết thúc/đã kiểm tra.
 - Commit tích hợp giao diện: 13067e0c062af6c5f74c8aa406bf4726b9491fbf.
+
+
+## 2026-12-05 — Chuyển nguồn cập nhật kỳ mới sang Xổ Số VN API
+
+- Theo yêu cầu người dùng, chọn Xổ Số VN API làm nguồn ưu tiên cho các kỳ XSMB mới vì có REST/JSON GET và endpoint kết quả miền Bắc; Minh Ngọc giữ vai trò đối chiếu thủ công.
+- Giao diện hiện tải kho lịch sử CSV GitHub làm nền, gọi thêm endpoint https://api.xosovnm.net/api/lottery/region/mien-bac?limit=100, chuẩn hóa dữ liệu theo ngày và ghép/ghi đè bản ghi cùng ngày.
+- Chỉ nhận bản ghi API có ngày dạng DD/MM/YYYY và đủ 27 số ở db + g1..g7. Mục tiêu là tránh đưa kỳ quay dở dang vào thống kê.
+- Nếu API lỗi hoặc chưa có kỳ đủ 27 số, trang tiếp tục dùng kho lịch sử GitHub; không làm mất dữ liệu cũ.
+- Nút “Làm mới” và lúc mở trang đều gọi API; chưa thiết lập polling nền liên tục. API docs nêu dữ liệu có thể null/không đầy đủ trong giờ quay, không cam kết SLA/hạn mức công khai; do đó chưa kết luận API này luôn nhanh nhất về thời gian thực tế. Cần theo dõi thực tế và đối chiếu Minh Ngọc.
+- Tài liệu nguồn: https://www.xosovnm.net/nguon-api
+- Commit tích hợp API: 2e39c4be5fc29688c06d1fc9363a0d114ed27285.
