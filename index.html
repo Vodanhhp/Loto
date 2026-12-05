@@ -1134,7 +1134,7 @@ async function loadData(forceNetwork=false){if(loading)return;loading=true;setLo
 }
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.page);$('mainNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false')}));
-$('menuToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open))});document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
+$('menuToggle').addEventListener('click',()=>{$('mainNav').classList.add('open');$('menuToggle').setAttribute('aria-expanded','true')});document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
 const initializedPages=new Set(['overview']);
 async function ensurePageRendered(page){
  if(!draws.length||initializedPages.has(page))return;
