@@ -93,6 +93,11 @@ button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-te
    <div class="card"><div class="sectionhead"><div><h2>Kết quả kỳ gần nhất</h2><p id="latestDate">Chờ dữ liệu</p></div><span class="tag">XSMB</span></div><div id="latestResults" class="empty">Đang tải dữ liệu…</div></div>
    <div class="card"><div class="sectionhead"><div><h2>Top tần suất</h2><p>10 số xuất hiện nhiều nhất trong dữ liệu đã tải</p></div><span class="tag">TOP 10</span></div><div id="frequencyChart" class="chart"></div></div>
   </div>
+  <div class="card" id="minhNgocLive">
+   <div class="sectionhead"><div><h2>Kết quả trực tiếp từ Minh Ngọc</h2><p>Nguồn tham chiếu trực tiếp · tự cập nhật khi có giải mới</p></div><a class="btn" href="https://www.minhngoc.net.vn/xo-so-truc-tiep/mien-bac.html" target="_blank" rel="noopener">Mở Minh Ngọc ↗</a></div>
+   <iframe title="Kết quả xổ số miền Bắc trực tiếp từ Minh Ngọc" src="https://www.minhngoc.net.vn/free/index.php" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:760px;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>
+   <p class="muted" style="font-size:11px;margin:10px 0 0">Bảng kết quả do Minh Ngọc cung cấp và hiển thị trong khung nhúng. Khi đang quay, dữ liệu có thể thay đổi hoặc được hiệu chỉnh; chỉ coi là kết quả cuối sau khi Minh Ngọc xác nhận kỳ quay đã kết thúc. Thống kê và mô phỏng bên dưới vẫn dùng kho lịch sử riêng hiện tại.</p>
+  </div>
   <div class="card"><div class="sectionhead"><div><h2>Lịch sử gần đây</h2><p>Kết quả giải đặc biệt và loto 2 số cuối</p></div><button class="btn" data-goto="results">Xem tất cả →</button></div><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Giải đặc biệt</th><th>Giải nhất</th><th>Loto cuối ngày</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
  </section>
  <section class="page" id="results">
