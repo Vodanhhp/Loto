@@ -170,3 +170,14 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Tối ưu chỉ fit 120 kỳ mới nhất theo đúng phạm vi biểu đồ, vẫn giữ nguyên thuật toán phân cụm, thứ tự thời gian, trạng thái gần nhất và thống kê 29 chuyển tiếp.
 - Giữ nền sáng và bảng màu 247 hiện tại; không thay đổi công thức của trang hội tụ một tâm.
 - Cần kiểm tra trạng thái production và tải trang sau triển khai; chưa tuyên bố đã kiểm thử trực tiếp tương tác trên thiết bị người dùng.
+
+
+## 2026-12-05 — Khôi phục mô hình hai cụm trên toàn bộ lịch sử và liên kết Dự đoán
+
+- Điều chỉnh lại quyết định tối ưu trước đó: không giới hạn đầu vào phân tích hai cụm ở 120 kỳ. Mô hình `fitTwoCircularClusters` được chạy tuần tự trên toàn bộ lịch sử đã tải; thứ tự thời gian được giữ nguyên và ghép nhãn hai cụm giữa các kỳ.
+- Kết quả toàn bộ chuỗi được lưu trong bộ nhớ dùng chung `twoClusterHistory` để trang Hội tụ – Phân kỳ và trang Dự đoán sử dụng cùng một mô hình, cùng hai tâm cụm và cùng lịch sử khoảng cách hai tâm.
+- Biểu đồ khoảng cách hai tâm chỉ vẽ 120 điểm gần nhất để dễ đọc; đây là giới hạn hiển thị, không phải giới hạn dữ liệu tính toán. Thẻ trạng thái cho biết tổng số kỳ đã được xử lý.
+- Dự đoán thử nghiệm được chuyển từ tâm vòng tròn một tâm của cửa sổ ngắn sang hai tâm của kỳ mới nhất trong mô hình hai cụm toàn lịch sử. Xếp hạng ứng viên theo khoảng cách vòng tròn gần nhất đến một trong hai tâm; tần suất 30 kỳ gần nhất chỉ dùng phá hòa.
+- Điểm nghiên cứu kết hợp độ gọn bán kính cụm trung bình dài hạn, thay đổi khoảng cách hai tâm ở cửa sổ gần đây và vị trí khoảng cách hiện tại so với trung bình lịch sử. Điểm này là heuristic mô tả, không phải xác suất trúng; cần backtest rolling-origin và đối chứng ngẫu nhiên trước khi diễn giải dự báo.
+- Lưu ý hiệu năng: việc fit toàn bộ 7.633 kỳ có thể tốn thời gian trên thiết bị yếu. Bộ nhớ đệm dùng chung ngăn trang Dự đoán chạy lại toàn bộ quá trình sau khi trang Hội tụ đã tính xong. Nếu cần tối ưu tiếp, phải tối ưu cách tính nhưng tuyệt đối không cắt bớt lịch sử đầu vào.
+- Commit mã: 08a29f03632520a7ab8dc9799d98aae26c816c7d.
