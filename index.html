@@ -226,6 +226,15 @@ tbody tr:hover{background:#f7faf9}
  .app{grid-template-columns:205px minmax(0,1fr)}
 }
 
+
+/* Sidebar fix: keep the footer below the navigation, never overlay menu items. */
+@media (min-width:701px){
+ .sidebar{display:flex!important;flex-direction:column!important;align-items:stretch;overflow-x:hidden!important;overflow-y:auto!important}
+ .sidebar .brand,.sidebar .navlabel,.sidebar .nav{flex:0 0 auto}
+ .sidebar .nav{min-height:0}
+ .sidebar .sidebottom{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;flex:0 0 auto;margin-top:24px;padding-top:14px}
+}
+
 </style></head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
  <div class="loading-card">
