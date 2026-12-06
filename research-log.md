@@ -205,3 +205,48 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Kết luận cập nhật: chưa thấy lợi thế dự báo từ hướng dịch chuyển của hai tâm. Không dùng các tỷ lệ cùng chiều hoặc tương quan cao làm tín hiệu chọn số. Đây là kiểm tra chẩn đoán trên lịch sử đã quan sát, chưa phải thử nghiệm dự báo tiền đăng ký với giai đoạn holdout mới hoàn toàn.
 - Mã tái lập: `research/center-motion-validation.js`; chạy `node research/center-motion-validation.js path/to/xsmb-2-digits.csv 500`.
 - Commit mã kiểm định: `950ed140936d023568a56ffe4d081d8205a21bd3`.
+
+
+## 2026-12-06 — Kiểm định theo thời gian ngoài mẫu: hướng dịch chuyển hai tâm
+
+### Mốc và dữ liệu
+- Nguồn: `khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv`; SHA `d8025bab3bb3ab8854fd21cb6ea1411bc242eda6`.
+- 7.635 kỳ từ 01/10/2005 đến 05/12/2026; mỗi kỳ dùng 26 vị trí G1–G7, loại giải Đặc biệt.
+- Chia theo thời gian: giai đoạn phát triển 01/10/2005–31/12/2016; giai đoạn kiểm định bắt đầu 01/01/2017. Do cần hai kỳ trước để tạo dự báo t+2, có 3.564 kỳ mục tiêu từ 01/01/2017 đến 03/12/2026.
+- Mốc chia được ghi cố định trong mã. Không xáo trộn ngẫu nhiên train/test.
+
+### Quy trình đã khóa cho phép kiểm tra này
+- Mỗi kỳ fit hai đoạn liên tiếp trên vòng 00–99, tối thiểu hóa tổng SSE, mỗi cụm tối thiểu 2 vị trí.
+- Ghép nhãn hai tâm giữa hai kỳ liên tiếp bằng hoán vị có tổng khoảng cách vòng tròn nhỏ nhất.
+- Dự báo mục tiêu t+2 bằng cách lấy tâm ở t+1 rồi lặp lại đúng một lần dịch chuyển có dấu quan sát từ t sang t+1.
+- Điểm đánh giá: số trong 26 vị trí G1–G7 nằm cách một trong hai tâm dự phóng không quá 5 đơn vị vòng.
+- Baseline chính: giữ nguyên hai tâm tại vị trí t+1, không ngoại suy chuyển động.
+- Baseline tham chiếu đều: với mỗi ngày, tính chính xác độ phủ của hợp hai vùng tâm ±5; kỳ vọng số vị trí trúng vùng nếu 26 vị trí độc lập đều trên 00–99 là 26 × tỷ lệ độ phủ.
+- So sánh chênh lệch theo từng kỳ bằng moving-block bootstrap vòng tròn, khối 30 kỳ, 10.000 lần lặp.
+
+### Kết quả holdout
+- Ngoại suy hướng chuyển động: trung bình 5,154 vị trí/kỳ.
+- Giữ hai tâm đứng yên: 5,238 vị trí/kỳ.
+- Kỳ vọng đều theo độ phủ vùng dự phóng: 5,207 vị trí/kỳ.
+- Chênh lệch ngoại suy trừ baseline đứng yên: −0,0836 vị trí/kỳ.
+- Khoảng 95% bootstrap khối 30 kỳ cho chênh lệch: [−0,1849; +0,0157].
+- Ngoại suy tốt hơn ở 1.460 kỳ, kém hơn ở 1.555 kỳ, hòa ở 549 kỳ; tổng 3.564 kỳ.
+- Kết quả không cho thấy lợi thế của việc kéo dài hướng dịch chuyển. Ước lượng điểm còn thấp hơn baseline giữ tâm đứng yên và thấp hơn nhẹ cả kỳ vọng đều theo độ phủ vùng.
+
+### Diễn giải và giới hạn
+- Không có bằng chứng rằng hướng dịch chuyển gần nhất của hai tâm cải thiện khả năng bao phủ các số ở kỳ t+2.
+- Đây là kiểm định hồi cứu theo mốc thời gian, không phải thử nghiệm tiền đăng ký hoàn toàn độc lập: ý tưởng và họ phương pháp đã được khảo sát trước khi chính thức khóa mốc chia này. Do đó không được gọi đây là xác nhận prospective hay dùng làm tín hiệu chọn số.
+- Bước xác nhận sạch tiếp theo: giữ nguyên mã, ngưỡng ±5, baseline và tiêu chí; không tinh chỉnh theo kết quả mới. Chỉ đánh giá các kỳ phát sinh sau 05/12/2026 trong một đợt cập nhật tương lai, ghi lại trước mỗi lần xem kết quả.
+- Không dùng giải Đặc biệt trong phân cụm hoặc điểm đánh giá.
+- Mã tái lập: `research/temporal-holdout-center-motion.js`; chạy `node research/temporal-holdout-center-motion.js path/to/xsmb-2-digits.csv 10000`.
+- Commit mã kiểm định: `e4c4698d28364ea2b890987ded4013fe25221999`.
+- Trang nghiên cứu trong ứng dụng được bổ sung thẻ kết quả holdout và mốc dữ liệu mới nhất; README cũng cập nhật 7.635 kỳ đến 05/12/2026.
+- Commit trang nghiên cứu: `b07d9dc78960f6b1b50c92f0f0ec4d0e3caf5e90`; commit README: `d70b01013f431571181f66fdfffb5180f343e68c`.
+
+### Trạng thái khi tạm dừng
+- [x] Phân tích độ nhạy cách gán nhãn tâm.
+- [x] Đối chứng tráo khối cặp dịch chuyển.
+- [x] Kiểm định hồi cứu theo thời gian 2017–2026.
+- [x] Đưa kết quả tóm tắt lên trang Nhật ký nghiên cứu trong ứng dụng.
+- [ ] Chờ dữ liệu sau 05/12/2026 để chạy xác nhận prospective, không thay đổi phương pháp đã khóa.
+- [ ] Khi cập nhật dữ liệu mới, chạy script holdout, so sánh với baseline đứng yên và ghi kết quả mới vào nhật ký trước khi cân nhắc thay đổi mô hình.
