@@ -274,3 +274,10 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Mỗi ô chỉ còn hai chữ số; giữ phân cấp màu xanh ngọc / xanh lam / xám theo thứ hạng tương đối để danh sách dễ quan sát. Không hiển thị thứ hạng hoặc điểm trên từng ô.
 - Không thay đổi thuật toán, dữ liệu, thứ tự hoặc nội dung bộ số đã khóa trong ngày.
 - Commit giao diện: c94f856318d1426c92785b3c38a5f401d08dcb81.
+
+
+## 2026-12-06 — Thu nhỏ ô số dự đoán thành hình vuông bo góc
+- Điều chỉnh ô số trong mục Dự đoán thành dạng vuông theo tỷ lệ 1:1, bo góc nhẹ; giảm cỡ chữ và khoảng cách để danh sách gọn hơn.
+- Số cột thích ứng: 10 cột màn hình lớn, 7 cột tablet, 5 cột điện thoại và 4 cột màn hình rất nhỏ.
+- Giữ nguyên thứ tự số, phân cấp màu và toàn bộ thuật toán/dữ liệu.
+- Commit giao diện: efe5389bb57071746e992fcf56ea7fc1dfaa025b.
