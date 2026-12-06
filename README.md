@@ -6,7 +6,7 @@
 
 Nguồn chính: [khiemdoan/vietnam-lottery-xsmb-analysis](https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis), tệp [xsmb-2-digits.csv](https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis/blob/main/data/xsmb-2-digits.csv).
 
-- Kho CSV đang chứa **7.633 kỳ**, từ **01/10/2005 đến 03/12/2026** (theo nội dung tệp đã kiểm tra).
+- Kho CSV đang chứa **7.635 kỳ**, từ **01/10/2005 đến 05/12/2026** (theo nội dung tệp đã kiểm tra).
 - CSV có các cột ngày, 2 số cuối giải Đặc biệt và 2 số cuối của các giải còn lại.
 - Frontend tải trực tiếp CSV từ GitHub Raw khi mở trang; không cần nhập tay hay dùng dữ liệu giả lập.
 - Kho GitHub là nguồn dữ liệu bên ngoài; ngày cập nhật thực tế phụ thuộc lần cập nhật của kho nguồn.
