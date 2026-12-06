@@ -259,3 +259,11 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Bố cục responsive: 5 cột trên màn hình lớn, 4 cột trên tablet và 2 cột trên điện thoại.
 - Chỉ thay đổi cách trình bày; không thay thuật toán xếp hạng, dữ liệu, ngưỡng hay ý nghĩa thống kê. Thứ hạng không đồng nghĩa xác suất trúng cao hơn.
 - Tệp cập nhật: `index.html`; commit giao diện: `32dea8e9e9ffe9cf79499cd93f76a91b3dd979d6`.
+
+
+## 2026-12-06 — Tinh chỉnh phân cấp màu mục Dự đoán
+- Phản hồi giao diện: phiên bản số quá lớn; cần tạo cảm giác hấp dẫn bằng phân cấp màu theo thứ hạng.
+- Đã thu gọn thẻ số (khoảng 78–88 px), tăng mật độ lưới; số đứng đầu có màu xanh ngọc nổi bật, nhóm giữa xanh lam nhẹ, nhóm cuối giảm độ đậm/mờ hơn.
+- Phân cấp dựa trên thứ hạng điểm tổng hợp tương đối: khoảng 20% đầu / 40% tiếp theo / phần còn lại. Không đổi dữ liệu, mô hình hoặc điểm xếp hạng.
+- Lưu ý: điểm xếp hạng hiện tại không phải xác suất trúng đã hiệu chuẩn; màu chỉ biểu thị mức ưu tiên tương đối trong danh sách ứng viên.
+- Commit giao diện: `d110194fa5e06ff5dce1547f0b3f7419e00a7b6c`.
