@@ -375,3 +375,13 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Kết luận: xu hướng chênh lệch vẫn tồn tại khi mỗi số chỉ được tính một lần, nên không chỉ do việc cùng một số xuất hiện ở nhiều nhóm giải. Khác biệt giảm dần theo chân trời và không còn rõ ở +10. Dù vậy, đây vẫn là độ bền nhãn cụm có điều kiện trên việc số tái xuất hiện; không phải xác suất xuất hiện và chưa phải tín hiệu dự báo.
 - Mã tái lập: `research/cluster-switch-overall-unique-number.js`; chạy `node research/cluster-switch-overall-unique-number.js path/to/xsmb-2-digits.csv 5000`.
 - Commit mã: `e8feb8f03a4cf9dd9de7820516e2703449c7667c`.
+
+
+## 2026-12-06 — Đồng bộ kết quả nghiên cứu lên giao diện website và mục Dự đoán
+
+- Cập nhật `index.html` để mục **Dự đoán thử nghiệm** công khai cấu trúc trọng số nền hiện tại: 40% khoảng cách tới hai tâm cụm; 25% vị trí tương đối với tâm ảo (có điều kiện theo độ mạnh kiểm định); 20% chỉ báo chu kỳ; 15% tần suất 30 kỳ gần nhất.
+- Thêm thông báo rõ ràng rằng các nghiên cứu chuyển cụm/giữ cụm/quay lại cụm hiện chưa được đưa vào điểm xếp hạng, không thay đổi trọng số và không được diễn giải thành xác suất xuất hiện.
+- Bổ sung bảng kết quả kiểm định tổng thể không đếm trùng và liên kết đến mã tái lập, nhật ký nghiên cứu.
+- Không thay đổi hàm tính điểm, số lượng số được chọn, cách xếp hạng hoặc cơ chế khóa snapshot dự đoán hằng ngày. Mục tiêu là minh bạch hóa trạng thái nghiên cứu, không làm thay đổi dự đoán hiện hành khi chưa có bằng chứng đủ mạnh.
+- Commit giao diện: `185b2c15a4ebb35d83761016bddd3ddaea4038c3`.
+- Vercel production deployment: `dpl_CSj6UuLZDE29dKWL57Tov9GoxJaN`, trạng thái READY.
