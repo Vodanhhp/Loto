@@ -297,3 +297,22 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Chênh lệch nhỏ về mẫu số so với bảng thăm dò trước đó là do lần chạy này tính lại trực tiếp toàn bộ CSV 7.635 kỳ và ghi mẫu số chính xác ở đây; không thay đổi quy tắc chọn quan sát.
 - Mã tái lập: `research/cluster-membership-switch-block-bootstrap.js`; chạy `node research/cluster-membership-switch-block-bootstrap.js path/to/xsmb-2-digits.csv 1000`.
 - Commit mã: `97fd87ba426feeb697c5c1be555927864eac5625`.
+
+
+## 2026-12-06 — Kiểm tra số chuyển cụm có quay lại cụm cũ sau 4/5/7/10 kỳ không
+
+- Dữ liệu: CSV XSMB SHA `d8025bab3bb3ab8854fd21cb6ea1411bc242eda6`, 7.635 kỳ 01/10/2005–05/12/2026; 26 vị trí G1–G7, không dùng giải Đặc biệt.
+- Giữ nguyên fit hai đoạn liên tiếp trên vòng 00–99 (mỗi cụm tối thiểu 2 vị trí) và ghép nhãn hai cụm giữa hai kỳ liên tiếp bằng tổng khoảng cách vòng tròn nhỏ nhất.
+- Định nghĩa: một số phải xuất hiện ở kỳ t và t+1. Nếu nhãn thay đổi từ t sang t+1, đo tỷ lệ nhãn ở t+h quay lại nhãn cũ tại t. Đối chứng là số không đổi nhãn từ t sang t+1; đo tỷ lệ giữ nhãn ở t+h bằng nhãn t+1. Chỉ tính nếu số xuất hiện ở kỳ t+h.
+- Holdout từ 01/01/2017. Bootstrap vòng tròn theo khối ngày 7/14/30, 2.000 lần mỗi cấu hình.
+- Toàn chuỗi, h=4: nhóm chuyển quay về nhãn cũ 40,77% (n=1.685); nhóm ổn định giữ nhãn 64,48% (n=7.688); chênh -23,71 điểm %.
+- Holdout h=4: 40,43% (n=799) so với 64,81% (n=3.558); chênh -24,39 điểm %. CI95 bootstrap block 7/14/30 lần lượt [-28,96; -20,02], [-28,99; -19,90], [-28,68; -20,20].
+- Toàn chuỗi, h=5: 44,24% (n=1.754) so với 59,14% (n=7.706); chênh -14,89 điểm %.
+- Holdout h=5: 44,10% (n=839) so với 59,69% (n=3.535); chênh -15,59 điểm %. CI95 lần lượt [-20,01; -11,34], [-20,04; -11,08], [-19,68; -11,50].
+- Toàn chuỗi, h=7: 45,73% (n=1.758) so với 52,93% (n=7.582); chênh -7,19 điểm %.
+- Holdout h=7: 45,81% (n=836) so với 53,04% (n=3.535); chênh -7,23 điểm %. CI95 lần lượt [-11,89; -2,95], [-11,72; -3,00], [-11,33; -3,06].
+- Toàn chuỗi, h=10: 46,85% (n=1.761) so với 50,59% (n=7.575); chênh -3,74 điểm %.
+- Holdout h=10: 46,08% (n=779) so với 49,84% (n=3.497); chênh -3,76 điểm %. CI95 lần lượt [-8,21; +0,82], [-8,14; +0,47], [-8,06; +0,40]; các khoảng đều chạm/cắt 0, chưa đủ bằng chứng chênh lệch ở mốc 10 kỳ.
+- Kết luận thận trọng: trong số các quan sát có xuất hiện ở kỳ đánh giá, nhóm vừa chuyển cụm ít quay lại nhãn cũ hơn đối chứng ổn định ở các mốc 4/5/7 kỳ; đến 10 kỳ, khác biệt suy yếu và không còn rõ theo bootstrap. Đây là độ bền nhãn phân cụm có điều kiện, không phải xác suất một số xuất hiện hay dự báo kết quả xổ số. Nhãn cụm tại các ngày tương lai được ghép tuần tự theo cặp kỳ liền trước; kết quả dài hạn có thể chịu ảnh hưởng của việc hai cụm đổi hình dạng/ý nghĩa theo thời gian.
+- Mã tái lập: `research/cluster-switch-return-old.js`; chạy `node research/cluster-switch-return-old.js path/to/xsmb-2-digits.csv 2000`.
+- Commit mã: `e07cf05e34f660062a5440badba93df82327333d`.
