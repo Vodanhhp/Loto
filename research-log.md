@@ -361,3 +361,17 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Giới hạn còn lại: nhóm giải có thể chứa trùng cùng một số, các so sánh phụ thuộc nhau; điều kiện tái xuất hiện gây chọn lọc; bootstrap đếm theo ngày chưa mô hình hóa toàn bộ cấu trúc phụ thuộc của từng số. Cần kiểm định hoán vị theo khối bảo toàn cấu trúc chuỗi, một kiểm định tổng thể không trùng số và xác nhận prospective trước khi đưa bất kỳ tín hiệu nào vào mô hình dự đoán.
 - Mã tái lập: `research/cluster-switch-prize-group-holm.js`; chạy `node research/cluster-switch-prize-group-holm.js path/to/xsmb-2-digits.csv 5000`.
 - Commit mã: `f1ea6b38dba09b23c6a1f6fbc6e85e87d1cabcb6`.
+
+
+## 2026-12-06 — Kiểm tra tổng thể không đếm trùng số giữa các nhóm giải
+
+- Mục tiêu: kiểm tra xem khác biệt chuyển cụm có còn khi mỗi số chỉ được tính một lần trong mỗi kỳ, không phân bổ lặp vào nhiều nhóm G1–G7.
+- Dữ liệu: CSV SHA `d8025bab3bb3ab8854fd21cb6ea1411bc242eda6`, 7.635 kỳ, 01/10/2005–05/12/2026; holdout từ 01/01/2017. Một số phải xuất hiện ở t và t+1; nhóm chuyển đo tỷ lệ quay về nhãn cũ tại t+h, nhóm ổn định đo tỷ lệ giữ nhãn tại t+1; chỉ tính khi số xuất hiện tại t+h.
+- Bootstrap vòng tròn theo khối ngày 7/14/30, 5.000 lần; hiệu chỉnh Holm trên 4 chân trời. Tail proportion bootstrap là thước đo thăm dò, không phải p-value hoán vị chính xác.
+- Holdout +4: nhóm chuyển quay về nhãn cũ 40,43% (n=799), nhóm ổn định giữ nhãn 64,81% (n=3.558), chênh −24,39 điểm %. CI95 theo khối 7/14/30 đều xấp xỉ [−28,7; −20,0] điểm %; Holm adjusted tail 0,0016.
+- Holdout +5: 44,10% (n=839) so với 59,69% (n=3.535), chênh −15,59 điểm %. CI95 đều xấp xỉ [−20,0; −11,2] điểm %; Holm adjusted tail 0,0016.
+- Holdout +7: 45,81% (n=836) so với 53,04% (n=3.535), chênh −7,23 điểm %. CI95 đều xấp xỉ [−11,6; −2,8] điểm %; Holm adjusted tail 0,0032.
+- Holdout +10: 46,08% (n=779) so với 49,84% (n=3.497), chênh −3,76 điểm %. CI95 đều cắt 0; Holm adjusted tail 0,103.
+- Kết luận: xu hướng chênh lệch vẫn tồn tại khi mỗi số chỉ được tính một lần, nên không chỉ do việc cùng một số xuất hiện ở nhiều nhóm giải. Khác biệt giảm dần theo chân trời và không còn rõ ở +10. Dù vậy, đây vẫn là độ bền nhãn cụm có điều kiện trên việc số tái xuất hiện; không phải xác suất xuất hiện và chưa phải tín hiệu dự báo.
+- Mã tái lập: `research/cluster-switch-overall-unique-number.js`; chạy `node research/cluster-switch-overall-unique-number.js path/to/xsmb-2-digits.csv 5000`.
+- Commit mã: `e8feb8f03a4cf9dd9de7820516e2703449c7667c`.
