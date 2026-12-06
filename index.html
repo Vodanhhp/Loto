@@ -408,22 +408,17 @@ tbody tr:hover{background:#f7faf9}
 #about .about-close{background:#e5f1eb!important;color:#176b5c!important}
 
 /* Prediction numbers: compact ranking with graduated visual emphasis */
-#prediction .prediction-number-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin-top:12px}
-#prediction .prediction-number-card{position:relative;min-width:0;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 5px;border:1px solid #dce5e1;border-radius:12px;background:#f4f7f6;box-shadow:0 2px 7px rgba(25,65,52,.045);transition:transform .18s ease,box-shadow .18s ease}
-#prediction .prediction-number-card strong{font-size:clamp(27px,2.5vw,35px);line-height:1;font-weight:850;letter-spacing:.4px;font-variant-numeric:tabular-nums;color:#7d8984}
-#prediction .prediction-number-card .prediction-rank{font-size:9px;font-weight:800;letter-spacing:.7px;color:#89958f}
-#prediction .prediction-number-card .prediction-score{font-size:9px;color:#8b9691}
-#prediction .prediction-number-card.high{border:1px solid #39a982;background:linear-gradient(150deg,#e2f8ed,#c8efdc);box-shadow:0 3px 11px rgba(35,153,107,.13)}
-#prediction .prediction-number-card.high strong{font-size:clamp(31px,2.9vw,40px);color:#08794f}
-#prediction .prediction-number-card.high .prediction-rank{color:#08794f}
-#prediction .prediction-number-card.high .prediction-score{color:#287b5d}
+#prediction .prediction-number-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+#prediction .prediction-number-card{min-width:0;min-height:62px;display:grid;place-items:center;padding:6px 3px;border:1px solid #dce5e1;border-radius:10px;background:#f4f7f6;box-shadow:0 2px 6px rgba(25,65,52,.04);transition:transform .18s ease}
+#prediction .prediction-number-card strong{font-size:clamp(25px,2.4vw,33px);line-height:1;font-weight:850;letter-spacing:.5px;font-variant-numeric:tabular-nums;color:#7d8984}
+#prediction .prediction-number-card.high{border-color:#39a982;background:linear-gradient(150deg,#e2f8ed,#c8efdc)}
+#prediction .prediction-number-card.high strong{color:#08794f}
 #prediction .prediction-number-card.mid{border-color:#b9d5e8;background:linear-gradient(150deg,#f0f8fd,#e2eff8)}
 #prediction .prediction-number-card.mid strong{color:#347ca8}
-#prediction .prediction-number-card.mid .prediction-rank{color:#5885a2}
 #prediction .prediction-number-card.low{opacity:.62;background:#f1f3f2}
-#prediction .prediction-number-card:hover{transform:translateY(-2px);box-shadow:0 5px 13px rgba(25,65,52,.1)}
-@media(max-width:900px){#prediction .prediction-number-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:600px){#prediction .prediction-number-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#prediction .prediction-number-card{min-height:78px;padding:7px 3px}#prediction .prediction-number-card strong{font-size:29px}#prediction .prediction-number-card.high strong{font-size:34px}}
+#prediction .prediction-number-card:hover{transform:translateY(-2px)}
+@media(max-width:900px){#prediction .prediction-number-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){#prediction .prediction-number-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#prediction .prediction-number-card{min-height:56px}#prediction .prediction-number-card strong{font-size:27px}}
 @media(max-width:360px){#prediction .prediction-number-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 </style></head>
@@ -501,20 +496,7 @@ tbody tr:hover{background:#f7faf9}
   <div class="card"><div class="sectionhead"><div><h2>Bảng lô gan</h2><p>Xếp hạng theo số ngày chưa xuất hiện; đồng thời hiển thị số kỳ gan để đối chiếu — không phải dự đoán</p></div><span class="tag">00–99</span></div><div class="tablewrap"><table><thead><tr><th>Xếp hạng</th><th>Con số</th><th>Số ngày gan</th><th>Số kỳ gan</th><th>Lần xuất hiện gần nhất</th><th>Trạng thái</th></tr></thead><tbody id="ganRows"></tbody></table></div></div>
  </section>
  <section class="page" id="prediction">
-  <div class="notice"><span>⚠</span><div><b>Danh sách ứng viên nghiên cứu:</b> số lượng thay đổi theo mức tập trung và độ ổn định của tâm. Đây không phải xác suất trúng hay dự báo đã được chứng minh; cần kiểm định ngoài mẫu trước khi tin dùng.</div></div>
-  <div class="card" style="margin-bottom:16px">
-   <div class="sectionhead"><div><h2>Danh sách số dự đoán trong ngày</h2><p id="predictionDate">Đang chờ dữ liệu · một bộ số dùng chung trong ngày</p></div><span class="tag">Khóa theo ngày</span></div>
-   <div class="grid stats">
-    <div class="card"><div class="muted">Số ứng viên đề xuất</div><div class="statnum" id="predictionCount">—</div><div class="statfoot">Từ 4 đến tối đa 27 số</div></div>
-    <div class="card"><div class="muted">Điểm hội tụ tổng hợp</div><div class="statnum" id="predictionScore">—</div><div class="statfoot">0–100, chỉ số thử nghiệm</div></div>
-    <div class="card"><div class="muted">Tâm tham chiếu</div><div class="statnum" id="predictionCenter">—</div><div class="statfoot" id="predictionRadius">Bán kính —</div></div>
-    <div class="card"><div class="muted">Độ ổn định tâm</div><div class="statnum" id="predictionStability">—</div><div class="statfoot">So với các cửa sổ liền trước</div></div>
-   </div>
-   <div class="sectionhead" style="margin-top:18px"><div><h2>Các số được giữ lại</h2><p>Xếp hạng tổng hợp từ các mô hình nghiên cứu; tối đa 27 số</p></div><span class="tag" id="predictionState">Đang tính</span></div>
-   <div id="predictionNumbers" class="prediction-number-grid" aria-label="Danh sách số ứng viên"></div>
-   <p class="muted" id="predictionExplanation" style="font-size:12px;margin-top:14px">Bộ số được tạo một lần mỗi ngày và lưu trên máy chủ; mọi lần mở lại trong ngày đều dùng cùng kết quả.</p>
-  </div>
-  <div class="card"><h2 style="font-size:15px;margin-top:0">Nguyên tắc thu hẹp danh sách</h2><p class="muted" style="font-size:12px">Khi dữ liệu phân tán hoặc tâm dịch chuyển nhiều, hệ thống giữ danh sách rộng. Khi bán kính nhỏ hơn mức tham chiếu ngẫu nhiên, tâm ổn định qua nhiều cửa sổ và kiểm định tập trung cùng ủng hộ, số ứng viên mới giảm dần. Chỉ khi điểm tổng hợp rất cao mới thu hẹp về 4–5 số. Đây là quy tắc nghiên cứu cần được backtest, không phải bằng chứng rằng các số đó dễ xuất hiện hơn.</p></div>
+  <div id="predictionNumbers" class="prediction-number-grid" aria-label="Các con số"></div>
  </section>
  <section class="page" id="special">
   <div class="grid stats">
@@ -1040,20 +1022,11 @@ async function renderPrediction(){
    if(!winner)throw Error('Máy chủ chưa xác nhận bộ dự đoán đã được lưu');
    saved=winner;
   }
-  $('predictionDate').textContent='Bộ dự đoán ngày '+today.split('-').reverse().join('/')+' · dữ liệu đến '+(saved.dataThrough||draws[0].date)+' · cố định trong ngày';
-  $('predictionCount').textContent=(saved.count||saved.ranked.length)+' / 27';
-  $('predictionScore').textContent=Number(saved.score||0).toFixed(1);
-  $('predictionCenter').textContent=(saved.centers||[]).map(v=>String(v).padStart(2,'0')).join(' – ')||'—';
-  $('predictionRadius').textContent='Bán kính TB '+Number(saved.longRadius||0).toFixed(2)+' / 25';
-  $('predictionStability').textContent=Number(saved.stability||0).toFixed(1)+'%';
-  $('predictionState').textContent=saved.state||'Đã khóa bộ số hôm nay';
   const ranked=saved.ranked||[],strongCount=Math.max(1,Math.ceil(ranked.length*.2)),midCount=Math.max(strongCount,Math.ceil(ranked.length*.6));
-  $('predictionNumbers').innerHTML=ranked.map((x,i)=>{const level=i<strongCount?'high':i<midCount?'mid':'low';return '<div class="prediction-number-card '+level+'"><span class="prediction-rank">#'+String(i+1).padStart(2,'0')+'</span><strong>'+String(x.v).padStart(2,'0')+'</strong><span class="prediction-score">Điểm '+(Number(x.score||0)*100).toFixed(1)+'</span></div>'}).join('');
-  $('predictionExplanation').textContent=saved.explanation||'Bộ số được lưu cố định trong ngày; mở lại trang sẽ không tạo bộ số mới.';
+  $('predictionNumbers').innerHTML=ranked.map((x,i)=>{const level=i<strongCount?'high':i<midCount?'mid':'low';return '<div class="prediction-number-card '+level+'"><strong>'+String(x.v).padStart(2,'0')+'</strong></div>'}).join('');
  }catch(e){
   console.error('Prediction daily snapshot error:',e);
-  $('predictionDate').textContent='Chưa thể tải bộ dự đoán cố định hôm nay: '+e.message;
-  $('predictionState').textContent='Chưa đồng bộ';
+  $('predictionNumbers').innerHTML='';
  }
 }
 function prizeNums(draw){return ['g1','g2','g3','g4','g5','g6','g7'].flatMap(k=>(draw.data?.[k]||[]).map(Number))}
