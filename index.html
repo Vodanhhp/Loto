@@ -406,6 +406,19 @@ tbody tr:hover{background:#f7faf9}
 #about .about-card .about-contact span{color:#176b5c!important;font-weight:700!important}
 #about .about-card .about-contact a{color:#176b5c!important}
 #about .about-close{background:#e5f1eb!important;color:#176b5c!important}
+
+/* Prediction numbers: large, high-contrast display */
+#prediction .prediction-number-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+#prediction .prediction-number-card{position:relative;min-width:0;min-height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13px 8px;border:1px solid #c9ddd5;border-radius:15px;background:linear-gradient(155deg,#f5fbf8 0%,#e7f3ed 100%);box-shadow:0 5px 16px rgba(23,107,92,.08);overflow:hidden}
+#prediction .prediction-number-card strong{font-size:clamp(38px,4.2vw,58px);line-height:1;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#145b4c;text-shadow:0 2px 0 #fff}
+#prediction .prediction-number-card .prediction-rank{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#60766e}
+#prediction .prediction-number-card .prediction-score{font-size:10px;color:#64776f;text-align:center}
+#prediction .prediction-number-card.top-pick{border:2px solid #c49a42;background:linear-gradient(145deg,#fff8e5,#f5e6bd);box-shadow:0 7px 20px rgba(171,127,39,.15)}
+#prediction .prediction-number-card.top-pick strong{font-size:clamp(44px,4.8vw,66px);color:#80550b;text-shadow:0 2px 0 #fff7df}
+#prediction .prediction-number-card.top-pick .prediction-rank{color:#8b641d}
+@media(max-width:900px){#prediction .prediction-number-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){#prediction .prediction-number-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#prediction .prediction-number-card{min-height:118px;padding:10px 5px}#prediction .prediction-number-card strong{font-size:48px}#prediction .prediction-number-card.top-pick strong{font-size:54px}}
+
 </style></head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
  <div class="loading-card">
@@ -491,7 +504,7 @@ tbody tr:hover{background:#f7faf9}
     <div class="card"><div class="muted">Độ ổn định tâm</div><div class="statnum" id="predictionStability">—</div><div class="statfoot">So với các cửa sổ liền trước</div></div>
    </div>
    <div class="sectionhead" style="margin-top:18px"><div><h2>Các số được giữ lại</h2><p>Xếp hạng tổng hợp từ các mô hình nghiên cứu; tối đa 27 số</p></div><span class="tag" id="predictionState">Đang tính</span></div>
-   <div id="predictionNumbers" class="freqgrid"></div>
+   <div id="predictionNumbers" class="prediction-number-grid" aria-label="Danh sách số ứng viên"></div>
    <p class="muted" id="predictionExplanation" style="font-size:12px;margin-top:14px">Bộ số được tạo một lần mỗi ngày và lưu trên máy chủ; mọi lần mở lại trong ngày đều dùng cùng kết quả.</p>
   </div>
   <div class="card"><h2 style="font-size:15px;margin-top:0">Nguyên tắc thu hẹp danh sách</h2><p class="muted" style="font-size:12px">Khi dữ liệu phân tán hoặc tâm dịch chuyển nhiều, hệ thống giữ danh sách rộng. Khi bán kính nhỏ hơn mức tham chiếu ngẫu nhiên, tâm ổn định qua nhiều cửa sổ và kiểm định tập trung cùng ủng hộ, số ứng viên mới giảm dần. Chỉ khi điểm tổng hợp rất cao mới thu hẹp về 4–5 số. Đây là quy tắc nghiên cứu cần được backtest, không phải bằng chứng rằng các số đó dễ xuất hiện hơn.</p></div>
@@ -1027,8 +1040,7 @@ async function renderPrediction(){
   $('predictionRadius').textContent='Bán kính TB '+Number(saved.longRadius||0).toFixed(2)+' / 25';
   $('predictionStability').textContent=Number(saved.stability||0).toFixed(1)+'%';
   $('predictionState').textContent=saved.state||'Đã khóa bộ số hôm nay';
-  $('predictionNumbers').style.gridTemplateColumns='repeat(10,minmax(0,1fr))';
-  $('predictionNumbers').innerHTML=(saved.ranked||[]).map((x,i)=>'<div class="freqcell '+(i<5?'hot':'')+'"><b>'+String(x.v).padStart(2,'0')+'</b></div>').join('');
+  $('predictionNumbers').innerHTML=(saved.ranked||[]).map((x,i)=>'<div class="prediction-number-card '+(i<5?'top-pick':'')+'"><span class="prediction-rank">TOP '+String(i+1).padStart(2,'0')+'</span><strong>'+String(x.v).padStart(2,'0')+'</strong><span class="prediction-score">Điểm xếp hạng '+(Number(x.score||0)*100).toFixed(1)+'</span></div>').join('');
   $('predictionExplanation').textContent=saved.explanation||'Bộ số được lưu cố định trong ngày; mở lại trang sẽ không tạo bộ số mới.';
  }catch(e){
   console.error('Prediction daily snapshot error:',e);
