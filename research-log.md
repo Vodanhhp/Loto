@@ -181,3 +181,15 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Điểm nghiên cứu kết hợp độ gọn bán kính cụm trung bình dài hạn, thay đổi khoảng cách hai tâm ở cửa sổ gần đây và vị trí khoảng cách hiện tại so với trung bình lịch sử. Điểm này là heuristic mô tả, không phải xác suất trúng; cần backtest rolling-origin và đối chứng ngẫu nhiên trước khi diễn giải dự báo.
 - Lưu ý hiệu năng: việc fit toàn bộ 7.633 kỳ có thể tốn thời gian trên thiết bị yếu. Bộ nhớ đệm dùng chung ngăn trang Dự đoán chạy lại toàn bộ quá trình sau khi trang Hội tụ đã tính xong. Nếu cần tối ưu tiếp, phải tối ưu cách tính nhưng tuyệt đối không cắt bớt lịch sử đầu vào.
 - Commit mã: 08a29f03632520a7ab8dc9799d98aae26c816c7d.
+
+
+## 2026-12-06 — Mô phỏng dịch chuyển có hướng của hai tâm ảo
+
+- Dữ liệu nguồn được đọc trực tiếp từ `khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv`; phiên bản CSV SHA `d8025bab3bb3ab8854fd21cb6ea1411bc242eda6`, gồm 7.635 kỳ từ 01/10/2005 đến 05/12/2026. Dùng 26 vị trí G1–G7, loại giải Đặc biệt.
+- Mỗi kỳ fit hai đoạn liên tiếp trên vòng 00–99 bằng tối thiểu hóa SSE. Ghép nhãn hai tâm ở hai kỳ liên tiếp bằng cách chọn hoán vị có tổng khoảng cách vòng tròn nhỏ nhất. Dịch chuyển có dấu là cung ngắn nhất trong khoảng [-50, 50).
+- Kết quả chuỗi thực: tương quan dịch chuyển có dấu giữa tâm 1 và tâm 2 = 0,8574; hai tâm cùng chiều ở 87,58% chuyển tiếp, ngược chiều ở 12,39%; tương quan độ lớn dịch chuyển = 0,5515. Độ dịch chuyển tuyệt đối trung bình lần lượt 12,79 và 12,84 đơn vị vòng.
+- Kiểm soát hình học thuật toán: tạo 3.000 cặp độc lập, mỗi cặp gồm hai kỳ giả lập độc lập với 26 số lấy đều có hoàn lại từ 00–99; chạy lại chính xác thuật toán fit và ghép nhãn. Null thu được tương quan có dấu 0,8549; cùng chiều 87,47%; ngược chiều 12,47%; tương quan độ lớn 0,5506.
+- Kết luận quan trọng: mức cùng chiều và tương quan rất cao trong dữ liệu thực gần như trùng với null độc lập. Vì vậy không có bằng chứng rằng hai tâm phối hợp dịch chuyển theo một quy luật thời gian; phần lớn tín hiệu cùng chiều có thể được tạo ra bởi hình học của phép phân cụm và quy tắc ghép nhãn gần nhất. Không diễn giải 87,58% cùng chiều như một quy luật xổ số.
+- Tương quan tại độ trễ +1 giảm còn khoảng 0,035; các độ trễ +2 đến +7 gần 0. Đây cũng không gợi ý quan hệ dẫn trước ổn định giữa hai tâm.
+- Mã tái lập: `research/directed-center-motion.js`; chạy `node research/directed-center-motion.js path/to/xsmb-2-digits.csv 3000`. Mã in chuỗi dịch chuyển từng ngày để dùng dựng bản đồ vận động.
+- Giới hạn: null hiện tại kiểm tra hình học fit/ghép nhãn trên hai kỳ độc lập, chưa mô phỏng toàn bộ cấu trúc thời gian hoặc mọi đặc tính của quy trình quay. Bước tiếp theo là kiểm định hoán vị theo khối trên chuỗi gốc và kiểm tra tính bền vững khi thay đổi cách ghép tâm/định nghĩa cụm, trước khi xem xét bất kỳ ứng dụng dự báo nào.
