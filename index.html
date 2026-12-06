@@ -407,17 +407,24 @@ tbody tr:hover{background:#f7faf9}
 #about .about-card .about-contact a{color:#176b5c!important}
 #about .about-close{background:#e5f1eb!important;color:#176b5c!important}
 
-/* Prediction numbers: large, high-contrast display */
-#prediction .prediction-number-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
-#prediction .prediction-number-card{position:relative;min-width:0;min-height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13px 8px;border:1px solid #c9ddd5;border-radius:15px;background:linear-gradient(155deg,#f5fbf8 0%,#e7f3ed 100%);box-shadow:0 5px 16px rgba(23,107,92,.08);overflow:hidden}
-#prediction .prediction-number-card strong{font-size:clamp(38px,4.2vw,58px);line-height:1;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#145b4c;text-shadow:0 2px 0 #fff}
-#prediction .prediction-number-card .prediction-rank{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#60766e}
-#prediction .prediction-number-card .prediction-score{font-size:10px;color:#64776f;text-align:center}
-#prediction .prediction-number-card.top-pick{border:2px solid #c49a42;background:linear-gradient(145deg,#fff8e5,#f5e6bd);box-shadow:0 7px 20px rgba(171,127,39,.15)}
-#prediction .prediction-number-card.top-pick strong{font-size:clamp(44px,4.8vw,66px);color:#80550b;text-shadow:0 2px 0 #fff7df}
-#prediction .prediction-number-card.top-pick .prediction-rank{color:#8b641d}
-@media(max-width:900px){#prediction .prediction-number-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:600px){#prediction .prediction-number-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#prediction .prediction-number-card{min-height:118px;padding:10px 5px}#prediction .prediction-number-card strong{font-size:48px}#prediction .prediction-number-card.top-pick strong{font-size:54px}}
+/* Prediction numbers: compact ranking with graduated visual emphasis */
+#prediction .prediction-number-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin-top:12px}
+#prediction .prediction-number-card{position:relative;min-width:0;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 5px;border:1px solid #dce5e1;border-radius:12px;background:#f4f7f6;box-shadow:0 2px 7px rgba(25,65,52,.045);transition:transform .18s ease,box-shadow .18s ease}
+#prediction .prediction-number-card strong{font-size:clamp(27px,2.5vw,35px);line-height:1;font-weight:850;letter-spacing:.4px;font-variant-numeric:tabular-nums;color:#7d8984}
+#prediction .prediction-number-card .prediction-rank{font-size:9px;font-weight:800;letter-spacing:.7px;color:#89958f}
+#prediction .prediction-number-card .prediction-score{font-size:9px;color:#8b9691}
+#prediction .prediction-number-card.high{border:1px solid #39a982;background:linear-gradient(150deg,#e2f8ed,#c8efdc);box-shadow:0 3px 11px rgba(35,153,107,.13)}
+#prediction .prediction-number-card.high strong{font-size:clamp(31px,2.9vw,40px);color:#08794f}
+#prediction .prediction-number-card.high .prediction-rank{color:#08794f}
+#prediction .prediction-number-card.high .prediction-score{color:#287b5d}
+#prediction .prediction-number-card.mid{border-color:#b9d5e8;background:linear-gradient(150deg,#f0f8fd,#e2eff8)}
+#prediction .prediction-number-card.mid strong{color:#347ca8}
+#prediction .prediction-number-card.mid .prediction-rank{color:#5885a2}
+#prediction .prediction-number-card.low{opacity:.62;background:#f1f3f2}
+#prediction .prediction-number-card:hover{transform:translateY(-2px);box-shadow:0 5px 13px rgba(25,65,52,.1)}
+@media(max-width:900px){#prediction .prediction-number-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){#prediction .prediction-number-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#prediction .prediction-number-card{min-height:78px;padding:7px 3px}#prediction .prediction-number-card strong{font-size:29px}#prediction .prediction-number-card.high strong{font-size:34px}}
+@media(max-width:360px){#prediction .prediction-number-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 </style></head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
@@ -1040,7 +1047,8 @@ async function renderPrediction(){
   $('predictionRadius').textContent='Bán kính TB '+Number(saved.longRadius||0).toFixed(2)+' / 25';
   $('predictionStability').textContent=Number(saved.stability||0).toFixed(1)+'%';
   $('predictionState').textContent=saved.state||'Đã khóa bộ số hôm nay';
-  $('predictionNumbers').innerHTML=(saved.ranked||[]).map((x,i)=>'<div class="prediction-number-card '+(i<5?'top-pick':'')+'"><span class="prediction-rank">TOP '+String(i+1).padStart(2,'0')+'</span><strong>'+String(x.v).padStart(2,'0')+'</strong><span class="prediction-score">Điểm xếp hạng '+(Number(x.score||0)*100).toFixed(1)+'</span></div>').join('');
+  const ranked=saved.ranked||[],strongCount=Math.max(1,Math.ceil(ranked.length*.2)),midCount=Math.max(strongCount,Math.ceil(ranked.length*.6));
+  $('predictionNumbers').innerHTML=ranked.map((x,i)=>{const level=i<strongCount?'high':i<midCount?'mid':'low';return '<div class="prediction-number-card '+level+'"><span class="prediction-rank">#'+String(i+1).padStart(2,'0')+'</span><strong>'+String(x.v).padStart(2,'0')+'</strong><span class="prediction-score">Điểm '+(Number(x.score||0)*100).toFixed(1)+'</span></div>'}).join('');
   $('predictionExplanation').textContent=saved.explanation||'Bộ số được lưu cố định trong ngày; mở lại trang sẽ không tạo bộ số mới.';
  }catch(e){
   console.error('Prediction daily snapshot error:',e);
