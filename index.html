@@ -504,6 +504,12 @@ tbody tr:hover{background:#f7faf9}
   <div class="card"><div class="sectionhead"><div><h2>Bảng lô gan</h2><p>Xếp hạng theo số ngày chưa xuất hiện; đồng thời hiển thị số kỳ gan để đối chiếu — không phải dự đoán</p></div><span class="tag">00–99</span></div><div class="tablewrap"><table><thead><tr><th>Xếp hạng</th><th>Con số</th><th>Số ngày gan</th><th>Số kỳ gan</th><th>Lần xuất hiện gần nhất</th><th>Trạng thái</th></tr></thead><tbody id="ganRows"></tbody></table></div></div>
  </section>
  <section class="page" id="prediction">
+  <div class="card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Mô hình dự đoán tổng hợp</h2><p>Phiên bản nền hiện tại · khóa bộ số theo ngày Việt Nam</p></div><span class="tag">BASELINE · CHƯA ĐỔI TRỌNG SỐ</span></div>
+   <p class="muted" style="margin:0 0 10px">Điểm xếp hạng hiện tại tổng hợp 4 nhóm tín hiệu: 40% khoảng cách đến hai tâm cụm; 25% vị trí tương đối với tâm ảo (chỉ đóng góp khi kiểm định tập trung đạt điều kiện); 20% nhịp chu kỳ xuất hiện; 15% tần suất 30 kỳ gần nhất. Điểm là thang xếp hạng tương đối, không phải xác suất trúng.</p>
+   <div class="notice live" style="margin:0"><span>⚑</span><div><b>Cập nhật nghiên cứu 06/12/2026:</b> phân tích chuyển cụm và quay lại cụm cũ hiện chỉ cho thấy khác biệt về độ bền nhãn cụm ở các số đã tái xuất hiện. Chưa chứng minh số nào có xác suất xuất hiện cao hơn. Vì vậy nghiên cứu mới <b>chưa được đưa vào điểm dự đoán và không làm thay đổi trọng số</b>. Mô hình chỉ cập nhật khi có kiểm định ngoài mẫu và đối chứng đủ mạnh.</div></div>
+   <p class="muted" style="font-size:11px;margin:10px 0 0">Theo dõi các nghiên cứu và quyết định cập nhật tại <a href="https://github.com/Vodanhhp/Loto/blob/main/research-log.md" target="_blank" rel="noopener">nhật ký nghiên cứu</a> · <a href="https://github.com/Vodanhhp/Loto/blob/main/MODEL_CORE_PRINCIPLES.md" target="_blank" rel="noopener">nguyên tắc cốt lõi của mô hình</a>.</p>
+  </div>
   <div id="predictionNumbers" class="prediction-number-grid" aria-label="Các con số"></div>
  </section>
  <section class="page" id="special">
@@ -791,6 +797,18 @@ tbody tr:hover{background:#f7faf9}
    <p class="muted" style="font-size:11px;margin-top:12px">Số trong ngoặc là số quan sát thuộc nhóm vừa chuyển cụm; nhóm đối chứng ổn định có mẫu lớn hơn. Ở mốc 4 kỳ, cả 7 nhóm đều có chênh lệch âm và khoảng tin cậy bootstrap khối ngày 7/14/30 đều không cắt 0. Ở mốc 5 kỳ, đa số nhóm còn chênh lệch âm rõ; G6 nhạy với độ dài khối. Ở mốc 7 kỳ, chỉ G3 và G6 còn khoảng tin cậy âm nhất quán qua cả ba độ dài khối. Ở mốc 10 kỳ, tất cả khoảng tin cậy đều cắt 0.</p>
    <p class="muted" style="font-size:11px">Cảnh báo thống kê: đây là 28 phép so sánh (7 nhóm × 4 chân trời), CI chưa hiệu chỉnh đa kiểm định; các nhóm giải có thể cùng chứa một số nên không độc lập hoàn toàn. Kết quả chỉ mô tả độ bền nhãn cụm có điều kiện khi số tái xuất hiện, không phải xác suất số xuất hiện hay dự báo xổ số. Cần khóa giả thuyết và xác nhận trên dữ liệu phát sinh sau 05/12/2026.</p>
    <p class="muted" style="font-size:11px">Mã tái lập: <a href="https://github.com/Vodanhhp/Loto/blob/main/research/cluster-switch-by-prize-group.js" target="_blank" rel="noopener">cluster-switch-by-prize-group.js</a>. Nhật ký chi tiết: <a href="https://github.com/Vodanhhp/Loto/blob/main/research-log.md" target="_blank" rel="noopener">research-log.md</a>.</p>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Kiểm định bổ sung ngày 06/12/2026</h2><p>Hiệu chỉnh đa kiểm định và phân tích tổng thể không đếm trùng số</p></div><span class="tag">THĂM DÒ · HOLDOUT 2017–2026</span></div>
+   <p>Hiệu chỉnh Holm trên 28 so sánh G1–G7 cho thấy một phần khác biệt ở mốc 4–5 kỳ còn nổi bật; tín hiệu ở 7–10 kỳ suy yếu. Đây là sàng lọc bootstrap, tail proportion không phải p-value hoán vị chính xác.</p>
+   <div class="tablewrap"><table><thead><tr><th>Sau</th><th>Nhóm chuyển quay về nhãn cũ</th><th>Nhóm ổn định giữ nhãn</th><th>Chênh lệch</th></tr></thead><tbody>
+    <tr><td>4 kỳ</td><td>40,43% (n=799)</td><td>64,81% (n=3.558)</td><td>−24,39 đpt</td></tr>
+    <tr><td>5 kỳ</td><td>44,10% (n=839)</td><td>59,69% (n=3.535)</td><td>−15,59 đpt</td></tr>
+    <tr><td>7 kỳ</td><td>45,81% (n=836)</td><td>53,04% (n=3.535)</td><td>−7,23 đpt</td></tr>
+    <tr><td>10 kỳ</td><td>46,08% (n=779)</td><td>49,84% (n=3.497)</td><td>−3,76 đpt</td></tr>
+   </tbody></table></div>
+   <p class="muted" style="font-size:11px;margin-top:10px">Mỗi số chỉ được tính một lần mỗi kỳ, không đếm lặp giữa các nhóm giải. Các tỷ lệ chỉ xét những số xuất hiện ở cả kỳ gốc, kỳ chuyển và kỳ đánh giá. Do đó đây là độ bền nhãn cụm có điều kiện, không phải xác suất xuất hiện và chưa phải tín hiệu dự đoán.</p>
+   <p class="muted" style="font-size:11px">Mã: <a href="https://github.com/Vodanhhp/Loto/blob/main/research/cluster-switch-prize-group-holm.js" target="_blank" rel="noopener">hiệu chỉnh Holm G1–G7</a> · <a href="https://github.com/Vodanhhp/Loto/blob/main/research/cluster-switch-overall-unique-number.js" target="_blank" rel="noopener">tổng thể không đếm trùng</a> · <a href="https://github.com/Vodanhhp/Loto/blob/main/research-log.md" target="_blank" rel="noopener">nhật ký nghiên cứu đầy đủ</a>.</p>
   </div>
  </section>
  <footer class="footer" aria-label="Bản quyền và lượt truy cập">
