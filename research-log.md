@@ -316,3 +316,22 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Kết luận thận trọng: trong số các quan sát có xuất hiện ở kỳ đánh giá, nhóm vừa chuyển cụm ít quay lại nhãn cũ hơn đối chứng ổn định ở các mốc 4/5/7 kỳ; đến 10 kỳ, khác biệt suy yếu và không còn rõ theo bootstrap. Đây là độ bền nhãn phân cụm có điều kiện, không phải xác suất một số xuất hiện hay dự báo kết quả xổ số. Nhãn cụm tại các ngày tương lai được ghép tuần tự theo cặp kỳ liền trước; kết quả dài hạn có thể chịu ảnh hưởng của việc hai cụm đổi hình dạng/ý nghĩa theo thời gian.
 - Mã tái lập: `research/cluster-switch-return-old.js`; chạy `node research/cluster-switch-return-old.js path/to/xsmb-2-digits.csv 2000`.
 - Commit mã: `e07cf05e34f660062a5440badba93df82327333d`.
+
+
+## 2026-12-06 — Phân tích chuyển cụm theo nhóm giải G1–G7
+
+- Dữ liệu: CSV nguồn SHA `d8025bab3bb3ab8854fd21cb6ea1411bc242eda6`, 7.635 kỳ từ 01/10/2005 đến 05/12/2026; 26 vị trí G1–G7, loại giải Đặc biệt. Giai đoạn holdout bắt đầu 01/01/2017.
+- Giữ nguyên thuật toán hai cụm: mỗi kỳ chia 26 số thành hai đoạn liên tiếp trên vòng 00–99, tối thiểu 2 quan sát/cụm; ghép nhãn hai tâm qua các kỳ liên tiếp bằng tổng khoảng cách vòng tròn nhỏ nhất.
+- Định nghĩa: số phải xuất hiện ở cả t và t+1. Trạng thái chuyển/ổn định được xác định từ nhãn ở t và t+1. Sau đó gán số vào từng nhóm giải G1–G7 nơi số xuất hiện ở kỳ t+1 (mỗi cặp số–nhóm giải chỉ tính một lần trong một kỳ). Chỉ đánh giá nếu số tái xuất hiện ở t+h; nhóm chuyển đo tỷ lệ trở lại nhãn ở t, nhóm ổn định đo tỷ lệ giữ nhãn ở t+1.
+- Holdout 2017+, chênh lệch tỷ lệ (nhóm chuyển quay lại nhãn cũ trừ nhóm ổn định giữ nhãn), bootstrap khối ngày 7/14/30, 2.000 lần:
+  - G1: h=4 −23,73 đpt (n chuyển=39; đối chứng=164), CI95 khối 7: [−39,58; −7,06]; h=5 −37,21 đpt (36;146), CI [−54,66; −19,59]. h=7 và h=10 CI cắt 0.
+  - G2: h=4 −16,11 đpt (72;289), CI [−29,10; −2,84]; h=5 −19,25 đpt (80;300), CI [−31,47; −6,98]. h=7 và h=10 CI cắt 0.
+  - G3: h=4 −24,39 đpt (191;912), CI [−32,79; −15,87]; h=5 −15,33 đpt (203;889), CI [−23,02; −7,72]; h=7 −9,15 đpt (172;943), CI [−17,31; −1,16]. h=10 CI cắt 0.
+  - G4: h=4 −22,51 đpt (129;621), CI [−31,89; −12,77]; h=5 −19,79 đpt (137;624), CI [−29,11; −10,65]. h=7 và h=10 CI cắt 0.
+  - G5: h=4 −27,62 đpt (203;903), CI [−35,50; −19,86]; h=5 −14,08 đpt (211;920), CI [−22,11; −6,01]. h=7 và h=10 CI cắt 0.
+  - G6: h=4 −25,75 đpt (96;449), CI [−36,25; −15,20]; h=5 −10,75 đpt (100;445), CI khối 7 cắt 0 nhẹ [−21,38; +0,20] (khối 14/30 âm); h=7 −12,37 đpt (120;438), CI [−22,45; −2,03]. h=10 CI cắt 0.
+  - G7: h=4 −26,34 đpt (132;624), CI [−35,72; −17,19]; h=5 −11,19 đpt (144;612), CI [−20,09; −1,88]. h=7 và h=10 CI cắt 0.
+- Các CI trên là CI chưa hiệu chỉnh cho 28 phép so sánh (7 nhóm × 4 chân trời). Không được xem các kết quả riêng lẻ là xác nhận độc lập; nguy cơ dương tính giả do thử nhiều nhóm/chân trời vẫn còn. Các nhóm giải cũng có thể cùng chứa một số ở kỳ t+1 nên quan sát giữa nhóm không hoàn toàn độc lập.
+- Diễn giải thận trọng: khác biệt âm xuất hiện khá nhất quán ở các nhóm giải tại 4 kỳ; ở 5 kỳ vẫn thấy tại phần lớn nhóm; hiệu ứng yếu/không rõ ở 7–10 kỳ. Đây là độ bền nhãn cụm có điều kiện trên số tái xuất hiện, không phải xác suất xuất hiện số hoặc tín hiệu chọn số. Cần tiền đăng ký một giả thuyết tổng thể hoặc hiệu chỉnh đa kiểm định và xác nhận trên dữ liệu phát sinh sau 05/12/2026.
+- Mã tái lập: `research/cluster-switch-by-prize-group.js`; chạy `node research/cluster-switch-by-prize-group.js path/to/xsmb-2-digits.csv 2000`.
+- Commit mã: `86826be7195d7653ceef5bceea77f10ccdb5f915`.
