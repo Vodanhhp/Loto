@@ -776,6 +776,22 @@ tbody tr:hover{background:#f7faf9}
    <p class="muted" style="font-size:11px">Diễn giải: trong nhóm số có tái xuất hiện ở kỳ đánh giá, số vừa chuyển cụm ít quay lại nhãn cũ hơn nhóm không chuyển ở mốc 4/5/7 kỳ. Đến mốc 10 kỳ, chênh lệch yếu đi và khoảng tin cậy đều cắt 0. Đây là độ bền của nhãn phân cụm có điều kiện, không phải xác suất số xuất hiện và không phải quy tắc dự báo. Việc chỉ tính số xuất hiện ở kỳ đánh giá có thể tạo chọn lọc; nhãn cụm còn phụ thuộc hình dạng phân cụm từng ngày.</p>
    <p class="muted" style="font-size:11px">Mã tái lập: <a href="https://github.com/Vodanhhp/Loto/blob/main/research/cluster-switch-return-old.js" target="_blank" rel="noopener">cluster-switch-return-old.js</a>. Dữ liệu: 7.635 kỳ, 01/10/2005–05/12/2026; holdout từ 01/01/2017; bootstrap 2.000 lần mỗi cấu hình.</p>
   </div>
+
+  <div class="card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Phân tích theo nhóm giải G1–G7</h2><p>Chênh lệch tỷ lệ quay lại cụm cũ so với nhóm giữ cụm · holdout 2017–2026</p></div><span class="tag">THỬ NGHIỆM · 06/12/2026</span></div>
+   <div class="tablewrap"><table><thead><tr><th>Nhóm giải</th><th>Sau 4 kỳ</th><th>Sau 5 kỳ</th><th>Sau 7 kỳ</th><th>Sau 10 kỳ</th></tr></thead><tbody>
+    <tr><td><b>G1</b></td><td>−23,73 đpt (n=39)</td><td>−37,21 đpt (n=36)</td><td>−8,43 đpt (n=28)</td><td>−12,75 đpt (n=18)</td></tr>
+    <tr><td><b>G2</b></td><td>−16,11 đpt (n=72)</td><td>−19,25 đpt (n=80)</td><td>−4,38 đpt (n=77)</td><td>−0,73 đpt (n=68)</td></tr>
+    <tr><td><b>G3</b></td><td>−24,39 đpt (n=191)</td><td>−15,33 đpt (n=203)</td><td>−9,15 đpt (n=172)</td><td>−5,93 đpt (n=190)</td></tr>
+    <tr><td><b>G4</b></td><td>−22,51 đpt (n=129)</td><td>−19,79 đpt (n=137)</td><td>−5,71 đpt (n=139)</td><td>−0,91 đpt (n=137)</td></tr>
+    <tr><td><b>G5</b></td><td>−27,62 đpt (n=203)</td><td>−14,08 đpt (n=211)</td><td>−7,17 đpt (n=213)</td><td>−6,16 đpt (n=202)</td></tr>
+    <tr><td><b>G6</b></td><td>−25,75 đpt (n=96)</td><td>−10,75 đpt (n=100)</td><td>−12,37 đpt (n=120)</td><td>+0,47 đpt (n=104)</td></tr>
+    <tr><td><b>G7</b></td><td>−26,34 đpt (n=132)</td><td>−11,19 đpt (n=144)</td><td>−4,63 đpt (n=151)</td><td>−0,83 đpt (n=139)</td></tr>
+   </tbody></table></div>
+   <p class="muted" style="font-size:11px;margin-top:12px">Số trong ngoặc là số quan sát thuộc nhóm vừa chuyển cụm; nhóm đối chứng ổn định có mẫu lớn hơn. Ở mốc 4 kỳ, cả 7 nhóm đều có chênh lệch âm và khoảng tin cậy bootstrap khối ngày 7/14/30 đều không cắt 0. Ở mốc 5 kỳ, đa số nhóm còn chênh lệch âm rõ; G6 nhạy với độ dài khối. Ở mốc 7 kỳ, chỉ G3 và G6 còn khoảng tin cậy âm nhất quán qua cả ba độ dài khối. Ở mốc 10 kỳ, tất cả khoảng tin cậy đều cắt 0.</p>
+   <p class="muted" style="font-size:11px">Cảnh báo thống kê: đây là 28 phép so sánh (7 nhóm × 4 chân trời), CI chưa hiệu chỉnh đa kiểm định; các nhóm giải có thể cùng chứa một số nên không độc lập hoàn toàn. Kết quả chỉ mô tả độ bền nhãn cụm có điều kiện khi số tái xuất hiện, không phải xác suất số xuất hiện hay dự báo xổ số. Cần khóa giả thuyết và xác nhận trên dữ liệu phát sinh sau 05/12/2026.</p>
+   <p class="muted" style="font-size:11px">Mã tái lập: <a href="https://github.com/Vodanhhp/Loto/blob/main/research/cluster-switch-by-prize-group.js" target="_blank" rel="noopener">cluster-switch-by-prize-group.js</a>. Nhật ký chi tiết: <a href="https://github.com/Vodanhhp/Loto/blob/main/research-log.md" target="_blank" rel="noopener">research-log.md</a>.</p>
+  </div>
  </section>
  <footer class="footer" aria-label="Bản quyền và lượt truy cập">
   <div class="footer-copy">Copyright © 2026 Tuấn Lương. All rights reserved.</div>
