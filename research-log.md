@@ -267,3 +267,10 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Phân cấp dựa trên thứ hạng điểm tổng hợp tương đối: khoảng 20% đầu / 40% tiếp theo / phần còn lại. Không đổi dữ liệu, mô hình hoặc điểm xếp hạng.
 - Lưu ý: điểm xếp hạng hiện tại không phải xác suất trúng đã hiệu chuẩn; màu chỉ biểu thị mức ưu tiên tương đối trong danh sách ứng viên.
 - Commit giao diện: `d110194fa5e06ff5dce1547f0b3f7419e00a7b6c`.
+
+
+## 2026-12-06 — Tối giản mục Dự đoán: chỉ hiển thị con số
+- Theo yêu cầu giao diện, mục Dự đoán đã bỏ thông báo, ngày cập nhật, nhãn trạng thái, số lượng ứng viên, điểm tổng hợp, tâm tham chiếu, độ ổn định và phần giải thích.
+- Mỗi ô chỉ còn hai chữ số; giữ phân cấp màu xanh ngọc / xanh lam / xám theo thứ hạng tương đối để danh sách dễ quan sát. Không hiển thị thứ hạng hoặc điểm trên từng ô.
+- Không thay đổi thuật toán, dữ liệu, thứ tự hoặc nội dung bộ số đã khóa trong ngày.
+- Commit giao diện: c94f856318d1426c92785b3c38a5f401d08dcb81.
