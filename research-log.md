@@ -193,3 +193,15 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Tương quan tại độ trễ +1 giảm còn khoảng 0,035; các độ trễ +2 đến +7 gần 0. Đây cũng không gợi ý quan hệ dẫn trước ổn định giữa hai tâm.
 - Mã tái lập: `research/directed-center-motion.js`; chạy `node research/directed-center-motion.js path/to/xsmb-2-digits.csv 3000`. Mã in chuỗi dịch chuyển từng ngày để dùng dựng bản đồ vận động.
 - Giới hạn: null hiện tại kiểm tra hình học fit/ghép nhãn trên hai kỳ độc lập, chưa mô phỏng toàn bộ cấu trúc thời gian hoặc mọi đặc tính của quy trình quay. Bước tiếp theo là kiểm định hoán vị theo khối trên chuỗi gốc và kiểm tra tính bền vững khi thay đổi cách ghép tâm/định nghĩa cụm, trước khi xem xét bất kỳ ứng dụng dự báo nào.
+
+
+## 2026-12-06 — Kiểm định độ nhạy nhãn và dự báo hướng dịch chuyển
+
+- Tiếp tục trên cùng CSV SHA `d8025bab3bb3ab8854fd21cb6ea1411bc242eda6`, 7.635 kỳ, 26 vị trí G1–G7; giải Đặc biệt bị loại khỏi mô hình cụm.
+- Kiểm tra độ nhạy cách gán nhãn: thay ghép nhãn tối thiểu tổng khoảng cách bằng quy tắc độc lập sắp hai tâm theo giá trị số tăng dần ở từng kỳ. Tương quan dịch chuyển có dấu vẫn gần như giữ nguyên: 0,8574 với ghép nhãn gần nhất và 0,8568 với nhãn số tăng dần; tỷ lệ cùng chiều tương ứng 87,58% và 87,97%. Điều này cho thấy hiện tượng không chỉ phụ thuộc vào bước ghép nhãn; cấu trúc hình học của phép chia hai cụm cũng có thể tạo ra tương quan mạnh.
+- Kiểm tra dự báo: dùng dịch chuyển quan sát từ kỳ t sang t+1 để ngoại suy hai tâm từ t+1 sang t+2; đếm số trong 26 vị trí kỳ t+2 nằm cách một trong hai tâm dự phóng không quá 5 đơn vị vòng. Trên toàn bộ 7.633 mục tiêu, dự phóng chuyển động đạt trung bình 5,196 số, thấp hơn baseline giữ nguyên hai tâm 5,254 số (chênh lệch -0,058 số/kỳ).
+- Đối chứng tráo khối giữ nguyên cặp dịch chuyển của hai tâm: lấy 3.000 mục tiêu phân bố đều theo thời gian và 500 lần tráo khối các vector (delta tâm 1, delta tâm 2), với độ dài khối 7, 14, 30 kỳ. Mức cải thiện quan sát trong mẫu kiểm tra là -0,064 số/kỳ; trung vị null lần lượt -0,061, -0,063, -0,059; p một phía cho giả thuyết chuyển động thực cải thiện hơn tráo khối lần lượt khoảng 0,523; 0,513; 0,563. Không có bằng chứng chuyển động theo thời gian mang thêm thông tin dự báo so với tráo khối; đồng thời bản thân cách dự phóng còn kém baseline đứng yên.
+- Lưu ý diễn giải: tráo khối này giữ nguyên hai thành phần dịch chuyển đi cùng nhau trong mỗi vector, nhờ vậy không phá hủy tương quan cùng-kỳ do thuật toán phân cụm tạo ra. Kết quả khác với việc tráo riêng chuỗi một tâm, vốn không phải đối chứng phù hợp để đánh giá liên hệ giữa hai tâm.
+- Kết luận cập nhật: chưa thấy lợi thế dự báo từ hướng dịch chuyển của hai tâm. Không dùng các tỷ lệ cùng chiều hoặc tương quan cao làm tín hiệu chọn số. Đây là kiểm tra chẩn đoán trên lịch sử đã quan sát, chưa phải thử nghiệm dự báo tiền đăng ký với giai đoạn holdout mới hoàn toàn.
+- Mã tái lập: `research/center-motion-validation.js`; chạy `node research/center-motion-validation.js path/to/xsmb-2-digits.csv 500`.
+- Commit mã kiểm định: `950ed140936d023568a56ffe4d081d8205a21bd3`.
