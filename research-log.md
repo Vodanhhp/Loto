@@ -335,3 +335,12 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Diễn giải thận trọng: khác biệt âm xuất hiện khá nhất quán ở các nhóm giải tại 4 kỳ; ở 5 kỳ vẫn thấy tại phần lớn nhóm; hiệu ứng yếu/không rõ ở 7–10 kỳ. Đây là độ bền nhãn cụm có điều kiện trên số tái xuất hiện, không phải xác suất xuất hiện số hoặc tín hiệu chọn số. Cần tiền đăng ký một giả thuyết tổng thể hoặc hiệu chỉnh đa kiểm định và xác nhận trên dữ liệu phát sinh sau 05/12/2026.
 - Mã tái lập: `research/cluster-switch-by-prize-group.js`; chạy `node research/cluster-switch-by-prize-group.js path/to/xsmb-2-digits.csv 2000`.
 - Commit mã: `86826be7195d7653ceef5bceea77f10ccdb5f915`.
+
+
+## 2026-12-06 — Ghi nhận nguyên tắc cốt lõi của mô hình dự đoán
+
+Theo thống nhất của chủ dự án, mô hình dự đoán LotoLab phải tổng hợp toàn bộ kết quả nghiên cứu đã được kiểm định. Mỗi nghiên cứu mới đều phải được đánh giá khả năng tác động đến mô hình; chỉ cập nhật quy tắc/trọng số khi có bằng chứng đủ tốt. Kết quả yếu hoặc không vượt đối chứng không được tự động biến thành tín hiệu dự đoán.
+
+Mọi thay đổi mô hình phải có kiểm định ngoài mẫu, đối chứng phù hợp, xem xét đa kiểm định/overfitting, lưu phiên bản, ghi rõ nghiên cứu làm căn cứ, trọng số trước–sau và kết quả kiểm thử trước–sau. Không được âm thầm thay đổi thuật toán. Điểm dự đoán không được gọi là xác suất thực tế nếu chưa hiệu chuẩn và kiểm chứng.
+
+Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục gốc repository). Áp dụng cho tất cả nghiên cứu, thuật toán dự đoán và cập nhật giao diện LotoLab.
