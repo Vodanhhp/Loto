@@ -344,3 +344,20 @@ Theo thống nhất của chủ dự án, mô hình dự đoán LotoLab phải t
 Mọi thay đổi mô hình phải có kiểm định ngoài mẫu, đối chứng phù hợp, xem xét đa kiểm định/overfitting, lưu phiên bản, ghi rõ nghiên cứu làm căn cứ, trọng số trước–sau và kết quả kiểm thử trước–sau. Không được âm thầm thay đổi thuật toán. Điểm dự đoán không được gọi là xác suất thực tế nếu chưa hiệu chuẩn và kiểm chứng.
 
 Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục gốc repository). Áp dụng cho tất cả nghiên cứu, thuật toán dự đoán và cập nhật giao diện LotoLab.
+
+
+## 2026-12-06 — Hiệu chỉnh đa kiểm định cho phân tích chuyển cụm theo G1–G7
+
+- Dữ liệu: CSV nguồn SHA `d8025bab3bb3ab8854fd21cb6ea1411bc242eda6`, 7.635 kỳ từ 01/10/2005 đến 05/12/2026; holdout từ 01/01/2017; 26 vị trí G1–G7, loại giải Đặc biệt.
+- Giữ nguyên định nghĩa sự kiện và cách phân cụm của nghiên cứu trước. Kiểm tra đồng thời 28 so sánh (7 nhóm giải × 4 chân trời 4/5/7/10 kỳ).
+- Chạy bootstrap vòng tròn theo khối ngày 7/14/30, 5.000 lần mỗi cấu hình. Mỗi lần lấy mẫu giữ đúng độ dài chuỗi holdout. Với mỗi so sánh, dùng tail proportion lớn nhất trong ba độ dài khối như thước đo bảo thủ, sau đó hiệu chỉnh Holm trên toàn bộ 28 so sánh.
+- Lưu ý phương pháp quan trọng: tail proportion từ phân bố bootstrap percentile không phải p-value hoán vị chính xác dưới giả thuyết không. Vì vậy kết quả Holm dưới đây chỉ là sàng lọc thăm dò, không phải xác nhận thống kê cuối cùng.
+- Sau hiệu chỉnh Holm, các so sánh có adjusted tail < 0,05:
+  - Mốc +4: G3, G4, G5, G6, G7 (chênh lệch lần lượt −24,39; −22,51; −27,62; −25,75; −26,34 điểm phần trăm).
+  - Mốc +5: G1, G3, G4, G5 (−37,21; −15,33; −19,79; −14,08 điểm phần trăm).
+  - Không có so sánh nào ở +7 hoặc +10 còn dưới 0,05 sau hiệu chỉnh.
+  - G1 +4 có chênh −23,73 điểm phần trăm nhưng adjusted tail 0,115; G2 +4 có −16,11 điểm phần trăm nhưng adjusted tail 0,299. Không vượt ngưỡng sau hiệu chỉnh.
+- Kết luận: một phần khác biệt ở 4–5 kỳ vẫn nổi bật khi sàng lọc đa kiểm định; tín hiệu ở 7–10 kỳ không còn rõ. Tuy nhiên đây vẫn là tỷ lệ giữ/quay lại nhãn cụm trong nhóm số đã tái xuất hiện, không phải xác suất xuất hiện số và không chứng minh lợi thế dự đoán.
+- Giới hạn còn lại: nhóm giải có thể chứa trùng cùng một số, các so sánh phụ thuộc nhau; điều kiện tái xuất hiện gây chọn lọc; bootstrap đếm theo ngày chưa mô hình hóa toàn bộ cấu trúc phụ thuộc của từng số. Cần kiểm định hoán vị theo khối bảo toàn cấu trúc chuỗi, một kiểm định tổng thể không trùng số và xác nhận prospective trước khi đưa bất kỳ tín hiệu nào vào mô hình dự đoán.
+- Mã tái lập: `research/cluster-switch-prize-group-holm.js`; chạy `node research/cluster-switch-prize-group-holm.js path/to/xsmb-2-digits.csv 5000`.
+- Commit mã: `f1ea6b38dba09b23c6a1f6fbc6e85e87d1cabcb6`.
