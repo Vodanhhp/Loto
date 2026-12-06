@@ -250,3 +250,12 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - [x] Đưa kết quả tóm tắt lên trang Nhật ký nghiên cứu trong ứng dụng.
 - [ ] Chờ dữ liệu sau 05/12/2026 để chạy xác nhận prospective, không thay đổi phương pháp đã khóa.
 - [ ] Khi cập nhật dữ liệu mới, chạy script holdout, so sánh với baseline đứng yên và ghi kết quả mới vào nhật ký trước khi cân nhắc thay đổi mô hình.
+
+
+## 2026-12-06 — Cải thiện hiển thị mục Dự đoán
+- Yêu cầu giao diện: các số ứng viên phải lớn, rõ và tạo điểm nhấn trực quan.
+- Đã thay lưới tần suất nhỏ bằng thẻ số riêng, hiển thị số hai chữ số cỡ lớn, thứ hạng TOP và điểm xếp hạng.
+- Nhóm 5 số đứng đầu được nhấn bằng tông vàng nhạt; các số còn lại dùng nền xanh dịu, tương phản cao.
+- Bố cục responsive: 5 cột trên màn hình lớn, 4 cột trên tablet và 2 cột trên điện thoại.
+- Chỉ thay đổi cách trình bày; không thay thuật toán xếp hạng, dữ liệu, ngưỡng hay ý nghĩa thống kê. Thứ hạng không đồng nghĩa xác suất trúng cao hơn.
+- Tệp cập nhật: `index.html`; commit giao diện: `32dea8e9e9ffe9cf79499cd93f76a91b3dd979d6`.
