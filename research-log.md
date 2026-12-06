@@ -281,3 +281,19 @@ Chưa có bằng chứng đáng tin cậy về lợi thế dự báo ổn địn
 - Số cột thích ứng: 10 cột màn hình lớn, 7 cột tablet, 5 cột điện thoại và 4 cột màn hình rất nhỏ.
 - Giữ nguyên thứ tự số, phân cấp màu và toàn bộ thuật toán/dữ liệu.
 - Commit giao diện: efe5389bb57071746e992fcf56ea7fc1dfaa025b.
+
+
+## 2026-12-06 — Bootstrap theo khối cho độ bền sau chuyển cụm
+
+- Chạy lại trên CSV nguồn SHA `d8025bab3bb3ab8854fd21cb6ea1411bc242eda6`, 7.635 kỳ từ 01/10/2005 đến 05/12/2026; 26 vị trí G1–G7, loại giải Đặc biệt. Giữ nguyên cách fit hai đoạn liên tiếp trên vòng 00–99, tối thiểu 2 quan sát mỗi cụm, ghép nhãn hai tâm giữa kỳ bằng tổng khoảng cách vòng tròn nhỏ nhất.
+- Định nghĩa quan sát: số xuất hiện ở cả t và t+1; phân loại chuyển/không chuyển nhãn; chỉ tính kết quả nếu số đó xuất hiện ở kỳ đánh giá t+2 hoặc t+3; “ở lại cụm mới” nếu nhãn tại kỳ đánh giá bằng nhãn ở t+1.
+- Kết quả toàn chuỗi, chân trời +2: chuyển cụm 70,51% (n=1.770); không chuyển 83,77% (n=7.713); chênh lệch -13,26 điểm phần trăm.
+- Kết quả toàn chuỗi, chân trời +3: chuyển cụm 64,20% (n=1.623); không chuyển 72,02% (n=7.717); chênh lệch -7,82 điểm phần trăm.
+- Giai đoạn giữ lại từ 01/01/2017, +2: chuyển 70,26% (n=844); không chuyển 83,90% (n=3.552); chênh lệch -13,64 điểm phần trăm.
+- Giai đoạn giữ lại từ 01/01/2017, +3: chuyển 64,48% (n=746); không chuyển 72,30% (n=3.617); chênh lệch -7,82 điểm phần trăm.
+- Bootstrap vòng tròn theo khối ngày, 1.000 lần mỗi cấu hình, CI percentile 95%, khối 7/14/30 ngày. Với +2, CI toàn chuỗi lần lượt [-15,95; -10,59], [-15,67; -10,59], [-15,70; -10,83] điểm phần trăm; holdout lần lượt [-17,36; -9,89], [-17,23; -9,94], [-17,35; -10,09].
+- Với +3, CI toàn chuỗi lần lượt [-10,68; -4,84], [-10,90; -4,73], [-10,77; -4,74] điểm phần trăm; holdout lần lượt [-12,41; -3,36], [-12,42; -3,32], [-12,31; -3,46]. Trong 1.000 bootstrap replicates, chênh lệch không dương ở mọi cấu hình, ngoại trừ holdout +3, block 7 có 99,8%.
+- Diễn giải: kết quả mô tả rằng nhóm chuyển cụm ít có khả năng giữ nhãn ở kỳ đánh giá hơn nhóm không chuyển; chênh lệch còn hiện diện trong giai đoạn 2017+. Tuy nhiên đây không phải bằng chứng một số sẽ “quay lại cụm cũ” hay dự báo được kỳ tiếp theo. Việc fit hai cụm tạo ranh giới và nhãn phụ thuộc toàn bộ tập số mỗi ngày; điều kiện số phải xuất hiện ở kỳ t, t+1 và kỳ đánh giá cũng tạo chọn lọc. Bootstrap theo khối xử lý một phần phụ thuộc thời gian nhưng không loại bỏ thiên lệch định nghĩa/điều kiện quan sát.
+- Chênh lệch nhỏ về mẫu số so với bảng thăm dò trước đó là do lần chạy này tính lại trực tiếp toàn bộ CSV 7.635 kỳ và ghi mẫu số chính xác ở đây; không thay đổi quy tắc chọn quan sát.
+- Mã tái lập: `research/cluster-membership-switch-block-bootstrap.js`; chạy `node research/cluster-membership-switch-block-bootstrap.js path/to/xsmb-2-digits.csv 1000`.
+- Commit mã: `97fd87ba426feeb697c5c1be555927864eac5625`.
