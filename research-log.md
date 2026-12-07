@@ -501,3 +501,15 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Kiểm tra mô tả theo thời gian với ngưỡng 20%: 2017–2022, chế độ thấp +2,93 điểm % (91 số đủ hai nhóm), chế độ cao −3,82 (100 số); 2023–2026, chế độ thấp +4,95 (71 số), chế độ cao −0,23 (100 số). Hướng và độ lớn thay đổi theo giai đoạn; các nhóm thấp có ít sự kiện chuyển hơn và số đủ điều kiện ít hơn. Không coi đây là xác nhận độc lập.
 - Kết luận: hiện chưa có bằng chứng vững chắc về một ngưỡng 10/15/20/25% có thể dùng làm quy tắc dự báo. Không cập nhật trọng số hay quy tắc chọn số trong Dự đoán.
 - Mã tái lập: `research/cluster-switch-threshold-validation.js`; chạy `node research/cluster-switch-threshold-validation.js path/to/xsmb-2-digits.csv 3000`.
+
+
+## 2026-12-07 — Công bố quy tắc quản trị mô hình ngay trên trang Dự đoán
+
+- Theo yêu cầu của chủ dự án, bổ sung trên giao diện mục “Quy tắc dự đoán — nguyên tắc bắt buộc”, đặt cạnh mô hình dự đoán để luôn dễ tra cứu.
+- Khẳng định nguyên tắc tổng hợp toàn bộ học thuật/kết quả đã kiểm chứng; nghiên cứu mới có thể ảnh hưởng mô hình nhưng phải qua đánh giá tái lập, holdout theo thời gian, baseline, độ lớn hiệu ứng, khoảng tin cậy, ổn định qua giai đoạn, kiểm soát đa kiểm định và so sánh hiệu quả với mô hình hiện tại.
+- Công bố cách xử lý bốn mức bằng chứng: đã xác nhận độc lập; có tín hiệu nhưng chưa chắc; không hơn baseline; không tái lập/bị bác bỏ.
+- Ghi rõ hai tầng cấu trúc của mô hình hiện tại: điểm quyết định số lượng ứng viên 40% tập trung + 35% hội tụ + 25% vị trí lịch sử; điểm xếp hạng từng số 40% gần hai tâm cụm + 25% tâm ảo có điều kiện + 20% chu kỳ + 15% tần suất 30 kỳ.
+- Nêu rõ tâm ảo chỉ đóng góp khi cả Rayleigh và scan test đạt điều kiện; snapshot dự đoán trong ngày không tự ghi đè.
+- Công khai các phát hiện chuyển cụm/tái xuất hiện và kiểm tra ngưỡng hiện chưa được tích hợp; tín hiệu +3 khoảng −2,5 điểm phần trăm không được dùng để loại số do chưa ổn định theo thời gian và chưa chứng minh lợi ích dự báo.
+- Nhấn mạnh điểm/màu là thứ hạng tương đối, không phải xác suất trúng đã hiệu chuẩn; không thay đổi trọng số hoặc danh sách ứng viên theo một kết quả đơn lẻ.
+- Quyết định mô hình: giữ nguyên logic và trọng số hiện hành; lần cập nhật này chỉ bổ sung minh bạch/quản trị mô hình trên giao diện, không thay đổi thuật toán dự đoán.
