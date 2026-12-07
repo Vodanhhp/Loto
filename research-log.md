@@ -407,3 +407,23 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Diễn giải giới hạn: đây là kiểm định dịch vòng chẩn đoán, không phải thí nghiệm ngẫu nhiên và không chứng minh quan hệ nhân quả. Chỉ đánh giá nhãn cụm có điều kiện số tái xuất hiện ở ngày đánh giá; không đo xác suất số xuất hiện. Phân cụm có thể tự tạo biến động nhãn do hình học thuật toán. Giả thuyết đã được khám phá trên dữ liệu trước đó, nên giai đoạn 2017+ không còn là xác nhận hoàn toàn độc lập; cần xác nhận tiến cứu trên các kỳ tương lai chưa quan sát.
 - Quyết định mô hình: **không thay đổi trọng số hoặc danh sách ứng viên của mục Dự đoán**. Hiệu ứng có ý nghĩa trong một phép đối chứng thời gian nhưng chưa chứng minh cải thiện dự báo việc số nào sẽ xuất hiện; không được chuyển trực tiếp thành điểm dự đoán.
 - Mã tái lập: `research/cluster-switch-circular-shift-null.js`; chạy `node research/cluster-switch-circular-shift-null.js path/to/xsmb-2-digits.csv 2500`. Seed cố định 20261207.
+
+
+## 2026-12-07 — Kiểm tra khả năng tái xuất hiện của số sau khi chuyển cụm
+
+- Câu hỏi: số đã xuất hiện ở cả t và t+1, nếu nhãn cụm thay đổi từ t sang t+1, có xác suất xuất hiện lại ở t+h khác nhóm số giữ nguyên nhãn không?
+- Dữ liệu: `khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv`, blob SHA `7e924ed33c02c215ea2b46832e0c4465afde9b67`; 7.636 kỳ, 01/10/2005–06/12/2026. Tập giữ lại từ 01/01/2017 gồm 3.565 kỳ.
+- Phân cụm: mỗi ngày fit hai đoạn liên tiếp trên vòng 00–99, tối thiểu 2 quan sát mỗi đoạn; ghép nhãn liên tiếp bằng tổng khoảng cách vòng tròn nhỏ nhất. Mỗi số được đếm tối đa một lần mỗi kỳ.
+- Định nghĩa: số phải xuất hiện ở cả t và t+1; nhóm chuyển nếu nhãn thay đổi, nhóm ổn định nếu nhãn không đổi. Kết quả ở t+h là số đó có xuất hiện trong 26 vị trí hay không; **không yêu cầu số phải xuất hiện ở t+h** để được tính vào mẫu. Mốc +1 bị loại vì luôn đúng theo định nghĩa sự kiện.
+- Có 18.957 sự kiện số-kỳ trong tập giữ lại: 3.556 sự kiện chuyển cụm và 15.401 sự kiện ổn định.
+- Đối chứng: dịch vòng toàn bộ vector hiện diện 100 số của chuỗi kết quả trong riêng giai đoạn giữ lại; giữ nguyên cấu trúc chéo từng ngày và thứ tự thời gian; dịch ngẫu nhiên từ 30 ngày trở lên; 2.500 lần. Kiểm định hai phía, hiệu chỉnh Holm trên sáu chân trời +2/+3/+4/+5/+7/+10.
+- Kết quả:
+  - +2: nhóm chuyển xuất hiện 23,68% (n=3.556); nhóm ổn định 23,03% (n=15.401); chênh +0,65 điểm %, p hai phía ≈0,399; Holm p=1.
+  - +3: 20,95% so với 23,44%; chênh −2,49 điểm %, null 95% khoảng [−1,60%; +1,59%]; p hai phía ≈0,0024; Holm p≈0,0144.
+  - +4: 22,47% so với 23,11%; chênh −0,64 điểm %, p≈0,399; Holm p=1.
+  - +5: 23,59% so với 22,97%; chênh +0,63 điểm %, p≈0,426; Holm p=1.
+  - +7: 23,54% so với 22,97%; chênh +0,57 điểm %, p≈0,492; Holm p=1.
+  - +10: 21,91% so với 22,71%; chênh −0,80 điểm %, p≈0,321; Holm p=1.
+- Diễn giải: có một khác biệt giảm xuất hiện ở chân trời +3 trong phép kiểm định dịch vòng này; các chân trời còn lại không cho thấy khác biệt đáng tin cậy. Đây là một tín hiệu đơn lẻ, nhỏ (khoảng 2,5 điểm %) và chỉ xuất hiện ở một chân trời trong sáu phép thử. Kết quả chưa chứng minh tính ổn định theo giai đoạn, chưa hiệu chỉnh theo đặc tính riêng từng số/chuỗi tần suất nền và chưa cho thấy lợi ích dự báo ngoài mẫu tiến cứu.
+- Quyết định mô hình: **không thay đổi trọng số, luật chọn số hoặc ảnh hưởng tới mục Dự đoán**. Không đưa kết quả +3 thành quy tắc loại số. Cần kiểm định thêm theo từng số với hiệu chỉnh nền, và xác nhận trên dữ liệu tương lai trước khi cân nhắc.
+- Mã tái lập: `research/cluster-switch-reappearance.js`; chạy `node research/cluster-switch-reappearance.js path/to/xsmb-2-digits.csv 2500`.
