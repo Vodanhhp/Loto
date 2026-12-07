@@ -513,3 +513,22 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Công khai các phát hiện chuyển cụm/tái xuất hiện và kiểm tra ngưỡng hiện chưa được tích hợp; tín hiệu +3 khoảng −2,5 điểm phần trăm không được dùng để loại số do chưa ổn định theo thời gian và chưa chứng minh lợi ích dự báo.
 - Nhấn mạnh điểm/màu là thứ hạng tương đối, không phải xác suất trúng đã hiệu chuẩn; không thay đổi trọng số hoặc danh sách ứng viên theo một kết quả đơn lẻ.
 - Quyết định mô hình: giữ nguyên logic và trọng số hiện hành; lần cập nhật này chỉ bổ sung minh bạch/quản trị mô hình trên giao diện, không thay đổi thuật toán dự đoán.
+
+## 2026-12-07 — Vị trí của số sau khi chuyển cụm
+
+- Câu hỏi: sau khi số xuất hiện ở cả kỳ t và t+1 rồi đổi nhãn cụm giữa hai kỳ, vị trí của số trong cụm mới tại t+1 (gần tâm hay xa tâm) có liên quan đến xác suất số xuất hiện lại ở +2, +3, +4, +5 hay không?
+- Dữ liệu nguồn: `khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv`, cập nhật đến 06/12/2026; 7.636 kỳ từ 01/10/2005 đến 06/12/2026; 26 vị trí G1–G7, không dùng giải Đặc biệt.
+- Phân cụm giữ nguyên thuật toán hai đoạn liên tiếp tối thiểu SSE trên vòng 00–99 và ghép nhãn giữa kỳ bằng tổng khoảng cách vòng tròn nhỏ nhất. Sự kiện chỉ gồm số xuất hiện tại t và t+1, có nhãn hợp lệ ở cả hai kỳ.
+- Định nghĩa vị trí: khoảng cách vòng tròn từ số đến tâm cụm được gán ở t+1, chia cho khoảng cách lớn nhất từ tâm đó đến một số bất kỳ thuộc cụm ở t+1. Chia thành bốn tứ phân vị theo các sự kiện chuyển cụm; dùng cùng ngưỡng để phân loại sự kiện ổn định. Chỉ số này đo gần/xa tâm, chưa đo trực tiếp khoảng cách tới ranh giới cụm.
+- Holdout 2017–2026: 18.984 sự kiện, gồm 3.564 chuyển cụm và 15.420 ổn định. Mỗi tứ phân vị có 891 sự kiện chuyển cụm. Ngưỡng chuẩn hóa vị trí: Q1 ≤0,5111; Q2 ≤0,7239; Q3 ≤0,9205; Q4 >0,9205.
+- Kết quả hồi cứu gộp, sau hiệu chỉnh theo từng số và kiểm định circular-shift:
+  - +2: chênh lệch chuyển–ổn định theo Q1/Q2/Q3/Q4 lần lượt +0,66/+1,10/−1,22/−1,34 điểm phần trăm; Holm p lần lượt 1,00/1,00/1,00/1,00.
+  - +3: −4,26/−0,90/−3,18/−2,62 điểm phần trăm; Holm p 0,140/1,00/1,00/1,00.
+  - +4: −3,47/+0,38/−3,43/+1,49 điểm phần trăm; Holm p 0,261/1,00/1,00/1,00.
+  - +5: −2,77/+0,02/+5,64/−0,01 điểm phần trăm; Holm p 0,606/1,00/0,043/1,00.
+- Điểm đáng chú ý duy nhất trong hồi cứu là nhóm Q3 (vùng ngoài-trung tâm, nhưng chưa phải rìa xa nhất) ở +5 có chênh lệch +5,64 điểm phần trăm; circular-shift p≈0,0027, Holm≈0,0426 trong họ 16 phép thử theo chỉ số per-number. Tuy nhiên, đây là phát hiện sau khi đã khám phá dữ liệu, không phải kiểm định độc lập.
+- Kiểm tra thời gian tách biệt: khóa ngưỡng Q1–Q4 bằng các sự kiện chuyển cụm 2017–2022 (2.165 sự kiện), sau đó kiểm tra 2023–06/12/2026 (7.437 sự kiện: 1.399 chuyển, 6.038 ổn định). Ở +5, Q3 cho chênh lệch +3,54 điểm phần trăm, nhưng circular-shift p≈0,258; Holm≈1,00. Không có phép thử nào trong 16 so sánh per-number vượt Holm 0,05 ở giai đoạn kiểm tra.
+- Kiểm định: dịch vòng đồng bộ toàn bộ vector hiện diện 100 số theo ngày trong từng giai đoạn, offset tối thiểu 30 ngày; 1.500 lần cho hồi cứu và 1.000 lần cho giai đoạn kiểm tra. So sánh switched–stable trong từng tứ phân vị; chỉ số per-number lấy trung bình đều chênh lệch tỷ lệ xuất hiện của từng số có đủ cả hai nhóm. Holm được áp dụng riêng cho 16 tổ hợp vị trí × chân trời của mỗi chỉ số.
+- Kết luận: hiệu ứng Q3 tại +5 không tái lập trên giai đoạn 2023–2026. Không có bằng chứng đủ bền để dùng vị trí sau chuyển cụm làm tín hiệu dự đoán; không thay đổi trọng số, số lượng ứng viên hoặc danh sách dự đoán.
+- Mã tái lập: `research/cluster-switch-position-after-switch.js`; chạy `node research/cluster-switch-position-after-switch.js path/to/xsmb-2-digits.csv 1500`. Mã xuất cả phân tích hồi cứu và kiểm tra theo thời gian, pooled và per-number.
+- Giới hạn: quartile là phân nhóm tương đối trên chính dữ liệu chuyển cụm; circular-shift chỉ là kiểm định chẩn đoán, không chứng minh quan hệ nhân quả; nghiên cứu vẫn có tính khám phá và cần theo dõi tiến cứu nếu muốn đánh giá lợi ích dự báo thực tế.
