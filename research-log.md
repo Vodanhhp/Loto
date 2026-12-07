@@ -481,3 +481,23 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Các ước lượng thay đổi mạnh khi thay ngưỡng; chiều và độ lớn không ổn định. Chúng là mô tả hậu nghiệm, không có p-value, không hiệu chỉnh đa kiểm định, và một số nhóm có ít số đủ cả hai loại sự kiện. Không chứng minh được tương tác dự báo.
 - Kết luận: giả thuyết tỷ lệ chuyển cụm điều tiết hiệu ứng +3 hiện **chưa được xác nhận**. Không đưa ngưỡng 12,5%, 15% hay 17,5% vào dự đoán; không thay đổi trọng số.
 - Mã tái lập: `research/cluster-switch-threshold-sensitivity.js`; chạy `node research/cluster-switch-threshold-sensitivity.js path/to/xsmb-2-digits.csv`.
+
+
+## 2026-12-07 — Kiểm định ngưỡng tỷ lệ chuyển cụm và tương tác ghép cặp theo số
+
+- Mục tiêu: kiểm tra lại gợi ý từ phép chia trung vị trước đó rằng tín hiệu +3 có thể mạnh hơn khi tỷ lệ số chuyển cụm toàn kỳ cao.
+- Dữ liệu và định nghĩa: CSV blob SHA `7e924ed33c02c215ea2b46832e0c4465afde9b67`; 7.636 kỳ; tập giữ lại từ 01/01/2017; 18.957 sự kiện số-kỳ. Tỷ lệ chuyển cụm của ngày t→t+1 được tính bằng số số chuyển nhãn chia cho tổng số số xuất hiện ở cả hai kỳ và có nhãn cụm hợp lệ.
+- Chia theo ngưỡng cố định, chênh lệch nhóm chuyển trừ nhóm ổn định tại +3 (trung bình đều theo số đủ cả hai loại sự kiện trong từng nhóm):
+  - Ngưỡng 15%: dưới ngưỡng +0,62 điểm % (82 số đủ điều kiện); từ ngưỡng trở lên −2,57 điểm % (100 số).
+  - Ngưỡng 20%: dưới ngưỡng +4,67 điểm % (96 số); từ ngưỡng trở lên −2,55 điểm % (100 số).
+  - Ngưỡng 25%: dưới ngưỡng −0,70 điểm % (100 số); từ ngưỡng trở lên −2,05 điểm % (100 số).
+  - Ngưỡng 10% không có đủ dữ liệu ở nhóm thấp: chỉ 5 sự kiện chuyển cụm; không diễn giải.
+- Kiểm tra tương tác ghép cặp chặt hơn: chỉ giữ các số có đủ cả nhóm chuyển và ổn định ở cả hai chế độ thấp/cao; dùng cùng một tập số cho hai phía. Chỉ 22 số đáp ứng ở cả ba ngưỡng. Thống kê tương tác là (chênh lệch chuyển-trừ-ổn định ở chế độ cao) trừ (chênh lệch ở chế độ thấp):
+  - Ngưỡng 15%: +7,52 điểm %; kiểm định dịch vòng p≈0,1833; Holm p≈0,3665.
+  - Ngưỡng 20%: +6,39 điểm %; p≈0,2566; Holm p≈0,3665.
+  - Ngưỡng 25%: +12,21 điểm %; p≈0,1093; Holm p≈0,3279.
+- Đối chứng: dịch vòng đồng bộ toàn bộ vector hiện diện 100 số theo ngày trong holdout, offset ít nhất 30 ngày; 3.000 lần; kiểm định hai phía; Holm ba ngưỡng. Đây là kiểm định chẩn đoán, không phải thí nghiệm ngẫu nhiên hay chứng minh nhân quả.
+- Điểm quan trọng: các chênh lệch riêng từng nhóm và tương tác ghép cặp không đồng nhất. Khi buộc so sánh cùng 22 số ở hai chế độ, tương tác không đạt ý nghĩa sau hiệu chỉnh; do đó không thể kết luận tỷ lệ chuyển cụm cao làm tín hiệu +3 mạnh lên. Kết quả phép chia trung vị trước đó có thể chịu ảnh hưởng của việc các nhóm có thành phần số khác nhau.
+- Kiểm tra mô tả theo thời gian với ngưỡng 20%: 2017–2022, chế độ thấp +2,93 điểm % (91 số đủ hai nhóm), chế độ cao −3,82 (100 số); 2023–2026, chế độ thấp +4,95 (71 số), chế độ cao −0,23 (100 số). Hướng và độ lớn thay đổi theo giai đoạn; các nhóm thấp có ít sự kiện chuyển hơn và số đủ điều kiện ít hơn. Không coi đây là xác nhận độc lập.
+- Kết luận: hiện chưa có bằng chứng vững chắc về một ngưỡng 10/15/20/25% có thể dùng làm quy tắc dự báo. Không cập nhật trọng số hay quy tắc chọn số trong Dự đoán.
+- Mã tái lập: `research/cluster-switch-threshold-validation.js`; chạy `node research/cluster-switch-threshold-validation.js path/to/xsmb-2-digits.csv 3000`.
