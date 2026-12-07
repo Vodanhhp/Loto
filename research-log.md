@@ -385,3 +385,25 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Không thay đổi hàm tính điểm, số lượng số được chọn, cách xếp hạng hoặc cơ chế khóa snapshot dự đoán hằng ngày. Mục tiêu là minh bạch hóa trạng thái nghiên cứu, không làm thay đổi dự đoán hiện hành khi chưa có bằng chứng đủ mạnh.
 - Commit giao diện: `185b2c15a4ebb35d83761016bddd3ddaea4038c3`.
 - Vercel production deployment: `dpl_CSj6UuLZDE29dKWL57Tov9GoxJaN`, trạng thái READY.
+
+
+## 2026-12-07 — Đối chứng dịch vòng toàn chuỗi cho giả thuyết chuyển cụm
+
+- Cập nhật dữ liệu nguồn: `khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv`, blob SHA `7e924ed33c02c215ea2b46832e0c4465afde9b67`; 7.636 kỳ, từ 01/10/2005 đến 06/12/2026. Mỗi kỳ dùng 26 số G1–G7, bỏ giải Đặc biệt.
+- Giữ nguyên cách fit hai đoạn liên tiếp trên vòng 00–99, tối thiểu hóa SSE, mỗi đoạn ít nhất 2 quan sát; ghép nhãn qua các kỳ bằng tổng khoảng cách vòng tròn nhỏ nhất.
+- Tập giữ lại bắt đầu 01/01/2017, gồm 3.565 kỳ. Tại thời điểm t, chỉ xét số có mặt ở cả t và t+1; nhóm “chuyển” nếu nhãn thay đổi, nhóm “ổn định” nếu nhãn không đổi. Ở t+h, chỉ đánh giá nếu số xuất hiện lại; kết quả là tỷ lệ quay về nhãn cũ của nhóm chuyển trừ tỷ lệ ở lại nhãn mới của nhóm ổn định.
+- Đối chứng mới: cố định các sự kiện dự báo ở giai đoạn giữ lại, sau đó dịch vòng toàn bộ chuỗi kết quả tương lai (vector hiện diện của 100 số và nhãn cụm của ngày đó) cùng nhau trong chính giai đoạn 2017+. Như vậy giữ nguyên cấu trúc chéo giữa các số trong từng ngày và thứ tự/tự tương quan thời gian của chuỗi kết quả; chỉ phá sự thẳng hàng giữa sự kiện chuyển cụm và kết quả tương lai. Lấy mẫu 2.500 độ dịch vòng, loại các độ dịch dưới 30 ngày; kiểm định một phía cho chênh lệch âm. Hiệu chỉnh Holm trên bốn chân trời +4/+5/+7/+10.
+- Kết quả quan sát:
+  - +4: nhóm chuyển quay về nhãn cũ 40,43% (n=799); nhóm ổn định ở lại nhãn mới 64,79% (n=3.559); chênh lệch −24,37 điểm phần trăm.
+  - +5: 44,10% (n=839) so với 59,66% (n=3.537); chênh lệch −15,55 điểm phần trăm.
+  - +7: 45,76% (n=837) so với 53,04% (n=3.537); chênh lệch −7,28 điểm phần trăm.
+  - +10: 46,08% (n=779) so với 49,84% (n=3.497); chênh lệch −3,76 điểm phần trăm.
+- Phân bố null dịch vòng (phân vị 2,5% / trung vị / 97,5% của chênh lệch):
+  - +4: −4,36 / +0,11 / +4,51 điểm phần trăm; p một phía = 0,00040.
+  - +5: −4,49 / +0,13 / +4,75 điểm phần trăm; p = 0,00040.
+  - +7: −4,49 / +0,09 / +4,49 điểm phần trăm; p = 0,00120.
+  - +10: −4,75 / +0,03 / +4,59 điểm phần trăm; p = 0,05918.
+- Sau hiệu chỉnh Holm cho bốn chân trời: +4 khoảng 0,00160; +5 khoảng 0,00160; +7 khoảng 0,00240; +10 khoảng 0,05918. Kết quả cho thấy sự liên hệ thời gian rõ ở +4/+5/+7 trong phép đối chứng này; +10 không đạt ngưỡng 0,05.
+- Diễn giải giới hạn: đây là kiểm định dịch vòng chẩn đoán, không phải thí nghiệm ngẫu nhiên và không chứng minh quan hệ nhân quả. Chỉ đánh giá nhãn cụm có điều kiện số tái xuất hiện ở ngày đánh giá; không đo xác suất số xuất hiện. Phân cụm có thể tự tạo biến động nhãn do hình học thuật toán. Giả thuyết đã được khám phá trên dữ liệu trước đó, nên giai đoạn 2017+ không còn là xác nhận hoàn toàn độc lập; cần xác nhận tiến cứu trên các kỳ tương lai chưa quan sát.
+- Quyết định mô hình: **không thay đổi trọng số hoặc danh sách ứng viên của mục Dự đoán**. Hiệu ứng có ý nghĩa trong một phép đối chứng thời gian nhưng chưa chứng minh cải thiện dự báo việc số nào sẽ xuất hiện; không được chuyển trực tiếp thành điểm dự đoán.
+- Mã tái lập: `research/cluster-switch-circular-shift-null.js`; chạy `node research/cluster-switch-circular-shift-null.js path/to/xsmb-2-digits.csv 2500`. Seed cố định 20261207.
