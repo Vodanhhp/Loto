@@ -427,3 +427,24 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Diễn giải: có một khác biệt giảm xuất hiện ở chân trời +3 trong phép kiểm định dịch vòng này; các chân trời còn lại không cho thấy khác biệt đáng tin cậy. Đây là một tín hiệu đơn lẻ, nhỏ (khoảng 2,5 điểm %) và chỉ xuất hiện ở một chân trời trong sáu phép thử. Kết quả chưa chứng minh tính ổn định theo giai đoạn, chưa hiệu chỉnh theo đặc tính riêng từng số/chuỗi tần suất nền và chưa cho thấy lợi ích dự báo ngoài mẫu tiến cứu.
 - Quyết định mô hình: **không thay đổi trọng số, luật chọn số hoặc ảnh hưởng tới mục Dự đoán**. Không đưa kết quả +3 thành quy tắc loại số. Cần kiểm định thêm theo từng số với hiệu chỉnh nền, và xác nhận trên dữ liệu tương lai trước khi cân nhắc.
 - Mã tái lập: `research/cluster-switch-reappearance.js`; chạy `node research/cluster-switch-reappearance.js path/to/xsmb-2-digits.csv 2500`.
+
+
+## 2026-12-07 — Hiệu chỉnh theo từng số 00–99 và kiểm tra độ ổn định theo năm
+
+- Mục tiêu: kiểm tra tín hiệu giảm tái xuất hiện tại +3 có còn tồn tại sau khi kiểm soát khác biệt tần suất nền giữa các số hay không.
+- Dữ liệu: nguồn CSV blob SHA `7e924ed33c02c215ea2b46832e0c4465afde9b67`; 7.636 kỳ, 01/10/2005–06/12/2026. Tập giữ lại 01/01/2017–06/12/2026, 3.565 kỳ.
+- Cách dựng sự kiện: mỗi số phải xuất hiện ở cả t và t+1; phân loại chuyển/ổn định theo nhãn của hai cụm tròn được ghép liên tiếp; kết quả là số đó có xuất hiện ở t+h hay không, không điều kiện hóa theo việc tái xuất hiện. Có 18.957 sự kiện: 3.556 chuyển và 15.401 ổn định.
+- Hiệu chỉnh tần suất nền: với từng số 00–99, tính chênh lệch tỷ lệ xuất hiện tương lai giữa nhóm chuyển và ổn định của chính số đó; chỉ giữ số có cả hai loại sự kiện; lấy trung bình đều qua 100 số. Nhờ vậy, khác biệt nền cố hữu giữa số thường xuất hiện nhiều và số xuất hiện ít không chi phối kết quả.
+- Đối chứng: dịch vòng toàn bộ vector hiện diện 100 số cùng nhau trong giai đoạn giữ lại; 3.000 lần, offset ít nhất 30 ngày; kiểm định hai phía; Holm trên sáu chân trời +2/+3/+4/+5/+7/+10.
+- Kết quả hiệu chỉnh theo số:
+  - +2: chênh lệch trung bình đều +0,49 điểm %, p≈0,5385; Holm p=1.
+  - +3: −2,53 điểm %, p≈0,0020; Holm p≈0,0120.
+  - +4: −0,84 điểm %, p≈0,2839; Holm p=1.
+  - +5: +0,46 điểm %, p≈0,5798; Holm p=1.
+  - +7: +0,66 điểm %, p≈0,4385; Holm p=1.
+  - +10: −0,81 điểm %, p≈0,3192; Holm p=1.
+- Tại +3, kết quả gộp tương ứng: nhóm chuyển 20,95% (n=3.556), nhóm ổn định 23,44% (n=15.401), chênh −2,49 điểm %. Hiệu chỉnh theo từng số cho kết quả −2,53 điểm %, cho thấy khác biệt tần suất nền cố hữu giữa các số không giải thích được tín hiệu +3 trong phép thử này.
+- Kiểm tra mô tả theo năm tại +3 (không phải kiểm định độc lập, nhóm chuyển mỗi năm chỉ khoảng 80–125 sự kiện): 2017 −0,32 điểm %; 2018 +3,60; 2019 +5,10; 2020 +2,37; 2021 +3,52; 2022 −3,82; 2023 −1,57; 2024 −4,18; 2025 −6,11; 2026 −1,50. Hiệu ứng đổi dấu giữa các giai đoạn: 2018–2021 dương, 2022–2026 âm. Điều này cảnh báo tính không ổn định theo thời gian; không được xem kết quả toàn kỳ là quy luật bất biến.
+- Diễn giải: bằng chứng thống kê tại +3 vẫn tồn tại sau hiệu chỉnh trung bình theo từng số, nhưng tín hiệu thay đổi theo năm và số lượng sự kiện chuyển mỗi năm tương đối nhỏ. Phép dịch vòng không loại trừ mọi yếu tố gây nhiễu thay đổi theo thời gian, và nghiên cứu được thực hiện sau khi đã khám phá dữ liệu lịch sử.
+- Quyết định mô hình: **không thay đổi trọng số hay quy tắc chọn số trong Dự đoán**. Chênh lệch 2,5 điểm % ở một chân trời, không ổn định theo năm, chưa chứng minh tăng hiệu quả dự báo ngoài mẫu.
+- Mã tái lập: `research/cluster-switch-number-adjusted.js`; chạy `node research/cluster-switch-number-adjusted.js path/to/xsmb-2-digits.csv 3000`.
