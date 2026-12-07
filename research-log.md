@@ -567,3 +567,18 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Diễn giải: Q2 tại +3 là gợi ý đáng theo dõi, nhưng không được coi là tín hiệu đã xác nhận; các hiệu ứng khác đổi dấu theo chân trời/tứ phân vị và một số điểm biên biến mất sau hiệu chỉnh đa kiểm định. Circular-shift là kiểm định chẩn đoán, không phải thí nghiệm ngẫu nhiên hay chứng minh nhân quả; việc chia tứ phân vị và lựa chọn giả thuyết vẫn mang tính khám phá.
 - Quyết định mô hình: **không thay đổi trọng số, không thêm/bớt số ứng viên, không đưa delta hoặc quy tắc chuyển cụm vào thuật toán dự đoán**. Cần tái kiểm tra tiến cứu trên dữ liệu tương lai chưa xem và đánh giá lợi ích ở toàn bộ danh sách dự đoán trước khi cân nhắc tích hợp.
 - Mã tái lập: `research/cluster-switch-center-displacement.js`; chạy `node research/cluster-switch-center-displacement.js path/to/xsmb-2-digits.csv 3000`.
+
+
+## 2026-12-07 — Kiểm định liên tục mức dịch chuyển về tâm cụm mới
+
+- Tiếp nối phép thử Q1–Q4, bỏ chia tứ phân vị và kiểm tra trực tiếp độ dốc liên tục giữa delta và khả năng xuất hiện lại.
+- Dữ liệu: CSV blob SHA `7e924ed33c02c215ea2b46832e0c4465afde9b67`, 7.636 kỳ, 01/10/2005–06/12/2026. Tập kiểm tra 2023+: 7.437 sự kiện đủ điều kiện, 1.399 chuyển cụm và 6.038 ổn định.
+- Delta = khoảng cách tròn từ số tới tâm cụm được gán ở kỳ t trừ khoảng cách tới tâm cụm được gán ở t+1. Delta dương nghĩa là gần tâm mới hơn.
+- Phương pháp: hồi quy xác suất tuyến tính theo độ dốc, loại trung bình riêng của từng số (number fixed effects) cho cả delta và kết quả; hiệu ứng báo cáo là thay đổi điểm phần trăm của tỷ lệ xuất hiện khi delta tăng 1 độ lệch chuẩn. Nhóm chuyển và ổn định phân tích riêng. Không thêm fixed effect theo năm trong mô hình này; cấu trúc thời gian được kiểm tra bằng circular-shift diagnostic.
+- Null: dịch vòng đồng bộ vector hiện diện 100 số theo ngày trong giai đoạn 2023+, offset tối thiểu 30 ngày; 3.000 lần, seed 20261207; kiểm định hai phía. Holm correction chung 8 phép thử (2 nhóm × 4 chân trời).
+- Nhóm chuyển cụm (n=1.399): +2 hiệu ứng +0,032 điểm %/SD, p=.960; +3 +0,409, p=.711; +4 −1,794, p=.098; +5 −2,977, p=.0093, Holm p=.0746.
+- Nhóm ổn định (n=6.038): +2 −0,330 điểm %/SD, p=.527; +3 −0,116, p=.800; +4 −0,185, p=.726; +5 −0,593, p=.279. Không có kiểm định nào trong nhóm ổn định gần đạt ý nghĩa.
+- Diễn giải: không thấy quan hệ liên tục ổn định giữa tiến gần tâm mới và tái xuất hiện ở +2/+3. Ở +5, nhóm chuyển có độ dốc âm (càng gần tâm mới, tỷ lệ xuất hiện lại có xu hướng thấp hơn), nhưng không qua Holm ở 8 phép thử. Kết quả Q2 dương tại +3 ở phép chia tứ phân vị trước đó không tái hiện thành xu hướng liên tục.
+- Giới hạn: đây là phân tích khám phá, outcome nhị phân với hồi quy xác suất tuyến tính; fixed effects theo số không loại hết mọi biến động theo thời gian. Circular-shift là kiểm định chẩn đoán, không phải bằng chứng nhân quả. Cần đánh giá tiến cứu và kiểm tra độ bền với mô hình thời gian khác trước khi diễn giải mạnh.
+- Quyết định mô hình: không tích hợp delta, không đổi trọng số, không thay đổi danh sách số dự đoán. Bằng chứng hiện tại không đạt ngưỡng xác nhận.
+- Mã tái lập: `research/cluster-switch-center-displacement-continuous.js`; chạy `node research/cluster-switch-center-displacement-continuous.js path/to/xsmb-2-digits.csv 3000`.
