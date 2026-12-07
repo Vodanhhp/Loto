@@ -448,3 +448,21 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Diễn giải: bằng chứng thống kê tại +3 vẫn tồn tại sau hiệu chỉnh trung bình theo từng số, nhưng tín hiệu thay đổi theo năm và số lượng sự kiện chuyển mỗi năm tương đối nhỏ. Phép dịch vòng không loại trừ mọi yếu tố gây nhiễu thay đổi theo thời gian, và nghiên cứu được thực hiện sau khi đã khám phá dữ liệu lịch sử.
 - Quyết định mô hình: **không thay đổi trọng số hay quy tắc chọn số trong Dự đoán**. Chênh lệch 2,5 điểm % ở một chân trời, không ổn định theo năm, chưa chứng minh tăng hiệu quả dự báo ngoài mẫu.
 - Mã tái lập: `research/cluster-switch-number-adjusted.js`; chạy `node research/cluster-switch-number-adjusted.js path/to/xsmb-2-digits.csv 3000`.
+
+
+## 2026-12-07 — Thăm dò điều kiện làm thay đổi tín hiệu chuyển cụm tại +3
+
+- Dữ liệu: CSV blob SHA `7e924ed33c02c215ea2b46832e0c4465afde9b67`; holdout từ 01/01/2017; giữ cùng định nghĩa sự kiện và giới hạn sự kiện đủ thời gian quan sát tới +10. Có 18.957 sự kiện số-kỳ.
+- Kết quả cần giải thích: số chuyển cụm so với số ổn định có chênh lệch xuất hiện tại +3; nghiên cứu này xem chênh lệch đó có thay đổi theo đặc điểm của kỳ t+1 không.
+- Phương pháp: chia sự kiện thành hai nửa thấp/cao theo trung vị từng đặc điểm đo tại t+1; trong mỗi nửa, tính chênh lệch tỷ lệ xuất hiện ở +3 giữa nhóm chuyển và ổn định riêng từng số 00–99, sau đó lấy trung bình đều giữa các số có đủ cả hai nhóm. Đây là hiệu chỉnh khác biệt nền theo từng số. Không thực hiện kiểm định ý nghĩa hoặc hiệu chỉnh đa kiểm định cho sáu phép thăm dò.
+- Kết quả (chênh lệch nhóm chuyển trừ nhóm ổn định; trung bình đều theo số):
+  - Độ phân tán nội cụm (SSE): nửa thấp −1,55 điểm %; nửa cao −3,53; chênh tương tác cao-trừ-thấp −1,98.
+  - Khoảng cách hai tâm: nửa thấp −2,20; nửa cao −2,89; tương tác −0,69.
+  - Mức dịch chuyển trung bình hai tâm từ t sang t+1: nửa thấp −3,47 (98 số đủ hai nhóm); nửa cao −2,23 (100 số); tương tác +1,23.
+  - Số lượng số chuyển cụm trong kỳ: nửa thấp −1,33; nửa cao −2,05; tương tác −0,71.
+  - Tỷ lệ số chuyển cụm trong các số hiện diện ở cả t và t+1: nửa thấp +0,62 (82 số đủ hai nhóm); nửa cao −2,57 (100 số); tương tác −3,19.
+- Gợi ý đáng kiểm tra tiếp: khi tỷ lệ chuyển cụm toàn kỳ thấp, chênh lệch +3 gần bằng 0 hoặc hơi dương; khi tỷ lệ chuyển cụm cao, chênh lệch âm khoảng 2,57 điểm %. Đây chỉ là khác biệt mô tả sau chia trung vị; không được kết luận tương tác có ý nghĩa thống kê.
+- Các đặc điểm SSE và khoảng cách tâm cũng cho chênh lệch âm lớn hơn ở nửa cao, nhưng khác biệt nhỏ. Mức dịch chuyển tâm không cho thấy xu hướng làm tín hiệu mạnh hơn.
+- Hạn chế: chia nhóm theo trung vị làm mất thông tin liên tục; các đặc điểm tương quan với nhau; hiệu chỉnh theo số chưa kiểm soát hoàn toàn xu hướng thời gian, lịch sử gần đây hoặc biến ẩn; phép thử là thăm dò trên dữ liệu đã xem.
+- Quyết định mô hình: không thay đổi trọng số hay quy tắc chọn số trong Dự đoán. Cần kiểm định tương tác bằng mô hình liên tục/điều chỉnh thời gian, đối chứng dịch vòng có bảo toàn khối ngày và xác nhận tiền cứu trước khi xem đây là tín hiệu dự báo.
+- Mã tái lập: `research/cluster-switch-moderators.js`; chạy `node research/cluster-switch-moderators.js path/to/xsmb-2-digits.csv`.
