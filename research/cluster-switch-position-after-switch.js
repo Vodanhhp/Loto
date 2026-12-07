@@ -178,12 +178,14 @@ function runFamily(eventSet, start, cutsLabel) {
       });
     }
   }
-  const adjusted = output.slice().sort((a, b) => a.twoSidedP - b.twoSidedP);
-  let previous = 0;
-  adjusted.forEach((r, i) => {
-    previous = Math.max(previous, Math.min(1, (adjusted.length - i) * r.twoSidedP));
-    r.holmAdjustedP = previous;
-  });
+  for (const metric of ["pooled", "perNumber"]) {
+    const adjusted = output.filter(r => r.metric === metric).sort((a, b) => a.twoSidedP - b.twoSidedP);
+    let previous = 0;
+    adjusted.forEach((r, i) => {
+      previous = Math.max(previous, Math.min(1, (adjusted.length - i) * r.twoSidedP));
+      r.holmAdjustedP = previous;
+    });
+  }
   return { cutsLabel, repetitions, results: output };
 }
 
@@ -213,7 +215,7 @@ console.log(JSON.stringify({
     quartileCutsFixedFromTraining: validationCuts,
     analysis: validationResult
   },
-  method: "For events where a number appears at t and t+1, classify switch/stable by matched cluster labels. Outcome is appearance of the same number at t+h, without conditioning on future appearance. Compare switched and stable events within position quartiles; per-number metric equally averages the within-number switched-minus-stable rate among numbers with both groups. Circularly shift complete daily presence vectors within each analysis period by offsets >=30 days. Two-sided random-shift diagnostics with Holm correction across 32 tests per analysis family.",
+  method: "For events where a number appears at t and t+1, classify switch/stable by matched cluster labels. Outcome is appearance of the same number at t+h, without conditioning on future appearance. Compare switched and stable events within position quartiles; per-number metric equally averages the within-number switched-minus-stable rate among numbers with both groups. Circularly shift complete daily presence vectors within each analysis period by offsets >=30 days. Two-sided random-shift diagnostics with Holm correction separately across 16 tests for each metric per analysis family.",
   caveats: [
     "The position metric measures distance from cluster center, not explicit distance to the boundary between clusters.",
     "The quartile thresholds are exploratory; the temporal split reduces but does not eliminate selection bias.",
