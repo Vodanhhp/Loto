@@ -550,3 +550,20 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Quyết định mô hình: **không thay đổi trọng số, số lượng ứng viên hay quy tắc chọn số**. Không tích hợp khoảng cách ranh giới vào mô hình dự đoán.
 - Mã tái lập: `research/cluster-switch-boundary-position.js`; chạy `node research/cluster-switch-boundary-position.js path/to/xsmb-2-digits.csv 500`. Nếu có tín hiệu mới ở nghiên cứu tiếp theo, tăng repetitions lên ít nhất 3.000 và xác nhận trên giai đoạn tương lai chưa xem.
 - Hạn chế: ranh giới là trung điểm giữa các quan sát kề nhau qua đường cắt của phân hoạch; đây là phép đo hình học theo mô hình hai đoạn, không phải ranh giới vật lý. Circular-shift là đối chứng chẩn đoán, không chứng minh nhân quả.
+
+
+## 2026-12-07 — Kiểm định độ cải thiện khoảng cách tới tâm cụm sau khi chuyển cụm (đã khóa thời gian)
+
+- Mục tiêu: với số xuất hiện ở cả kỳ t và t+1, đo xem số đó có tiến gần tâm cụm mới hay không; kiểm tra chỉ số này có liên hệ với việc số xuất hiện lại ở +2, +3, +4, +5.
+- Kiểm tra tính nhất quán trước khi phân tích: dùng đúng thuật toán fit hai đoạn tròn và ghép nhãn trong script đã lưu. Dữ liệu CSV có blob SHA `7e924ed33c02c215ea2b46832e0c4465afde9b67`, 7.636 kỳ, từ 01/10/2005 đến 06/12/2026. Khi giới hạn sự kiện đủ dữ liệu tới +5, holdout 2017+ có 18.984 sự kiện, 3.564 chuyển và 15.420 ổn định; giai đoạn huấn luyện ngưỡng 2017–2022 có 2.165 sự kiện chuyển; giai đoạn kiểm tra 2023+ có 7.437 sự kiện, gồm 1.399 chuyển và 6.038 ổn định. Các số này khớp phép dựng sự kiện của script ranh giới cụm đã lưu.
+- Đính chính kiểm soát chất lượng: lần chạy inline trước đó báo 1.106 chuyển ở 2017–2022 và 747 ở 2023+ là lỗi khi chép lại thuật toán, không phải thay đổi dữ liệu. Loại bỏ hoàn toàn kết quả đó; không sử dụng trong bất kỳ kết luận nào. Script mới được tạo dựa trên đúng thuật toán đã kiểm tra.
+- Định nghĩa chỉ số: `delta = khoảng cách vòng tròn từ số tới tâm cụm được gán ở t − khoảng cách tới tâm cụm được gán ở t+1`. Delta dương nghĩa là số gần tâm mới hơn; delta âm nghĩa là xa tâm mới hơn. Tính cùng một chỉ số cho sự kiện ổn định làm nhóm so sánh. Các ngưỡng Q1–Q4 được khóa theo phân vị 25/50/75 của delta trong các sự kiện chuyển cụm 2017–2022: −6,5167; +0,2625; +7,1538. Áp dụng nguyên trạng sang 2023+.
+- Kết quả 2023+ (chênh lệch tỷ lệ xuất hiện ở t+h, nhóm chuyển trừ nhóm ổn định trong cùng tứ phân vị):
+  - +2: pooled Q1/Q2/Q3/Q4 = −2,63 / +3,41 / −0,94 / +1,68 điểm %; không có p thô dưới 0,05.
+  - +3: pooled = −3,66 / +6,59 / −3,37 / −0,87 điểm %; Q2 có p thô ≈0,0040. Chỉ số trung bình đều theo từng số ở Q2 là +8,09 điểm %, p thô ≈0,0040.
+  - +4: pooled = +3,49 / −0,75 / +2,63 / −2,31 điểm %; không có p thô dưới 0,05.
+  - +5: pooled = +1,80 / +1,75 / +2,16 / −4,85 điểm %; chỉ số per-number Q4 là −5,93 điểm %, p thô ≈0,0467. Các dấu hiệu này không bền sau hiệu chỉnh.
+- Đối chứng: dịch vòng đồng bộ vector hiện diện 100 số theo ngày trong giai đoạn 2023+, offset tối thiểu 30 ngày; 3.000 lần, seed cố định 20261207; kiểm định hai phía. Có 32 phép thử (2 thước đo × 4 chân trời × 4 tứ phân vị). Sau Holm chung trên cả 32 phép thử, không phép thử nào đạt 0,05; Q2 ở +3 có Holm p≈0,128. Nếu tách riêng hai họ 16 phép thử theo thước đo, Q2 ở +3 có Holm p≈0,064, vẫn không đạt 0,05.
+- Diễn giải: Q2 tại +3 là gợi ý đáng theo dõi, nhưng không được coi là tín hiệu đã xác nhận; các hiệu ứng khác đổi dấu theo chân trời/tứ phân vị và một số điểm biên biến mất sau hiệu chỉnh đa kiểm định. Circular-shift là kiểm định chẩn đoán, không phải thí nghiệm ngẫu nhiên hay chứng minh nhân quả; việc chia tứ phân vị và lựa chọn giả thuyết vẫn mang tính khám phá.
+- Quyết định mô hình: **không thay đổi trọng số, không thêm/bớt số ứng viên, không đưa delta hoặc quy tắc chuyển cụm vào thuật toán dự đoán**. Cần tái kiểm tra tiến cứu trên dữ liệu tương lai chưa xem và đánh giá lợi ích ở toàn bộ danh sách dự đoán trước khi cân nhắc tích hợp.
+- Mã tái lập: `research/cluster-switch-center-displacement.js`; chạy `node research/cluster-switch-center-displacement.js path/to/xsmb-2-digits.csv 3000`.
