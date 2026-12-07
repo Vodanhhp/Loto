@@ -532,3 +532,21 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Kết luận: hiệu ứng Q3 tại +5 không tái lập trên giai đoạn 2023–2026. Không có bằng chứng đủ bền để dùng vị trí sau chuyển cụm làm tín hiệu dự đoán; không thay đổi trọng số, số lượng ứng viên hoặc danh sách dự đoán.
 - Mã tái lập: `research/cluster-switch-position-after-switch.js`; chạy `node research/cluster-switch-position-after-switch.js path/to/xsmb-2-digits.csv 1500`. Mã xuất cả phân tích hồi cứu và kiểm tra theo thời gian, pooled và per-number.
 - Giới hạn: quartile là phân nhóm tương đối trên chính dữ liệu chuyển cụm; circular-shift chỉ là kiểm định chẩn đoán, không chứng minh quan hệ nhân quả; nghiên cứu vẫn có tính khám phá và cần theo dõi tiến cứu nếu muốn đánh giá lợi ích dự báo thực tế.
+
+
+## 2026-12-07 — Vị trí gần ranh giới cụm sau khi chuyển cụm (kiểm tra thời gian)
+
+- Mục tiêu: mở rộng phép đo vị trí sau chuyển cụm. Nghiên cứu trước đo khoảng cách tới tâm; lần này đo khoảng cách tới hai ranh giới của đoạn cụm tròn được khớp tại kỳ t+1.
+- Dữ liệu nguồn: CSV công khai `khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv`; 7.636 kỳ, 01/10/2005–06/12/2026; mỗi kỳ 26 vị trí G1–G7, bỏ giải đặc biệt. Giai đoạn huấn luyện ngưỡng 2017–2022; giai đoạn kiểm tra 2023–06/12/2026.
+- Sự kiện: số phải xuất hiện ở cả t và t+1, nhãn cụm hợp lệ ở hai kỳ. Giai đoạn kiểm tra có 7.437 sự kiện, gồm 1.399 chuyển cụm và 6.038 ổn định. Có 2.165 sự kiện chuyển cụm trong giai đoạn 2017–2022 để khóa ngưỡng phân vị.
+- Định nghĩa: xác định hai ranh giới tại trung điểm vòng tròn giữa hai quan sát kề nhau nằm hai phía đường cắt của phân hoạch hai đoạn. Với mỗi số, lấy khoảng cách vòng tròn tới ranh giới gần nhất, chia cho khoảng cách lớn nhất tới ranh giới trong chính cụm được gán. Chia tứ phân vị theo các sự kiện chuyển cụm 2017–2022; cố định ngưỡng và áp dụng cho sự kiện chuyển/ổn định trong 2023+.
+- Kết quả giai đoạn kiểm tra (chênh lệch tỷ lệ xuất hiện nhóm chuyển trừ nhóm ổn định; phép thử 500 lần, chưa phải độ phân giải cuối cùng):
+  - +2: Q1 −1,49 điểm %; Q2 −0,09; Q3 +2,17; Q4 +0,46.
+  - +3: Q1 −2,86 điểm %; Q2 −0,19; Q3 +2,58; Q4 −1,40.
+  - +4: Q1 +4,40 điểm %; Q2 +3,87; Q3 −1,13; Q4 −4,01.
+  - +5: Q1 +3,44 điểm %; Q2 −2,30; Q3 +0,52; Q4 −2,24.
+- Kiểm định dịch vòng đồng bộ vector hiện diện 100 số trong giai đoạn 2023+, offset ít nhất 30 ngày; pooled và trung bình đều theo từng số; hai phía; Holm trên 16 phép thử cho từng chỉ số. Không có tổ hợp nào đạt Holm p<0,05. Giá trị p nhỏ nhất thô khoảng 0,072 (pooled Q4 ở +4) và 0,092 (per-number Q2 ở +4); sau Holm đều không có ý nghĩa.
+- Diễn giải: các chênh lệch thay đổi dấu theo chân trời và tứ phân vị; không hình thành xu hướng gần ranh giới hay sâu trong cụm có tính ổn định. Với 500 lần dịch vòng, p-value chỉ có độ phân giải thô; kết quả âm tính hiện tại không phải chứng minh tuyệt đối không có hiệu ứng nhỏ.
+- Quyết định mô hình: **không thay đổi trọng số, số lượng ứng viên hay quy tắc chọn số**. Không tích hợp khoảng cách ranh giới vào mô hình dự đoán.
+- Mã tái lập: `research/cluster-switch-boundary-position.js`; chạy `node research/cluster-switch-boundary-position.js path/to/xsmb-2-digits.csv 500`. Nếu có tín hiệu mới ở nghiên cứu tiếp theo, tăng repetitions lên ít nhất 3.000 và xác nhận trên giai đoạn tương lai chưa xem.
+- Hạn chế: ranh giới là trung điểm giữa các quan sát kề nhau qua đường cắt của phân hoạch; đây là phép đo hình học theo mô hình hai đoạn, không phải ranh giới vật lý. Circular-shift là đối chứng chẩn đoán, không chứng minh nhân quả.
