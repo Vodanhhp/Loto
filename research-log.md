@@ -466,3 +466,18 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Hạn chế: chia nhóm theo trung vị làm mất thông tin liên tục; các đặc điểm tương quan với nhau; hiệu chỉnh theo số chưa kiểm soát hoàn toàn xu hướng thời gian, lịch sử gần đây hoặc biến ẩn; phép thử là thăm dò trên dữ liệu đã xem.
 - Quyết định mô hình: không thay đổi trọng số hay quy tắc chọn số trong Dự đoán. Cần kiểm định tương tác bằng mô hình liên tục/điều chỉnh thời gian, đối chứng dịch vòng có bảo toàn khối ngày và xác nhận tiền cứu trước khi xem đây là tín hiệu dự báo.
 - Mã tái lập: `research/cluster-switch-moderators.js`; chạy `node research/cluster-switch-moderators.js path/to/xsmb-2-digits.csv`.
+
+
+## 2026-12-07 — Kiểm tra độ nhạy ngưỡng tỷ lệ chuyển cụm (đính chính phép chia trung vị)
+
+- Mục tiêu: kiểm tra liệu hiệu ứng tại +3 có bền vững khi thay ngưỡng phân loại tỷ lệ chuyển cụm trong ngày.
+- Dữ liệu và định nghĩa: cùng nguồn CSV SHA `7e924ed33c02c215ea2b46832e0c4465afde9b67`; holdout 01/01/2017–06/12/2026; dùng sự kiện số có mặt ở cả t và t+1, kết quả có mặt ở t+3; tỷ lệ chuyển cụm ngày = số sự kiện chuyển / tổng sự kiện chuyển và ổn định trong các số có mặt ở cả hai kỳ. Có 18.957 sự kiện trên 3.555 ngày.
+- Phát hiện kiểm tra chất lượng: 70,5% sự kiện rơi vào ngày có tỷ lệ chuyển cụm bằng 0; trung vị tỷ lệ ở cấp sự kiện bằng 0 (trung vị ở cấp ngày cũng bằng 0). Vì vậy phép chia trung vị theo tỷ lệ sự kiện không tạo ra hai nhóm có ý nghĩa như cách diễn giải ở mục thăm dò trước. Kết quả trước đó về median split (+0,62% và −2,57%) **không được dùng làm bằng chứng**; nó không tái lập được với định nghĩa sự kiện nhất quán.
+- Phân tích ngưỡng thay thế, chênh lệch trung bình đều theo từng số trong nhóm có cả sự kiện chuyển và ổn định:
+  - Ngưỡng 12,5%: dưới ngưỡng +4,14 điểm % (18 số đủ hai nhóm); từ ngưỡng trở lên −3,68 điểm % (28 số).
+  - Ngưỡng 15%: dưới ngưỡng −6,73 điểm % (25 số); từ ngưỡng trở lên −0,34 điểm % (25 số).
+  - Ngưỡng 17,5%: dưới ngưỡng −5,47 điểm % (25 số); từ ngưỡng trở lên +0,31 điểm % (25 số).
+  - Ngưỡng 10% không đủ sự kiện chuyển trong nhóm dưới ngưỡng (chỉ 5 sự kiện chuyển), không thể diễn giải đáng tin cậy.
+- Các ước lượng thay đổi mạnh khi thay ngưỡng; chiều và độ lớn không ổn định. Chúng là mô tả hậu nghiệm, không có p-value, không hiệu chỉnh đa kiểm định, và một số nhóm có ít số đủ cả hai loại sự kiện. Không chứng minh được tương tác dự báo.
+- Kết luận: giả thuyết tỷ lệ chuyển cụm điều tiết hiệu ứng +3 hiện **chưa được xác nhận**. Không đưa ngưỡng 12,5%, 15% hay 17,5% vào dự đoán; không thay đổi trọng số.
+- Mã tái lập: `research/cluster-switch-threshold-sensitivity.js`; chạy `node research/cluster-switch-threshold-sensitivity.js path/to/xsmb-2-digits.csv`.
