@@ -35,7 +35,7 @@ function fit(values){
       }
     }
   }
-  return result;
+  return result.sort((a,b)=>a.width-b.width);
 }
 const days=rows.map(x=>fit(x.values));
 const observations=[];
