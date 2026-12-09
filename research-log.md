@@ -652,3 +652,18 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Kiểm tra độ nhạy riêng cho +4, moving-block bootstrap 5.000 lần: CI 95% với block 30 ngày [+0,61; +2,83] điểm %; block 60 ngày [+0,69; +2,75]; block 90 ngày [+0,79; +2,67]. Các khoảng này vẫn là khoảng riêng lẻ sau khi đã khám phá nhiều chân trời, không thay thế kiểm định xác nhận đã định trước.
 - Kết luận thận trọng: có một giả thuyết đáng theo dõi rằng cụm đang giãn có thể liên hệ với việc số xuất hiện lại sau 4 kỳ; chưa đủ điều kiện đưa vào mô hình. Cần khóa trước giả thuyết duy nhất “giãn so với co tại +4”, kiểm tra trên dữ liệu tương lai chưa xem, dùng baseline tần suất từng số và đánh giá cả lợi ích top-k/coverage. Không thay đổi trọng số, số lượng ứng viên hoặc danh sách dự đoán.
 - Mã tái lập nhiều chân trời: `research/cluster-dispersion-horizons.js`; chạy `node research/cluster-dispersion-horizons.js path/to/xsmb-2-digits.csv 1000`. Mã báo CI riêng lẻ và cảnh báo rõ 15 so sánh chưa được điều chỉnh family-wise.
+
+
+## 2026-12-09 — Khóa trước kiểm định tiến cứu giả thuyết co/giãn tại +4
+
+- Đăng ký trước giả thuyết duy nhất: số thuộc cụm đang giãn có xác suất xuất hiện ở đúng kỳ +4 cao hơn số thuộc cụm đang co.
+- Khóa nguyên trạng thuật toán hai đoạn liên tiếp tối thiểu SSE, xếp cụm theo độ rộng hẹp/rộng từng kỳ và so sánh cùng thứ hạng với kỳ trước. Độ rộng là RMS khoảng cách vòng tròn tới tâm.
+- Ngưỡng không tái ước lượng: Δwidth ≤ −1,0758 là co; Δwidth ≥ +1,1337 là giãn; vùng giữa là trung tính và loại khỏi đối chiếu chính. Đây là ngưỡng Q25/Q75 đã học trước 2023 trong nghiên cứu trước.
+- Outcome: một số được tính một lần trong mỗi cụm/ngày; hit nếu xuất hiện ít nhất một lần trong 26 vị trí G1–G7 đúng bốn kỳ sau. Không dùng giải Đặc biệt.
+- Thiết kế tiến cứu: lấy 500 kỳ neo hợp lệ tiếp theo sau mốc dữ liệu lịch sử 08/12/2026; 200 kỳ đầu chỉ dùng hiệu chỉnh mô hình baseline, 300 kỳ tiếp theo là tập xác nhận khóa kín; không xem giữa kỳ, không dừng sớm.
+- Endpoint chính: trung bình đều theo từng số của chênh lệch hit-rate (giãn − co), chỉ giữ số có tối thiểu 10 quan sát ở mỗi nhóm trong 300 kỳ xác nhận. Bootstrap block theo ngày neo, block chính 30 kỳ, 5.000 lần; độ nhạy 60/90 kỳ.
+- Baseline dự báo: tần suất riêng từng số trong 365 kỳ hoàn tất ngay trước mỗi kỳ neo. Trên 200 kỳ hiệu chỉnh, fit logistic với fixed effect theo số, tần suất 365 kỳ và chỉ báo giãn so với co; khóa hệ số rồi so Brier score, log loss và top-10 coverage trên 300 kỳ xác nhận.
+- Điều kiện cân nhắc tích hợp được khóa: CI 95% block-bootstrap của hiệu ứng chính nằm hoàn toàn trên 0; hiệu ứng ít nhất +1,0 điểm %; mô hình thêm tín hiệu cải thiện Brier có CI paired nằm dưới 0, log loss không xấu đi đáng kể; top-10 coverage không giảm; kết quả không bị chi phối bởi vài số hoặc một đoạn thời gian ngắn. Nếu thiếu bất kỳ điều kiện nào, giữ nghiên cứu ở trạng thái thử nghiệm.
+- Đây là preregistration, chưa phải kết quả tiến cứu. Dữ liệu đã có chỉ đến 08/12/2026 nên chưa có outcome tương lai để kiểm định. Không sử dụng lại các kỳ lịch sử đã xem làm xác nhận độc lập.
+- Quyết định mô hình: không thay đổi thuật toán dự đoán, trọng số, số lượng ứng viên hoặc danh sách số. Ngay cả khi kiểm định đạt, cần đánh giá shadow-mode riêng trước khi tích hợp.
+- Tài liệu giao thức: `research/cluster-dispersion-plus4-preregistered.md`.
