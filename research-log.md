@@ -601,3 +601,16 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Quyết định mô hình: không thêm tương tác tâm, không thay đổi trọng số, số lượng ứng viên hoặc danh sách dự đoán. Không coi chuyển động đồng thời là tín hiệu độc lập.
 - Mã tái lập: `research/cluster-center-cross-coupling.js`; chạy `node research/cluster-center-cross-coupling.js path/to/xsmb-2-digits.csv 2000`.
 - Hạn chế: circular-shift là đối chứng chẩn đoán, không loại trừ mọi cấu trúc thời gian; dữ liệu nghiên cứu là hồi cứu; các phép thử vẫn mang tính khám phá. Cần kiểm định tiến cứu nếu sau này muốn dùng vận tốc tâm trong dự báo.
+
+
+## 2026-12-09 — Thiết kế kiểm tra độ phân tán cụm và tái xuất hiện (chưa có kết luận)
+
+- Câu hỏi: độ rộng của từng cụm, mức co/giãn so với kỳ trước và vị trí gần tâm/xa tâm có liên hệ với việc các số trong cụm xuất hiện lại ở kỳ kế tiếp hay không?
+- Giữ nguyên dữ liệu đầu vào: 26 số G1–G7 mỗi kỳ, bỏ giải Đặc biệt; hai đoạn liên tiếp trên vòng 00–99 được tối thiểu hóa SSE.
+- Định nghĩa độ rộng: RMS khoảng cách vòng tròn từ các số trong cụm tới tâm cụm. Độ co/giãn là thay đổi độ rộng so với kỳ trước. Vị trí trong cụm chuẩn hóa khoảng cách tới tâm bằng bán kính lớn nhất của cụm.
+- Để tránh tráo nhãn cụm, sắp hai cụm theo độ rộng tăng dần ở từng kỳ trước khi tính thay đổi độ rộng; đây là thứ tự “cụm hẹp/cụm rộng”, không phải danh tính cụm xuyên thời gian.
+- Thiết kế thời gian: dùng dữ liệu trước 2023 để khóa ngưỡng phân vị 25/75 cho độ rộng và thay đổi độ rộng; áp dụng nguyên trạng cho holdout từ 2023 trở đi. Outcome là số có xuất hiện ít nhất một lần trong 26 vị trí G1–G7 của kỳ kế tiếp.
+- Đã thêm mã tái lập: `research/cluster-dispersion-recurrence.js`; chạy `node research/cluster-dispersion-recurrence.js path/to/xsmb-2-digits.csv`.
+- Trạng thái: mới lưu thiết kế và mã tính thống kê mô tả; chưa chạy được kiểm định thống kê trên dữ liệu đầy đủ trong phiên này. Vì vậy **không công bố hiệu ứng, p-value hoặc kết luận dự báo** ở thời điểm hiện tại.
+- Bước tiếp theo bắt buộc: chạy script trên đúng bản CSV đã khóa; sau đó kiểm định bằng bootstrap/block permutation theo ngày (không xáo trộn từng quan sát độc lập), so sánh baseline tần suất từng số và tỷ lệ nền, hiệu chỉnh đa kiểm định cho các chân trời +1 đến +5. Chỉ cân nhắc tích hợp nếu hiệu ứng có độ lớn thực tiễn và tái lập trên holdout/tiến cứu.
+- Quyết định mô hình hiện tại: không thay đổi trọng số, số lượng ứng viên hoặc danh sách dự đoán.
