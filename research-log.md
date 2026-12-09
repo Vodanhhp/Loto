@@ -582,3 +582,22 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Giới hạn: đây là phân tích khám phá, outcome nhị phân với hồi quy xác suất tuyến tính; fixed effects theo số không loại hết mọi biến động theo thời gian. Circular-shift là kiểm định chẩn đoán, không phải bằng chứng nhân quả. Cần đánh giá tiến cứu và kiểm tra độ bền với mô hình thời gian khác trước khi diễn giải mạnh.
 - Quyết định mô hình: không tích hợp delta, không đổi trọng số, không thay đổi danh sách số dự đoán. Bằng chứng hiện tại không đạt ngưỡng xác nhận.
 - Mã tái lập: `research/cluster-switch-center-displacement-continuous.js`; chạy `node research/cluster-switch-center-displacement-continuous.js path/to/xsmb-2-digits.csv 3000`.
+
+
+## 2026-12-09 — Tương tác đồng thời và phụ thuộc trễ giữa hai tâm cụm
+
+- Câu hỏi: vận tốc dịch chuyển của hai tâm cụm có đồng biến/đối biến trong cùng kỳ hay một tâm có thể dẫn dắt chuyển động của tâm còn lại ở các kỳ sau?
+- Dữ liệu nguồn: `khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv`, 7.638 kỳ hợp lệ từ 01/10/2005 đến 08/12/2026; mỗi kỳ 26 vị trí G1–G7, không dùng giải Đặc biệt.
+- Phương pháp: giữ nguyên thuật toán chia hai đoạn liên tiếp trên vòng 00–99 bằng tối thiểu SSE; ghép nhãn hai tâm giữa kỳ theo tổng khoảng cách vòng tròn nhỏ nhất; vận tốc là độ dịch chuyển có dấu ngắn nhất trong [-50,50]. Kiểm tra tương quan vận tốc tâm 1 tại t với vận tốc tâm 2 tại t+lag, lag 0–5. Null dịch vòng chuỗi vận tốc tâm 2 với offset tối thiểu 30 ngày, 2.000 lần; hiệu chỉnh Holm chung 12 phép thử (6 lag × tương quan có dấu/độ lớn).
+- Kết quả toàn kỳ:
+  - Cùng kỳ (lag 0): tương quan vận tốc có dấu r=+0,8575; tương quan độ lớn r=+0,5516. Circular-shift p≈0,0005 cho cả hai.
+  - Trễ 1 kỳ: tương quan có dấu r=+0,0352, p≈0,0045; tương quan độ lớn r=+0,0042, p≈0,724. Sau Holm trên 12 phép thử, p hiệu chỉnh của tương quan có dấu xấp xỉ 0,045; tuy vậy độ lớn hiệu ứng rất nhỏ.
+  - Trễ 2 kỳ: r có dấu −0,0136 (p≈0,217); tương quan độ lớn +0,0149 (p≈0,205).
+  - Trễ 3 kỳ: r có dấu +0,0126 (p≈0,278); tương quan độ lớn −0,0257 (p≈0,021), nhưng Holm p≈0,189.
+  - Trễ 4 kỳ: r có dấu −0,0057 (p≈0,603); tương quan độ lớn +0,0121 (p≈0,280).
+  - Trễ 5 kỳ: r có dấu −0,0031 (p≈0,793); tương quan độ lớn −0,0151 (p≈0,182).
+- Kiểm tra giai đoạn 2023–08/12/2026 (1.422 chuyển động): tương quan cùng kỳ giữa hai tâm vẫn khoảng +0,854; tương quan trễ 1 kỳ chỉ khoảng +0,044. Phân rã thành chuyển động chung (v1+v2)/2 và chuyển động vi sai (v1−v2)/2 cho thấy tự tương quan lag 1 của chuyển động chung gần 0,009, còn chuyển động vi sai khoảng −0,524. Tín hiệu vi sai mạnh có khả năng chịu ảnh hưởng đáng kể từ quy tắc ghép nhãn tối thiểu khoảng cách, nên không diễn giải như quan hệ động lực học tự nhiên.
+- Diễn giải: hai tâm có chuyển động đồng thời rất mạnh, nhưng đây có thể là hệ quả của cấu trúc dữ liệu chung, thuật toán phân cụm và ghép nhãn; không chứng minh tâm này dẫn dắt tâm kia. Các tương quan trễ đều gần 0; dấu hiệu lag 1 có ý nghĩa thống kê nhưng hiệu ứng r≈0,035 là rất nhỏ và không phải lợi ích dự báo.
+- Quyết định mô hình: không thêm tương tác tâm, không thay đổi trọng số, số lượng ứng viên hoặc danh sách dự đoán. Không coi chuyển động đồng thời là tín hiệu độc lập.
+- Mã tái lập: `research/cluster-center-cross-coupling.js`; chạy `node research/cluster-center-cross-coupling.js path/to/xsmb-2-digits.csv 2000`.
+- Hạn chế: circular-shift là đối chứng chẩn đoán, không loại trừ mọi cấu trúc thời gian; dữ liệu nghiên cứu là hồi cứu; các phép thử vẫn mang tính khám phá. Cần kiểm định tiến cứu nếu sau này muốn dùng vận tốc tâm trong dự báo.
