@@ -667,3 +667,14 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Đây là preregistration, chưa phải kết quả tiến cứu. Dữ liệu đã có chỉ đến 08/12/2026 nên chưa có outcome tương lai để kiểm định. Không sử dụng lại các kỳ lịch sử đã xem làm xác nhận độc lập.
 - Quyết định mô hình: không thay đổi thuật toán dự đoán, trọng số, số lượng ứng viên hoặc danh sách số. Ngay cả khi kiểm định đạt, cần đánh giá shadow-mode riêng trước khi tích hợp.
 - Tài liệu giao thức: `research/cluster-dispersion-plus4-preregistered.md`.
+
+
+## 2026-12-09 — Mô phỏng null IID cho tín hiệu co/giãn tại +4
+
+- Mục tiêu: kiểm tra xem quy trình tự tạo hai cụm, sắp theo độ rộng, đo co/giãn và kiểm tra tái xuất hiện ở +4 có tự sinh ra chênh lệch dương lớn chỉ do cơ chế phân cụm hay không.
+- Mô phỏng 500 chuỗi độc lập; mỗi chuỗi có 1.427 kỳ, mỗi kỳ gồm 26 số sinh độc lập đều trên 00–99. Mỗi chuỗi có 1.422 kỳ neo đủ outcome +4. Dùng đúng thuật toán chia hai đoạn liên tiếp tối thiểu SSE trên vòng 00–99, sắp hẹp/rộng, ngưỡng khóa Δwidth co ≤ −1,0758 và giãn ≥ +1,1337, loại trung tính, khử trùng lặp số trong từng cụm/kỳ, outcome một số xuất hiện ít nhất một lần trong 26 số của kỳ t+4. Tính chênh lệch hit-rate giãn − co riêng từng số rồi trung bình đều, chỉ giữ số có tối thiểu 10 quan sát ở mỗi trạng thái.
+- So với mức lịch sử đã quan sát +1,73 điểm phần trăm tại +4: chỉ 1/500 mô phỏng đạt hoặc vượt; Monte Carlo một phía có hiệu chỉnh +1 là (1+1)/(500+1)=0,00399.
+- Phân bố null: trung bình +0,0516 điểm %, độ lệch chuẩn 0,6175 điểm %; phân vị 2,5/50/97,5 lần lượt −1,1227 / +0,0286 / +1,2042 điểm %. Có đủ 100 số đạt điều kiện tối thiểu trong mỗi lần mô phỏng.
+- Diễn giải giới hạn: dưới null IID đều, mức +1,73 điểm % khá hiếm; điều này cho thấy hiệu ứng không dễ xuất hiện chỉ từ thuật toán phân cụm trên các số đều ngẫu nhiên. Tuy nhiên đây **không phải p-value xác nhận cho dữ liệu xổ số**: null không giữ phân bố tần suất riêng của 100 số, không giữ phụ thuộc thời gian/cấu trúc thực tế; hơn nữa +4 được chọn sau khi quét 15 phép so sánh khám phá nên có selection bias chưa được hiệu chỉnh trong mô phỏng này. Không dùng kết quả để tích hợp mô hình.
+- Quyết định: giữ nguyên preregistration tiến cứu đã khóa; không thay đổi dự đoán, trọng số, số lượng ứng viên hay danh sách số. Bước kiểm tra null tiếp theo có giá trị hơn là mô phỏng bảo toàn tần suất biên của từng số và/hoặc block-resampling chuỗi thực, sau đó vẫn chờ xác nhận tiến cứu.
+- Mã tái lập: `research/cluster-dispersion-iid-null.py`; chạy `python research/cluster-dispersion-iid-null.py 500 1427 404000`; yêu cầu NumPy và Numba. Seed bắt đầu 404000.
