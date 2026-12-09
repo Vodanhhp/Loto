@@ -638,3 +638,17 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Quyết định mô hình: **không tích hợp độ rộng cụm, trạng thái co/giãn hoặc vị trí tâm vào mô hình dự đoán; không thay đổi trọng số, số lượng ứng viên hay danh sách số**.
 - Mã tái lập: `research/cluster-dispersion-recurrence.js`; chạy `node research/cluster-dispersion-recurrence.js path/to/xsmb-2-digits.csv 1000`. Script xuất thống kê huấn luyện/holdout và moving-block bootstrap.
 - Giới hạn: nghiên cứu chỉ đánh giá hit ở kỳ kế tiếp; chưa kiểm tra chân trời +2 đến +5 và chưa so sánh đầy đủ với baseline dự đoán top-k theo rolling-origin. Không diễn giải kết quả mô tả là xác suất trúng đã hiệu chuẩn.
+
+
+## 2026-12-09 — Mở rộng độ phân tán cụm tới chân trời +1…+5
+
+- Giữ nguyên dữ liệu, thuật toán hai cụm, ngưỡng huấn luyện trước 2023 và holdout 2023–08/12/2026 của thí nghiệm độ phân tán.
+- Outcome được đo tại từng chân trời +1, +2, +3, +4, +5. Chỉ số so sánh là chênh lệch tỷ lệ xuất hiện của nhóm cao trừ nhóm thấp, tính riêng từng số rồi lấy trung bình đều theo số; yêu cầu mỗi số có ít nhất 10 quan sát ở cả hai nhóm.
+- Dùng moving-block bootstrap theo ngày, block 30 ngày, 1.000 lần. Các khoảng dưới đây là CI 95% riêng lẻ, chưa hiệu chỉnh đồng thời cho 15 so sánh (3 đặc trưng × 5 chân trời):
+  - Độ rộng rộng − hẹp: +1: +1,03 điểm % [−0,26; +2,39]; +2: −0,68 [−1,70; +0,41]; +3: +0,20 [−0,89; +1,25]; +4: +0,04 [−1,10; +1,25]; +5: +0,05 [−1,05; +1,06].
+  - Độ rộng giãn − co: +1: +0,51 điểm % [−0,63; +1,64]; +2: −0,02 [−1,31; +1,33]; +3: +0,60 [−0,41; +1,54]; +4: +1,73 [+0,67; +2,86]; +5: −0,13 [−1,32; +0,99].
+  - Vùng ngoài − gần tâm: +1: +0,10 điểm % [−0,83; +0,95]; +2: −0,06 [−0,83; +0,63]; +3: +0,20 [−0,61; +1,03]; +4: −0,05 [−1,07; +0,98]; +5: +0,05 [−0,91; +1,04].
+- Điểm cần theo dõi: duy nhất phép đo giãn − co ở chân trời +4 có CI 95% riêng lẻ không chứa 0. Tuy nhiên đây là một trong 15 so sánh khám phá, nên không được xem là phát hiện xác nhận. Kiểm tra riêng +4 theo năm cho chênh lệch: 2023 +3,25 điểm %, 2024 −0,23, 2025 +1,62, 2026 +2,34; gộp 2023–2024 +1,68 và 2025–2026 +1,82 điểm %. Dấu dương ở nhiều giai đoạn là gợi ý, nhưng 2024 đổi dấu và việc chọn chân trời +4 sau khi quét nhiều phép thử vẫn tạo nguy cơ chọn lọc kết quả.
+- Kiểm tra độ nhạy riêng cho +4, moving-block bootstrap 5.000 lần: CI 95% với block 30 ngày [+0,61; +2,83] điểm %; block 60 ngày [+0,69; +2,75]; block 90 ngày [+0,79; +2,67]. Các khoảng này vẫn là khoảng riêng lẻ sau khi đã khám phá nhiều chân trời, không thay thế kiểm định xác nhận đã định trước.
+- Kết luận thận trọng: có một giả thuyết đáng theo dõi rằng cụm đang giãn có thể liên hệ với việc số xuất hiện lại sau 4 kỳ; chưa đủ điều kiện đưa vào mô hình. Cần khóa trước giả thuyết duy nhất “giãn so với co tại +4”, kiểm tra trên dữ liệu tương lai chưa xem, dùng baseline tần suất từng số và đánh giá cả lợi ích top-k/coverage. Không thay đổi trọng số, số lượng ứng viên hoặc danh sách dự đoán.
+- Mã tái lập nhiều chân trời: `research/cluster-dispersion-horizons.js`; chạy `node research/cluster-dispersion-horizons.js path/to/xsmb-2-digits.csv 1000`. Mã báo CI riêng lẻ và cảnh báo rõ 15 so sánh chưa được điều chỉnh family-wise.
