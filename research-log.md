@@ -614,3 +614,27 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Trạng thái: mới lưu thiết kế và mã tính thống kê mô tả; chưa chạy được kiểm định thống kê trên dữ liệu đầy đủ trong phiên này. Vì vậy **không công bố hiệu ứng, p-value hoặc kết luận dự báo** ở thời điểm hiện tại.
 - Bước tiếp theo bắt buộc: chạy script trên đúng bản CSV đã khóa; sau đó kiểm định bằng bootstrap/block permutation theo ngày (không xáo trộn từng quan sát độc lập), so sánh baseline tần suất từng số và tỷ lệ nền, hiệu chỉnh đa kiểm định cho các chân trời +1 đến +5. Chỉ cân nhắc tích hợp nếu hiệu ứng có độ lớn thực tiễn và tái lập trên holdout/tiến cứu.
 - Quyết định mô hình hiện tại: không thay đổi trọng số, số lượng ứng viên hoặc danh sách dự đoán.
+
+## 2026-12-09 — Kết quả kiểm tra độ phân tán cụm và tái xuất hiện ở kỳ kế tiếp
+
+- Dữ liệu: CSV công khai `khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv`, blob SHA `6748aab81aa4ce41a4854cf308ee37e2197659cc`; 7.638 kỳ, 01/10/2005–08/12/2026; 26 vị trí G1–G7, bỏ giải Đặc biệt.
+- Mỗi kỳ fit hai đoạn liên tiếp trên vòng 00–99 bằng tối thiểu SSE. Hai cụm được sắp theo độ rộng tăng dần trong từng kỳ (hẹp/rộng), không gán danh tính xuyên thời gian. Độ rộng là RMS khoảng cách tròn tới tâm; thay đổi độ rộng so với kỳ trước; vị trí ngoài/ trong dựa trên khoảng cách tới tâm chia bán kính lớn nhất của cụm.
+- Outcome: số thuộc cụm ở kỳ t có xuất hiện ít nhất một lần trong 26 số G1–G7 của kỳ t+1 hay không. Một số chỉ tính một lần trong mỗi cụm/kỳ.
+- Chia thời gian: học ngưỡng phân vị 25/75 trên dữ liệu trước 2023; giữ nguyên ngưỡng khi kiểm tra từ 01/01/2023. Ngưỡng độ rộng: Q25=11,3032; Q75=13,3602. Ngưỡng thay đổi độ rộng: Q25=−1,0758; Q75=+1,1337.
+- Tập huấn luyện có 143.461 quan sát số-cụm; holdout có 32.719 quan sát trên 1.422 kỳ.
+- Tỷ lệ xuất hiện lại mô tả trên tập huấn luyện:
+  - Độ rộng hẹp/trung bình/rộng: 23,40% / 23,29% / 22,95%.
+  - Co lại/ổn định/giãn ra: 23,21% / 23,18% / 23,36%.
+  - Gần tâm/vùng ngoài: 23,31% / 23,15%.
+- Tỷ lệ xuất hiện lại mô tả trên holdout 2023–08/12/2026:
+  - Độ rộng hẹp/trung bình/rộng: 22,40% / 22,79% / 23,32%.
+  - Co lại/ổn định/giãn ra: 22,89% / 22,47% / 23,47%.
+  - Gần tâm/vùng ngoài: 22,76% / 22,89%.
+- Để giảm ảnh hưởng tần suất nền khác nhau giữa các số, tính chênh lệch tỷ lệ hit rộng trừ hẹp, giãn trừ co, ngoài trừ trong riêng từng số rồi lấy trung bình đều 100 số. Holdout:
+  - Rộng − hẹp: +1,02 điểm phần trăm; moving-block bootstrap 30 ngày, 1.000 lần, CI 95% [−0,31; +2,47] điểm %.
+  - Giãn − co: +0,49 điểm phần trăm; CI 95% [−0,73; +1,56] điểm %.
+  - Ngoài − trong: +0,13 điểm phần trăm; CI 95% [−0,72; +1,00] điểm %.
+- Diễn giải: holdout có xu hướng mô tả rằng cụm rộng/giãn có hit-rate cao hơn, nhưng sau điều chỉnh đều theo từng số, cả ba khoảng tin cậy đều chứa 0. Không có bằng chứng đủ chắc chắn rằng độ rộng, co/giãn hoặc vị trí gần tâm/ngoài cải thiện khả năng dự báo. Các quan sát cùng ngày và theo thời gian có phụ thuộc; moving-block bootstrap là ước lượng bất định chẩn đoán, không phải xác nhận độc lập cuối cùng.
+- Quyết định mô hình: **không tích hợp độ rộng cụm, trạng thái co/giãn hoặc vị trí tâm vào mô hình dự đoán; không thay đổi trọng số, số lượng ứng viên hay danh sách số**.
+- Mã tái lập: `research/cluster-dispersion-recurrence.js`; chạy `node research/cluster-dispersion-recurrence.js path/to/xsmb-2-digits.csv 1000`. Script xuất thống kê huấn luyện/holdout và moving-block bootstrap.
+- Giới hạn: nghiên cứu chỉ đánh giá hit ở kỳ kế tiếp; chưa kiểm tra chân trời +2 đến +5 và chưa so sánh đầy đủ với baseline dự đoán top-k theo rolling-origin. Không diễn giải kết quả mô tả là xác suất trúng đã hiệu chuẩn.
