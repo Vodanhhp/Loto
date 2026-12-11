@@ -715,3 +715,13 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Giữ nguyên thuật toán dự đoán tổng hợp, trọng số, số lượng ứng viên và snapshot theo ngày; bảng xác suất nền vẫn là chỉ báo tham khảo độc lập, không tác động thứ hạng mô hình chính.
 - Phương pháp xác suất, cửa sổ dữ liệu và giới hạn diễn giải giữ nguyên theo `research/daily-probability-baseline.md`. Không có nghiên cứu mới nào được tích hợp vào mô hình chính trong thay đổi giao diện này.
 - Commit giao diện: `c6ff2d8b7f6bdc983eaf623f37707a51e37e82ce`.
+
+
+## 2026-12-11 — Kiểm định ba cửa sổ xác suất và tinh gọn giao diện
+
+- Rolling-origin backtest trên 1.424 kỳ 2023-01-01 đến 2026-12-10; nguồn CSV có 7.640 kỳ 2005-10-01 → 2026-12-10. Mỗi dự báo chỉ dùng dữ liệu trước kỳ đó; 27 kết quả/kỳ, mỗi số tối đa một hit/kỳ.
+- Brier/log loss (thấp tốt): 30 kỳ 0.182811/0.552877; 365 kỳ 0.181760/0.549891; toàn bộ 0.181380/0.548837; global 0.181341/0.548730.
+- Top-10 coverage: 30 kỳ 24.38%; 365 kỳ 23.79%; toàn bộ 23.31%; global 23.19%.
+- Moving-block bootstrap 30 kỳ, 5.000 lần: 30 kỳ cải thiện top-10 coverage +1.19 điểm % [0.13,2.22] nhưng Brier/log loss kém hơn global; 365 kỳ và toàn bộ không cho thấy cải thiện top-10 chắc chắn và đều kém hơn global ở Brier/log loss.
+- Quyết định: giữ nguyên ba cửa sổ, không thay prior 30, không hiệu chỉnh theo holdout, không đưa vào mô hình tổng hợp. Nhấn mạnh 30 kỳ có thể hữu ích cho xếp hạng top-10 nhưng xác suất hiển thị chưa được hiệu chuẩn.
+- Tinh gọn mục Dự đoán: bỏ đoạn giải thích dài, rút ngắn nhãn bộ lọc và tiêu đề cột; chỉ giữ khoảng dữ liệu, bảng và một lưu ý ngắn. Chi tiết học thuật giữ trong hồ sơ nghiên cứu, không đưa lên giao diện người xem.
