@@ -1,7 +1,7 @@
 # Đặc tả mục ước tính xác suất nền theo ngày
 
 **Ngày:** 11/12/2026  
-**Trạng thái:** Đã hiển thị trên giao diện; nghiên cứu baseline, chưa phải mô hình xác suất được xác nhận.
+**Trạng thái:** Được đưa vào trang Dự đoán chính theo phương án 1; bảng tham khảo độc lập, chưa phải mô hình xác suất được hiệu chuẩn/xác nhận.
 
 ## Mục tiêu
 
@@ -42,4 +42,4 @@ Sắp xếp giảm dần theo p_j; nếu bằng nhau, ưu tiên hit count cao h�
 
 ## Quyết định
 
-Đã thêm bảng “Ước tính xác suất xuất hiện kỳ kế tiếp” vào trang Dự đoán thử nghiệm. Đây là bảng tham khảo riêng, không ảnh hưởng mô hình dự đoán tổng hợp. Chưa công bố đây là lợi thế dự báo và chưa thay đổi mô hình chính.
+Đã đưa bảng “Top 10 xác suất nền tham khảo cho kỳ kế tiếp” vào trang Dự đoán chính (menu hiển thị “Dự đoán”). Bảng tham khảo độc lập; không ảnh hưởng mô hình dự đoán tổng hợp, không ghi đè snapshot và không thay đổi trọng số/ứng viên. Chưa công bố đây là lợi thế dự báo hay xác suất đã hiệu chuẩn.
