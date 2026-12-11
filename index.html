@@ -414,6 +414,11 @@ tbody tr:hover{background:#f7faf9}
 #about .about-card .about-contact a{color:#176b5c!important}
 #about .about-close{background:#e5f1eb!important;color:#176b5c!important}
 
+/* Daily probability baseline */
+#prediction .probability-forecast-card .probability-value{font-weight:800;color:#176b5c;font-variant-numeric:tabular-nums;white-space:nowrap}
+#prediction .probability-forecast-card .probability-track{height:7px;min-width:72px;background:#e8efec;border-radius:99px;overflow:hidden}
+#prediction .probability-forecast-card .probability-fill{height:100%;background:linear-gradient(90deg,#91d4b6,#176b5c);border-radius:99px}
+#prediction .probability-forecast-card td{vertical-align:middle}
 /* Prediction numbers: compact rounded-square tiles */
 #prediction .prediction-number-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
 #prediction .prediction-number-card{min-width:0;aspect-ratio:1/1;display:grid;place-items:center;padding:3px;border:1px solid #dce5e1;border-radius:11px;background:#f4f7f6;box-shadow:0 2px 5px rgba(25,65,52,.035);transition:transform .18s ease}
@@ -540,6 +545,12 @@ tbody tr:hover{background:#f7faf9}
     <li>Những nghiên cứu không cho thấy lợi thế của dịch chuyển tâm, ngoại suy tâm hoặc các chỉ báo khác vẫn được lưu làm bằng chứng âm; không được bỏ qua khi tổng hợp.</li>
    </ul>
    <div class="notice" style="margin:14px 0 0"><span>!</span><div><b>Kỷ luật bắt buộc:</b> không đổi trọng số, không thêm/bớt số và không diễn giải điểm/màu thành xác suất trúng chỉ vì một kết quả đơn lẻ. Điểm hiện tại là thứ hạng tương đối, không phải xác suất đã hiệu chuẩn; xổ số vẫn có tính ngẫu nhiên.</div></div>
+  </div>
+  <div class="card probability-forecast-card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Ước tính xác suất xuất hiện kỳ kế tiếp</h2><p id="probabilityForecastMeta">Đang tính từ 365 kỳ XSMB gần nhất…</p></div><span class="tag">BASELINE BAYES · 365 KỲ</span></div>
+   <div class="notice live" style="margin-bottom:12px"><span>ⓘ</span><div><b>Cách đọc:</b> đây là xác suất nền ước tính riêng cho từng số, dùng tần suất xuất hiện ít nhất một lần trong 27 kết quả mỗi kỳ và làm co về mức trung bình chung để hạn chế số liệu cực đoan. Đây chưa phải xác suất đã được chứng minh có lợi thế dự báo; không thay thế điểm xếp hạng của mô hình tổng hợp phía trên.</div></div>
+   <div class="tablewrap"><table><thead><tr><th>Hạng</th><th>Số</th><th>Xác suất nền ước tính</th><th>Số kỳ có xuất hiện</th><th>Tỷ lệ quan sát</th></tr></thead><tbody id="probabilityForecastRows"><tr><td colspan="5" class="empty">Đang tính toán…</td></tr></tbody></table></div>
+   <p class="muted" id="probabilityForecastNote" style="font-size:11px;margin:10px 0 0">Mỗi kỳ chỉ tính một lần cho mỗi số, dù số đó xuất hiện nhiều vị trí.</p>
   </div>
   <div id="predictionNumbers" class="prediction-number-grid" aria-label="Các con số"></div>
  </section>
@@ -1042,6 +1053,32 @@ function renderVirtualCenter(){
  $('virtualGrid').innerHTML=cells.join('');
 }
 
+function renderProbabilityForecast(){
+ const body=$('probabilityForecastRows'),meta=$('probabilityForecastMeta'),note=$('probabilityForecastNote');
+ if(!body||!draws.length)return;
+ const windowSize=Math.min(365,draws.length),sample=draws.slice(0,windowSize);
+ const hitCounts=Array(100).fill(0);
+ sample.forEach(draw=>{
+  const seen=new Set(nums(draw).map(v=>Number(v)).filter(v=>Number.isInteger(v)&&v>=0&&v<100));
+  seen.forEach(v=>hitCounts[v]++);
+ });
+ const totalHits=hitCounts.reduce((a,b)=>a+b,0);
+ const pooledRate=windowSize?totalHits/(windowSize*100):0;
+ const priorStrength=30;
+ const rows=hitCounts.map((hits,v)=>{
+  const probability=(hits+priorStrength*pooledRate)/(windowSize+priorStrength);
+  return {v,hits,observed:windowSize?hits/windowSize:0,probability};
+ }).sort((a,b)=>b.probability-a.probability||b.hits-a.hits||a.v-b.v);
+ const top=rows.slice(0,10);
+ const latest=draws[0]?.date||'—',oldest=sample[sample.length-1]?.date||'—';
+ meta.textContent='Dữ liệu '+oldest+' → '+latest+' · '+windowSize+' kỳ hoàn tất · tính cả 27 kết quả/kỳ';
+ body.innerHTML=top.map((x,i)=>{
+  const p=x.probability*100,observed=x.observed*100;
+  return '<tr><td>'+(i+1)+'</td><td><b>'+String(x.v).padStart(2,'0')+'</b></td><td><div class="probability-value">'+p.toFixed(2)+'%</div><div class="probability-track"><div class="probability-fill" style="width:'+Math.max(0,Math.min(100,p))+'%"></div></div></td><td>'+x.hits.toLocaleString('vi-VN')+'/'+windowSize+'</td><td>'+observed.toFixed(1)+'%</td></tr>';
+ }).join('');
+ note.textContent='Mức nền chung của cửa sổ: '+(pooledRate*100).toFixed(2)+'% mỗi số/kỳ. Ước tính dùng prior co rút tương đương 30 kỳ; thứ hạng có thể đổi khi dữ liệu mới cập nhật. Chênh lệch nhỏ giữa các số không nên xem là lợi thế chắc chắn.';
+}
+
 async function renderPrediction(){
  if(!draws.length||!$('predictionNumbers'))return;
  const dateParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -1438,7 +1475,7 @@ async function ensurePageRendered(page){
   }catch(e){$('convergenceBuildTitle').textContent='Chưa thể hoàn tất phân tích';$('convergenceBuildMessage').textContent=e.message;box.className='notice';throw e}
  }
  else if(page==='virtual')renderVirtualCenter();
- else if(page==='prediction'){await ensureTwoClusterHistory();renderPrediction()}
+ else if(page==='prediction'){await ensureTwoClusterHistory();renderPrediction();renderProbabilityForecast()}
  else if(page==='heatmap')renderHeatmap();
  else if(page==='motion')renderMotion();
  else if(page==='single-number'){$('singleMessage').textContent='Nhập số từ 00 đến 99 để bắt đầu thống kê.'}
