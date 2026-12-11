@@ -678,3 +678,13 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Diễn giải giới hạn: dưới null IID đều, mức +1,73 điểm % khá hiếm; điều này cho thấy hiệu ứng không dễ xuất hiện chỉ từ thuật toán phân cụm trên các số đều ngẫu nhiên. Tuy nhiên đây **không phải p-value xác nhận cho dữ liệu xổ số**: null không giữ phân bố tần suất riêng của 100 số, không giữ phụ thuộc thời gian/cấu trúc thực tế; hơn nữa +4 được chọn sau khi quét 15 phép so sánh khám phá nên có selection bias chưa được hiệu chỉnh trong mô phỏng này. Không dùng kết quả để tích hợp mô hình.
 - Quyết định: giữ nguyên preregistration tiến cứu đã khóa; không thay đổi dự đoán, trọng số, số lượng ứng viên hay danh sách số. Bước kiểm tra null tiếp theo có giá trị hơn là mô phỏng bảo toàn tần suất biên của từng số và/hoặc block-resampling chuỗi thực, sau đó vẫn chờ xác nhận tiến cứu.
 - Mã tái lập: `research/cluster-dispersion-iid-null.py`; chạy `python research/cluster-dispersion-iid-null.py 500 1427 404000`; yêu cầu NumPy và Numba. Seed bắt đầu 404000.
+
+
+## 2026-12-11 — Thêm bảng ước tính xác suất nền theo ngày
+
+- Bổ sung riêng trên trang “Dự đoán thử nghiệm” bảng top 10 số có xác suất nền ước tính cao nhất cho kỳ tiếp theo.
+- Định nghĩa hit: một số xuất hiện ít nhất một lần trong 27 kết quả hai số cuối của kỳ (Đặc biệt + G1–G7); mỗi số chỉ được tính một lần trong mỗi kỳ.
+- Cửa sổ tối đa 365 kỳ hoàn tất gần nhất. Dùng tỷ lệ hit gộp của 100 số làm prior, co rút với strength cố định 30 kỳ: p_j = (h_j + 30 × p_pool)/(n + 30). Bảng hiển thị xác suất ước tính, số kỳ hit và tỷ lệ quan sát.
+- Đây là baseline Bayes co rút theo tần suất gần đây, **chưa được hiệu chuẩn/kiểm định rolling-origin**, không chứng minh số đứng đầu có lợi thế dự báo. Giao diện ghi rõ giới hạn và tách biệt khỏi điểm mô hình tổng hợp.
+- Quyết định: không thay đổi thuật toán, trọng số, số lượng ứng viên, snapshot dự đoán hiện tại hoặc các nghiên cứu chưa xác nhận. Tín hiệu cụm giãn/co tại +4 tiếp tục ở chế độ nghiên cứu, không được đưa vào xác suất.
+- Đặc tả và kế hoạch kiểm định: `research/daily-probability-baseline.md`. Cần thực hiện rolling-origin backtest, Brier score, log loss, reliability bins và block bootstrap trước khi nâng cấp thành xác suất dự báo chính thức.
