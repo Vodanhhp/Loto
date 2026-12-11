@@ -698,3 +698,12 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Tách biệt hoàn toàn với mô hình dự đoán tổng hợp: không thay đổi trọng số, số lượng ứng viên, snapshot hằng ngày hoặc quy tắc hiện hành; không đưa nghiên cứu co/giãn cụm +4 chưa xác nhận vào bảng.
 - Kiểm tra mã hiện hữu: hàm `renderProbabilityForecast()` chạy khi mở trang Dự đoán và tính từ `draws`; chỉ thay đổi nhãn điều hướng/tiêu đề và cập nhật tài liệu, không sửa thuật toán.
 - Kiểm định rolling-origin, Brier, log loss và calibration vẫn là điều kiện cần trước khi tuyên bố xác suất có lợi thế.
+
+
+## 2026-12-11 — Mở rộng xác suất nền sang toàn bộ lịch sử và ba cửa sổ
+
+- Theo yêu cầu người dùng, bảng xác suất nền có ba cửa sổ lựa chọn: toàn bộ lịch sử đang tải trong hệ thống, 365 kỳ gần nhất và 30 kỳ gần nhất. Mặc định mở ở toàn bộ lịch sử.
+- Không cố định số kỳ là 7.326 nếu số bản ghi thực tế khác; giao diện lấy đúng `draws.length`, hiển thị số kỳ thực tế cùng ngày đầu/cuối của cửa sổ. Điều này tránh tuyên bố sai khi nguồn dữ liệu được cập nhật hoặc có bản ghi thiếu.
+- Outcome giữ nguyên: với từng số 00–99, hit=1 nếu xuất hiện ít nhất một lần trong 27 kết quả hai chữ số cuối của kỳ (Đặc biệt + G1–G7); trùng lặp trong một kỳ chỉ tính một lần.
+- Công thức giữ nguyên ở cả ba cửa sổ: `p_j=(h_j+30×p_pool)/(n+30)`, với `p_pool` là tỷ lệ hit gộp trên 100 số-kỳ. Hiển thị Top 10, xác suất Bayes làm trơn, hit-count và tỷ lệ quan sát thô.
+- Đây là ba góc nhìn lịch sử, không phải ba mô hình đã được xác nhận dự báo. Không thay đổi mô hình dự đoán tổng hợp, trọng số, số lượng ứng viên, snapshot hay các nghiên cứu thử nghiệm.
