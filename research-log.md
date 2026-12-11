@@ -688,3 +688,13 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Đây là baseline Bayes co rút theo tần suất gần đây, **chưa được hiệu chuẩn/kiểm định rolling-origin**, không chứng minh số đứng đầu có lợi thế dự báo. Giao diện ghi rõ giới hạn và tách biệt khỏi điểm mô hình tổng hợp.
 - Quyết định: không thay đổi thuật toán, trọng số, số lượng ứng viên, snapshot dự đoán hiện tại hoặc các nghiên cứu chưa xác nhận. Tín hiệu cụm giãn/co tại +4 tiếp tục ở chế độ nghiên cứu, không được đưa vào xác suất.
 - Đặc tả và kế hoạch kiểm định: `research/daily-probability-baseline.md`. Cần thực hiện rolling-origin backtest, Brier score, log loss, reliability bins và block bootstrap trước khi nâng cấp thành xác suất dự báo chính thức.
+
+
+## 2026-12-11 — Đưa bảng xác suất nền vào trang Dự đoán chính (phương án 1)
+
+- Theo xác nhận của người dùng, đổi nhãn menu từ “Dự đoán thử nghiệm” thành “Dự đoán”; bảng xác suất được đặt tên rõ là “Top 10 xác suất nền tham khảo cho kỳ kế tiếp”.
+- Giữ nguyên công thức baseline Bayes co rút: cửa sổ tối đa 365 kỳ hoàn tất, outcome một số xuất hiện ít nhất một lần trong 27 kết quả/kỳ, prior strength 30 kỳ.
+- Bảng chỉ xếp hạng Top 10 và hiển thị xác suất nền ước tính, số kỳ có xuất hiện, tỷ lệ quan sát. Vẫn ghi rõ chưa phải xác suất đã hiệu chuẩn/được chứng minh có lợi thế dự báo.
+- Tách biệt hoàn toàn với mô hình dự đoán tổng hợp: không thay đổi trọng số, số lượng ứng viên, snapshot hằng ngày hoặc quy tắc hiện hành; không đưa nghiên cứu co/giãn cụm +4 chưa xác nhận vào bảng.
+- Kiểm tra mã hiện hữu: hàm `renderProbabilityForecast()` chạy khi mở trang Dự đoán và tính từ `draws`; chỉ thay đổi nhãn điều hướng/tiêu đề và cập nhật tài liệu, không sửa thuật toán.
+- Kiểm định rolling-origin, Brier, log loss và calibration vẫn là điều kiện cần trước khi tuyên bố xác suất có lợi thế.
