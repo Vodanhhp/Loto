@@ -707,3 +707,11 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Outcome giữ nguyên: với từng số 00–99, hit=1 nếu xuất hiện ít nhất một lần trong 27 kết quả hai chữ số cuối của kỳ (Đặc biệt + G1–G7); trùng lặp trong một kỳ chỉ tính một lần.
 - Công thức giữ nguyên ở cả ba cửa sổ: `p_j=(h_j+30×p_pool)/(n+30)`, với `p_pool` là tỷ lệ hit gộp trên 100 số-kỳ. Hiển thị Top 10, xác suất Bayes làm trơn, hit-count và tỷ lệ quan sát thô.
 - Đây là ba góc nhìn lịch sử, không phải ba mô hình đã được xác nhận dự báo. Không thay đổi mô hình dự đoán tổng hợp, trọng số, số lượng ứng viên, snapshot hay các nghiên cứu thử nghiệm.
+
+
+## 2026-12-11 — Đưa bảng xác suất nền lên trang Dự đoán chính thức
+- Đưa khối “Top 10 xác suất nền tham khảo cho kỳ kế tiếp” lên đầu trang Dự đoán để người dùng nhìn thấy ngay khi mở mục này.
+- Đổi nhãn tiêu đề trang từ “Dự đoán thử nghiệm” thành “Dự đoán” ở tiêu đề trang và sự kiện page_view.
+- Giữ nguyên thuật toán dự đoán tổng hợp, trọng số, số lượng ứng viên và snapshot theo ngày; bảng xác suất nền vẫn là chỉ báo tham khảo độc lập, không tác động thứ hạng mô hình chính.
+- Phương pháp xác suất, cửa sổ dữ liệu và giới hạn diễn giải giữ nguyên theo `research/daily-probability-baseline.md`. Không có nghiên cứu mới nào được tích hợp vào mô hình chính trong thay đổi giao diện này.
+- Commit giao diện: `c6ff2d8b7f6bdc983eaf623f37707a51e37e82ce`.
