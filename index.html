@@ -511,14 +511,14 @@ tbody tr:hover{background:#f7faf9}
  <section class="page" id="prediction">
   <div class="card probability-forecast-card" style="margin-bottom:16px">
    <div class="sectionhead"><div><h2>Top 10 xác suất nền tham khảo cho kỳ kế tiếp</h2><p id="probabilityForecastMeta">Đang tính từ toàn bộ lịch sử XSMB…</p></div><span class="tag">BASELINE BAYES · 3 KHUNG</span></div>
-   <div class="notice live" style="margin-bottom:12px"><span>ⓘ</span><div><b>Cách đọc:</b> xác suất nền ước tính cho từng số, tính theo số kỳ có xuất hiện ít nhất một lần trong 27 kết quả/kỳ. Mỗi kỳ chỉ tính một lần cho mỗi số. Đây là thống kê lịch sử có làm trơn Bayes, chưa phải xác suất đã được chứng minh có lợi thế dự báo và không thay thế mô hình tổng hợp phía trên.</div></div>
+
    <div class="filters" role="group" aria-label="Chọn cửa sổ dữ liệu xác suất" style="margin:0 0 12px">
-    <button class="btn primary" type="button" data-prob-window="all" aria-pressed="true">Toàn bộ lịch sử</button>
-    <button class="btn" type="button" data-prob-window="365" aria-pressed="false">365 kỳ gần nhất</button>
-    <button class="btn" type="button" data-prob-window="30" aria-pressed="false">30 kỳ gần nhất</button>
+    <button class="btn primary" type="button" data-prob-window="all" aria-pressed="true">Toàn bộ</button>
+    <button class="btn" type="button" data-prob-window="365" aria-pressed="false">365 kỳ</button>
+    <button class="btn" type="button" data-prob-window="30" aria-pressed="false">30 kỳ</button>
    </div>
-   <div class="tablewrap"><table><thead><tr><th>Hạng</th><th>Số</th><th>Xác suất nền ước tính</th><th>Số kỳ có xuất hiện</th><th>Tỷ lệ quan sát</th></tr></thead><tbody id="probabilityForecastRows"><tr><td colspan="5" class="empty">Đang tính toán…</td></tr></tbody></table></div>
-   <p class="muted" id="probabilityForecastNote" style="font-size:11px;margin:10px 0 0">Đang tính toán từ toàn bộ dữ liệu có trong hệ thống.</p>
+   <div class="tablewrap"><table><thead><tr><th>Hạng</th><th>Số</th><th>Xác suất</th><th>Số kỳ xuất hiện</th><th>Tỷ lệ</tr></thead><tbody id="probabilityForecastRows"><tr><td colspan="5" class="empty">Đang tính toán…</td></tr></tbody></table></div>
+   <p class="muted" id="probabilityForecastNote" style="font-size:11px;margin:10px 0 0">Thống kê lịch sử, không bảo đảm kết quả kỳ tới.</p>
   </div>
   <div class="card" style="margin-bottom:16px">
    <div class="sectionhead"><div><h2>Mô hình dự đoán tổng hợp</h2><p>Phiên bản nền hiện tại · khóa bộ số theo ngày Việt Nam</p></div><span class="tag">BASELINE · CHƯA ĐỔI TRỌNG SỐ</span></div>
@@ -1080,7 +1080,7 @@ function renderProbabilityForecast(){
   const p=x.probability*100,observed=x.observed*100;
   return '<tr><td>'+(i+1)+'</td><td><b>'+String(x.v).padStart(2,'0')+'</b></td><td><div class="probability-value">'+p.toFixed(2)+'%</div><div class="probability-track"><div class="probability-fill" style="width:'+Math.max(0,Math.min(100,p))+'%"></div></div></td><td>'+x.hits.toLocaleString('vi-VN')+'/'+windowSize.toLocaleString('vi-VN')+'</td><td>'+observed.toFixed(1)+'%</td></tr>';
  }).join('');
- note.textContent='Mức nền chung: '+(pooledRate*100).toFixed(2)+'% mỗi số/kỳ. Xác suất hiển thị dùng prior co rút tương đương 30 kỳ; tỷ lệ quan sát là hit-count chia số kỳ. Có '+draws.length.toLocaleString('vi-VN')+' kỳ trong toàn bộ dữ liệu hiện tải. Đây là ước tính từ lịch sử, không bảo đảm xác suất kỳ tới.';
+ note.textContent='Thống kê '+draws.length.toLocaleString('vi-VN')+' kỳ · Không bảo đảm kết quả kỳ tới.';
  document.querySelectorAll('[data-prob-window]').forEach(button=>{
   const active=button.dataset.probWindow===probabilityWindow;
   button.classList.toggle('primary',active);button.setAttribute('aria-pressed',String(active));
