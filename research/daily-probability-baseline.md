@@ -43,3 +43,13 @@ Sắp xếp giảm dần theo p_j; nếu bằng nhau, ưu tiên hit count cao h�
 ## Quyết định
 
 Đã đưa bảng “Top 10 xác suất nền tham khảo cho kỳ kế tiếp” vào trang Dự đoán chính (menu hiển thị “Dự đoán”). Bảng tham khảo độc lập; không ảnh hưởng mô hình dự đoán tổng hợp, không ghi đè snapshot và không thay đổi trọng số/ứng viên. Chưa công bố đây là lợi thế dự báo hay xác suất đã hiệu chuẩn.
+
+
+## Mở rộng 3 cửa sổ dữ liệu (11/12/2026)
+
+Bảng trên trang Dự đoán có bộ chọn:
+- Toàn bộ lịch sử: dùng tất cả bản ghi trong `draws` tại thời điểm tải; không hard-code 7.326 vì số kỳ có thể tăng hoặc khác theo nguồn dữ liệu.
+- 365 kỳ gần nhất.
+- 30 kỳ gần nhất.
+
+Mặc định là toàn bộ lịch sử. Cả ba cửa sổ dùng chung định nghĩa hit và công thức Bayes co rút strength 30 kỳ đã nêu ở trên. Giao diện luôn ghi số kỳ thực tế và khoảng ngày. Tỷ lệ quan sát thô được hiển thị bên cạnh ước tính Bayes. Không được diễn giải ba cửa sổ như ba xác suất đã hiệu chuẩn hoặc khẳng định lợi thế dự báo; cần rolling-origin backtest trước khi nâng cấp.
