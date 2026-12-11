@@ -547,10 +547,15 @@ tbody tr:hover{background:#f7faf9}
    <div class="notice" style="margin:14px 0 0"><span>!</span><div><b>Kỷ luật bắt buộc:</b> không đổi trọng số, không thêm/bớt số và không diễn giải điểm/màu thành xác suất trúng chỉ vì một kết quả đơn lẻ. Điểm hiện tại là thứ hạng tương đối, không phải xác suất đã hiệu chuẩn; xổ số vẫn có tính ngẫu nhiên.</div></div>
   </div>
   <div class="card probability-forecast-card" style="margin-bottom:16px">
-   <div class="sectionhead"><div><h2>Top 10 xác suất nền tham khảo cho kỳ kế tiếp</h2><p id="probabilityForecastMeta">Đang tính từ 365 kỳ XSMB gần nhất…</p></div><span class="tag">BASELINE BAYES · 365 KỲ</span></div>
-   <div class="notice live" style="margin-bottom:12px"><span>ⓘ</span><div><b>Cách đọc:</b> đây là xác suất nền ước tính riêng cho từng số, dùng tần suất xuất hiện ít nhất một lần trong 27 kết quả mỗi kỳ và làm co về mức trung bình chung để hạn chế số liệu cực đoan. Đây chưa phải xác suất đã được chứng minh có lợi thế dự báo; không thay thế điểm xếp hạng của mô hình tổng hợp phía trên.</div></div>
+   <div class="sectionhead"><div><h2>Top 10 xác suất nền tham khảo cho kỳ kế tiếp</h2><p id="probabilityForecastMeta">Đang tính từ toàn bộ lịch sử XSMB…</p></div><span class="tag">BASELINE BAYES · 3 KHUNG</span></div>
+   <div class="notice live" style="margin-bottom:12px"><span>ⓘ</span><div><b>Cách đọc:</b> xác suất nền ước tính cho từng số, tính theo số kỳ có xuất hiện ít nhất một lần trong 27 kết quả/kỳ. Mỗi kỳ chỉ tính một lần cho mỗi số. Đây là thống kê lịch sử có làm trơn Bayes, chưa phải xác suất đã được chứng minh có lợi thế dự báo và không thay thế mô hình tổng hợp phía trên.</div></div>
+   <div class="filters" role="group" aria-label="Chọn cửa sổ dữ liệu xác suất" style="margin:0 0 12px">
+    <button class="btn primary" type="button" data-prob-window="all" aria-pressed="true">Toàn bộ lịch sử</button>
+    <button class="btn" type="button" data-prob-window="365" aria-pressed="false">365 kỳ gần nhất</button>
+    <button class="btn" type="button" data-prob-window="30" aria-pressed="false">30 kỳ gần nhất</button>
+   </div>
    <div class="tablewrap"><table><thead><tr><th>Hạng</th><th>Số</th><th>Xác suất nền ước tính</th><th>Số kỳ có xuất hiện</th><th>Tỷ lệ quan sát</th></tr></thead><tbody id="probabilityForecastRows"><tr><td colspan="5" class="empty">Đang tính toán…</td></tr></tbody></table></div>
-   <p class="muted" id="probabilityForecastNote" style="font-size:11px;margin:10px 0 0">Mỗi kỳ chỉ tính một lần cho mỗi số, dù số đó xuất hiện nhiều vị trí.</p>
+   <p class="muted" id="probabilityForecastNote" style="font-size:11px;margin:10px 0 0">Đang tính toán từ toàn bộ dữ liệu có trong hệ thống.</p>
   </div>
   <div id="predictionNumbers" class="prediction-number-grid" aria-label="Các con số"></div>
  </section>
@@ -1053,31 +1058,37 @@ function renderVirtualCenter(){
  $('virtualGrid').innerHTML=cells.join('');
 }
 
+let probabilityWindow='all';
 function renderProbabilityForecast(){
  const body=$('probabilityForecastRows'),meta=$('probabilityForecastMeta'),note=$('probabilityForecastNote');
  if(!body||!draws.length)return;
- const windowSize=Math.min(365,draws.length),sample=draws.slice(0,windowSize);
- const hitCounts=Array(100).fill(0);
+ const windowSize=probabilityWindow==='all'?draws.length:Math.min(Number(probabilityWindow),draws.length);
+ const sample=draws.slice(0,windowSize),hitCounts=Array(100).fill(0);
  sample.forEach(draw=>{
   const seen=new Set(nums(draw).map(v=>Number(v)).filter(v=>Number.isInteger(v)&&v>=0&&v<100));
   seen.forEach(v=>hitCounts[v]++);
  });
- const totalHits=hitCounts.reduce((a,b)=>a+b,0);
- const pooledRate=windowSize?totalHits/(windowSize*100):0;
- const priorStrength=30;
+ const totalHits=hitCounts.reduce((a,b)=>a+b,0),pooledRate=windowSize?totalHits/(windowSize*100):0,priorStrength=30;
  const rows=hitCounts.map((hits,v)=>{
   const probability=(hits+priorStrength*pooledRate)/(windowSize+priorStrength);
   return {v,hits,observed:windowSize?hits/windowSize:0,probability};
  }).sort((a,b)=>b.probability-a.probability||b.hits-a.hits||a.v-b.v);
- const top=rows.slice(0,10);
  const latest=draws[0]?.date||'—',oldest=sample[sample.length-1]?.date||'—';
- meta.textContent='Dữ liệu '+oldest+' → '+latest+' · '+windowSize+' kỳ hoàn tất · tính cả 27 kết quả/kỳ';
- body.innerHTML=top.map((x,i)=>{
+ const windowLabel=probabilityWindow==='all'?'toàn bộ lịch sử':probabilityWindow+' kỳ gần nhất';
+ meta.textContent='Dữ liệu '+oldest+' → '+latest+' · '+windowSize.toLocaleString('vi-VN')+' kỳ hoàn tất · '+windowLabel+' · tính cả 27 kết quả/kỳ';
+ body.innerHTML=rows.slice(0,10).map((x,i)=>{
   const p=x.probability*100,observed=x.observed*100;
-  return '<tr><td>'+(i+1)+'</td><td><b>'+String(x.v).padStart(2,'0')+'</b></td><td><div class="probability-value">'+p.toFixed(2)+'%</div><div class="probability-track"><div class="probability-fill" style="width:'+Math.max(0,Math.min(100,p))+'%"></div></div></td><td>'+x.hits.toLocaleString('vi-VN')+'/'+windowSize+'</td><td>'+observed.toFixed(1)+'%</td></tr>';
+  return '<tr><td>'+(i+1)+'</td><td><b>'+String(x.v).padStart(2,'0')+'</b></td><td><div class="probability-value">'+p.toFixed(2)+'%</div><div class="probability-track"><div class="probability-fill" style="width:'+Math.max(0,Math.min(100,p))+'%"></div></div></td><td>'+x.hits.toLocaleString('vi-VN')+'/'+windowSize.toLocaleString('vi-VN')+'</td><td>'+observed.toFixed(1)+'%</td></tr>';
  }).join('');
- note.textContent='Mức nền chung của cửa sổ: '+(pooledRate*100).toFixed(2)+'% mỗi số/kỳ. Ước tính dùng prior co rút tương đương 30 kỳ; thứ hạng có thể đổi khi dữ liệu mới cập nhật. Chênh lệch nhỏ giữa các số không nên xem là lợi thế chắc chắn.';
+ note.textContent='Mức nền chung: '+(pooledRate*100).toFixed(2)+'% mỗi số/kỳ. Xác suất hiển thị dùng prior co rút tương đương 30 kỳ; tỷ lệ quan sát là hit-count chia số kỳ. Có '+draws.length.toLocaleString('vi-VN')+' kỳ trong toàn bộ dữ liệu hiện tải. Đây là ước tính từ lịch sử, không bảo đảm xác suất kỳ tới.';
+ document.querySelectorAll('[data-prob-window]').forEach(button=>{
+  const active=button.dataset.probWindow===probabilityWindow;
+  button.classList.toggle('primary',active);button.setAttribute('aria-pressed',String(active));
+ });
 }
+document.querySelectorAll('[data-prob-window]').forEach(button=>button.addEventListener('click',()=>{
+ probabilityWindow=button.dataset.probWindow;renderProbabilityForecast();
+}));
 
 async function renderPrediction(){
  if(!draws.length||!$('predictionNumbers'))return;
