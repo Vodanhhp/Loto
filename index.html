@@ -509,12 +509,23 @@ tbody tr:hover{background:#f7faf9}
   <div class="card"><div class="sectionhead"><div><h2>Bảng lô gan</h2><p>Xếp hạng theo số ngày chưa xuất hiện; đồng thời hiển thị số kỳ gan để đối chiếu — không phải dự đoán</p></div><span class="tag">00–99</span></div><div class="tablewrap"><table><thead><tr><th>Xếp hạng</th><th>Con số</th><th>Số ngày gan</th><th>Số kỳ gan</th><th>Lần xuất hiện gần nhất</th><th>Trạng thái</th></tr></thead><tbody id="ganRows"></tbody></table></div></div>
  </section>
  <section class="page" id="prediction">
+  <div class="card probability-forecast-card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Xác suất tham khảo</h2></div></div>
+   <div class="filters" role="group" aria-label="Cửa sổ dữ liệu" style="margin:0 0 10px">
+    <button class="btn primary" type="button" data-prob-window="all" aria-pressed="true">Toàn bộ</button>
+    <button class="btn" type="button" data-prob-window="365" aria-pressed="false">365 kỳ</button>
+    <button class="btn" type="button" data-prob-window="30" aria-pressed="false">30 kỳ</button>
+   </div>
+   <div class="tablewrap"><table><thead><tr><th>Số</th><th>Xác suất</th></tr></thead><tbody id="probabilityForecastRows"><tr><td colspan="2" class="empty">Đang tính…</td></tr></tbody></table></div>
+   <p id="probabilityForecastMeta" class="muted" style="font-size:10px;margin:8px 0 0"></p>
+   <p id="probabilityForecastNote" style="display:none"></p>
+  </div>
   <div class="card" style="margin-bottom:16px">
-   <div class="sectionhead" style="margin-bottom:8px"><div><h2>Bộ số dự đoán hôm nay</h2></div></div>
+   <div class="sectionhead"><div><h2>Bộ số dự đoán</h2></div></div>
    <div id="predictionNumbers" class="prediction-number-grid" aria-label="Các con số dự đoán"></div>
   </div>
  </section>
- <section class="page" id="special">
+<section class="page" id="special">
   <div class="grid stats">
    <div class="card"><div class="stathead">Số kỳ ĐB đã thống kê <span class="staticon">★</span></div><div class="statnum" id="dbDrawCount">—</div><div class="statfoot">Chỉ giải Đặc biệt</div></div>
    <div class="card"><div class="stathead">ĐB xuất hiện nhiều nhất <span class="staticon">↗</span></div><div class="statnum" id="dbHotNumber">—</div><div class="statfoot" id="dbHotCount">Tần suất cao nhất</div></div>
@@ -1030,12 +1041,12 @@ function renderProbabilityForecast(){
  }).sort((a,b)=>b.probability-a.probability||b.hits-a.hits||a.v-b.v);
  const latest=draws[0]?.date||'—',oldest=sample[sample.length-1]?.date||'—';
  const windowLabel=probabilityWindow==='all'?'toàn bộ lịch sử':probabilityWindow+' kỳ gần nhất';
- meta.textContent='Dữ liệu '+oldest+' → '+latest+' · '+windowSize.toLocaleString('vi-VN')+' kỳ hoàn tất · '+windowLabel+' · tính cả 27 kết quả/kỳ';
+ meta.textContent=windowSize.toLocaleString('vi-VN')+' kỳ · '+oldest+' → '+latest;
  body.innerHTML=rows.slice(0,10).map((x,i)=>{
   const p=x.probability*100,observed=x.observed*100;
-  return '<tr><td>'+(i+1)+'</td><td><b>'+String(x.v).padStart(2,'0')+'</b></td><td><div class="probability-value">'+p.toFixed(2)+'%</div><div class="probability-track"><div class="probability-fill" style="width:'+Math.max(0,Math.min(100,p))+'%"></div></div></td><td>'+x.hits.toLocaleString('vi-VN')+'/'+windowSize.toLocaleString('vi-VN')+'</td><td>'+observed.toFixed(1)+'%</td></tr>';
+  return '<tr><td><b>'+String(x.v).padStart(2,'0')+'</b></td><td><div class="probability-value">'+p.toFixed(2)+'%</div><div class="probability-track"><div class="probability-fill" style="width:'+Math.max(0,Math.min(100,p))+'%"></div></div></td></tr>';
  }).join('');
- note.textContent='Thống kê '+draws.length.toLocaleString('vi-VN')+' kỳ · Không bảo đảm kết quả kỳ tới.';
+ note.textContent='';
  document.querySelectorAll('[data-prob-window]').forEach(button=>{
   const active=button.dataset.probWindow===probabilityWindow;
   button.classList.toggle('primary',active);button.setAttribute('aria-pressed',String(active));
@@ -1441,7 +1452,7 @@ async function ensurePageRendered(page){
   }catch(e){$('convergenceBuildTitle').textContent='Chưa thể hoàn tất phân tích';$('convergenceBuildMessage').textContent=e.message;box.className='notice';throw e}
  }
  else if(page==='virtual')renderVirtualCenter();
- else if(page==='prediction'){await ensureTwoClusterHistory();renderPrediction()}
+ else if(page==='prediction'){await ensureTwoClusterHistory();renderPrediction();renderProbabilityForecast()}
  else if(page==='heatmap')renderHeatmap();
  else if(page==='motion')renderMotion();
  else if(page==='single-number'){$('singleMessage').textContent='Nhập số từ 00 đến 99 để bắt đầu thống kê.'}
