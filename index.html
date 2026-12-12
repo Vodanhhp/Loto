@@ -509,55 +509,10 @@ tbody tr:hover{background:#f7faf9}
   <div class="card"><div class="sectionhead"><div><h2>Bảng lô gan</h2><p>Xếp hạng theo số ngày chưa xuất hiện; đồng thời hiển thị số kỳ gan để đối chiếu — không phải dự đoán</p></div><span class="tag">00–99</span></div><div class="tablewrap"><table><thead><tr><th>Xếp hạng</th><th>Con số</th><th>Số ngày gan</th><th>Số kỳ gan</th><th>Lần xuất hiện gần nhất</th><th>Trạng thái</th></tr></thead><tbody id="ganRows"></tbody></table></div></div>
  </section>
  <section class="page" id="prediction">
-  <div class="card probability-forecast-card" style="margin-bottom:16px">
-   <div class="sectionhead"><div><h2>Top 10 xác suất nền tham khảo cho kỳ kế tiếp</h2><p id="probabilityForecastMeta">Đang tính từ toàn bộ lịch sử XSMB…</p></div><span class="tag">BASELINE BAYES · 3 KHUNG</span></div>
-
-   <div class="filters" role="group" aria-label="Chọn cửa sổ dữ liệu xác suất" style="margin:0 0 12px">
-    <button class="btn primary" type="button" data-prob-window="all" aria-pressed="true">Toàn bộ</button>
-    <button class="btn" type="button" data-prob-window="365" aria-pressed="false">365 kỳ</button>
-    <button class="btn" type="button" data-prob-window="30" aria-pressed="false">30 kỳ</button>
-   </div>
-   <div class="tablewrap"><table><thead><tr><th>Hạng</th><th>Số</th><th>Xác suất</th><th>Số kỳ xuất hiện</th><th>Tỷ lệ</tr></thead><tbody id="probabilityForecastRows"><tr><td colspan="5" class="empty">Đang tính toán…</td></tr></tbody></table></div>
-   <p class="muted" id="probabilityForecastNote" style="font-size:11px;margin:10px 0 0">Thống kê lịch sử, không bảo đảm kết quả kỳ tới.</p>
-  </div>
   <div class="card" style="margin-bottom:16px">
-   <div class="sectionhead"><div><h2>Mô hình dự đoán tổng hợp</h2><p>Phiên bản nền hiện tại · khóa bộ số theo ngày Việt Nam</p></div><span class="tag">BASELINE · CHƯA ĐỔI TRỌNG SỐ</span></div>
-   <p class="muted" style="margin:0 0 10px">Điểm xếp hạng hiện tại tổng hợp 4 nhóm tín hiệu: 40% khoảng cách đến hai tâm cụm; 25% vị trí tương đối với tâm ảo (chỉ đóng góp khi kiểm định tập trung đạt điều kiện); 20% nhịp chu kỳ xuất hiện; 15% tần suất 30 kỳ gần nhất. Điểm là thang xếp hạng tương đối, không phải xác suất trúng.</p>
-   <div class="notice live" style="margin:0"><span>⚑</span><div><b>Cập nhật nghiên cứu 06/12/2026:</b> phân tích chuyển cụm và quay lại cụm cũ hiện chỉ cho thấy khác biệt về độ bền nhãn cụm ở các số đã tái xuất hiện. Chưa chứng minh số nào có xác suất xuất hiện cao hơn. Vì vậy nghiên cứu mới <b>chưa được đưa vào điểm dự đoán và không làm thay đổi trọng số</b>. Mô hình chỉ cập nhật khi có kiểm định ngoài mẫu và đối chứng đủ mạnh.</div></div>
-   <p class="muted" style="font-size:11px;margin:10px 0 0">Theo dõi các nghiên cứu và quyết định cập nhật tại <a href="https://github.com/Vodanhhp/Loto/blob/main/research-log.md" target="_blank" rel="noopener">nhật ký nghiên cứu</a> · <a href="https://github.com/Vodanhhp/Loto/blob/main/MODEL_CORE_PRINCIPLES.md" target="_blank" rel="noopener">nguyên tắc cốt lõi của mô hình</a>.</p>
+   <div class="sectionhead" style="margin-bottom:8px"><div><h2>Bộ số dự đoán hôm nay</h2></div></div>
+   <div id="predictionNumbers" class="prediction-number-grid" aria-label="Các con số dự đoán"></div>
   </div>
-  <div class="card" style="margin-bottom:16px">
-   <div class="sectionhead"><div><h2>Quy tắc dự đoán — nguyên tắc bắt buộc</h2><p>Áp dụng cho mọi lần nghiên cứu, đánh giá và cập nhật mô hình</p></div><span class="tag">MODEL GOVERNANCE</span></div>
-   <div class="notice live" style="margin-bottom:14px"><span>✓</span><div><b>Nguyên tắc tổng hợp:</b> dự đoán phải xem xét toàn bộ học thuật và kết quả nghiên cứu đã được kiểm chứng, không chạy theo riêng phát hiện mới nhất. Nghiên cứu mới có thể tác động đến mô hình, nhưng chỉ sau khi vượt qua quy trình xác nhận dưới đây.</div></div>
-   <h3 style="font-size:13px;margin:14px 0 7px;color:#176b5c">1. Điều kiện để một nghiên cứu được ảnh hưởng dự đoán</h3>
-   <ol style="margin:0 0 12px;padding-left:21px;color:#334b44;font-size:12px;line-height:1.75">
-    <li>Định nghĩa giả thuyết, dữ liệu, cách tính và mã phân tích rõ ràng để có thể tái lập.</li>
-    <li>Kiểm tra trên dữ liệu ngoài mẫu theo thời gian; so sánh với baseline ngẫu nhiên và mô hình hiện tại.</li>
-    <li>Đánh giá độ lớn hiệu ứng, khoảng tin cậy, cỡ mẫu, độ ổn định qua nhiều giai đoạn và khả năng lặp lại độc lập.</li>
-    <li>Kiểm soát rò rỉ dữ liệu, overfitting, phụ thuộc chuỗi thời gian và vấn đề thử nhiều giả thuyết/đa kiểm định.</li>
-    <li>Chỉ khi có cải thiện dự báo thực tế, ổn định và đo lường được mới được đề xuất đưa vào mô hình chính.</li>
-   </ol>
-   <h3 style="font-size:13px;margin:14px 0 7px;color:#176b5c">2. Phân loại và xử lý bằng chứng</h3>
-   <div class="tablewrap"><table><thead><tr><th>Mức bằng chứng</th><th>Quy tắc xử lý</th></tr></thead><tbody>
-    <tr><td><b>Đã xác nhận độc lập</b></td><td>Có thể tích hợp; phải backtest lại toàn mô hình và ghi phiên bản/trọng số mới.</td></tr>
-    <tr><td><b>Có tín hiệu, chưa chắc chắn</b></td><td>Chỉ theo dõi hoặc chạy shadow/thử nghiệm; không coi là quy tắc chính thức.</td></tr>
-    <tr><td><b>Không hơn baseline</b></td><td>Không dùng làm tín hiệu dự đoán, dù kết quả mô tả có vẻ nổi bật.</td></tr>
-    <tr><td><b>Không tái lập/bị bác bỏ</b></td><td>Loại bỏ hoặc hạ cấp; ghi rõ lý do trong nhật ký.</td></tr>
-   </tbody></table></div>
-   <h3 style="font-size:13px;margin:14px 0 7px;color:#176b5c">3. Cấu trúc mô hình nền đang áp dụng</h3>
-   <p style="font-size:12px;color:#334b44;margin:0 0 8px">Điểm tổng hợp để quyết định số lượng ứng viên (4–27 số): <b>40% độ tập trung + 35% hội tụ + 25% vị trí lịch sử</b>.</p>
-   <p style="font-size:12px;color:#334b44;margin:0 0 8px">Điểm xếp hạng từng số: <b>40% gần hai tâm cụm + 25% gần tâm ảo × độ mạnh bằng chứng + 20% điểm chu kỳ + 15% tần suất 30 kỳ gần nhất</b>. Tâm ảo chỉ đóng góp khi cả kiểm định Rayleigh và kiểm tra quét mật độ đều đạt ngưỡng; nếu không, thành phần này bằng 0.</p>
-   <p style="font-size:12px;color:#334b44;margin:0 0 8px">Bộ số dự đoán được lưu theo ngày Việt Nam; nếu đã có snapshot trong ngày thì không tự ghi đè. Mọi thay đổi mô hình phải có phiên bản và dấu vết nghiên cứu.</p>
-   <h3 style="font-size:13px;margin:14px 0 7px;color:#176b5c">4. Kết quả nghiên cứu hiện chưa được đưa vào dự đoán</h3>
-   <ul style="margin:0;padding-left:21px;color:#334b44;font-size:12px;line-height:1.75">
-    <li>Các phát hiện về chuyển cụm, giữ cụm, quay lại cụm cũ và tái xuất hiện mới chỉ là thống kê có điều kiện; chưa chứng minh cải thiện khả năng chọn số.</li>
-    <li>Tín hiệu giảm tái xuất hiện tại +3 (khoảng 2,5 điểm %) thay đổi theo năm; không được dùng để loại số hay tự động giảm điểm.</li>
-    <li>Các thử nghiệm ngưỡng tỷ lệ chuyển cụm chưa xác nhận được tương tác ổn định; không đưa ngưỡng 10–25% vào mô hình.</li>
-    <li>Những nghiên cứu không cho thấy lợi thế của dịch chuyển tâm, ngoại suy tâm hoặc các chỉ báo khác vẫn được lưu làm bằng chứng âm; không được bỏ qua khi tổng hợp.</li>
-   </ul>
-   <div class="notice" style="margin:14px 0 0"><span>!</span><div><b>Kỷ luật bắt buộc:</b> không đổi trọng số, không thêm/bớt số và không diễn giải điểm/màu thành xác suất trúng chỉ vì một kết quả đơn lẻ. Điểm hiện tại là thứ hạng tương đối, không phải xác suất đã hiệu chuẩn; xổ số vẫn có tính ngẫu nhiên.</div></div>
-  </div>
-  <div id="predictionNumbers" class="prediction-number-grid" aria-label="Các con số"></div>
  </section>
  <section class="page" id="special">
   <div class="grid stats">
@@ -1486,7 +1441,7 @@ async function ensurePageRendered(page){
   }catch(e){$('convergenceBuildTitle').textContent='Chưa thể hoàn tất phân tích';$('convergenceBuildMessage').textContent=e.message;box.className='notice';throw e}
  }
  else if(page==='virtual')renderVirtualCenter();
- else if(page==='prediction'){await ensureTwoClusterHistory();renderPrediction();renderProbabilityForecast()}
+ else if(page==='prediction'){await ensureTwoClusterHistory();renderPrediction()}
  else if(page==='heatmap')renderHeatmap();
  else if(page==='motion')renderMotion();
  else if(page==='single-number'){$('singleMessage').textContent='Nhập số từ 00 đến 99 để bắt đầu thống kê.'}
