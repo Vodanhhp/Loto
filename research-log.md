@@ -771,3 +771,13 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Kết luận: không xác nhận lợi thế dự báo; không tích hợp và không đổi mô hình chính. Bước tiếp là thiết kế null theo từng số và chạy lại toàn bộ pipeline.
 - Báo cáo: `research/convergence-divergence-round2-adjustment.md`.
 - Commit báo cáo: `3ac722ee2cb7edaae51c0ab551ebee5056133db6`.
+
+
+## 2026-12-12 — Tạm dừng phiên nghiên cứu, lưu mốc tiếp tục
+
+- Đã rà soát lại trạng thái nhật ký sau các nghiên cứu ngày 12/12: giao thức tiến cứu co/giãn cụm tại +4 vẫn đang khóa; dữ liệu công khai được ghi nhận mới nhất đến 11/12/2026 và chưa có kỳ neo nào đủ bốn kỳ quay tiếp theo để đánh giá outcome +4.
+- Công cụ kiểm tra dữ liệu `research/prospective-data-audit.js` là công cụ chỉ đọc, dùng để kiểm tra schema, ngày, giá trị, trùng lặp/khoảng trống và tiến độ đủ kỳ; không tính hit, không mở tập xác nhận và không sửa mô hình.
+- Nghiên cứu hội tụ/phân kỳ: vòng 1 cho thấy khác biệt động học thô lớn nhưng có dấu hiệu hồi quy về trung bình; vòng 2 điều chỉnh theo S(t) làm hiệu ứng giảm mạnh/không ổn định. Chưa có bằng chứng độc lập đủ mạnh để dùng làm tín hiệu dự báo số.
+- Việc tiếp theo khi mở lại: (1) xác minh trạng thái commit và chạy lại audit trên CSV mới nhất; (2) xây dựng null bảo toàn tần suất biên từng số và phụ thuộc ngắn hạn, chạy lại toàn bộ pipeline hội tụ/phân kỳ; (3) tiếp tục chờ các kỳ tương lai đủ điều kiện cho thử nghiệm +4; (4) chỉ báo cáo kết quả, chưa tích hợp khi chưa đạt tiêu chí đã khóa.
+- Quyết định bảo toàn mô hình: không thay đổi trọng số tổng hợp, công thức, số lượng ứng viên, danh sách dự đoán hay bảng xác suất nền. Không triển khai thay đổi giao diện trong phiên lưu nhật ký này.
+- Trạng thái phiên: tạm dừng theo yêu cầu người dùng; giữ nguyên các giao thức và mốc nghiên cứu để tiếp tục ở phiên sau.
