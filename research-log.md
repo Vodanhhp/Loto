@@ -760,3 +760,14 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Kết luận: chưa xác nhận tín hiệu dự báo số; không tích hợp, không thay đổi trọng số hoặc giao diện. Bước tiếp: null mô phỏng và kiểm soát S ban đầu chặt hơn.
 - Báo cáo: `research/convergence-divergence-round1-results.md`; giao thức khóa trước: `research/convergence-divergence-dynamics-preregistered.md`.
 - Commit báo cáo: `737d4ca27b9d6a182982464c02a869b5e2e3ba5b`.
+
+
+## 2026-12-12 — Vòng 2: điều chỉnh theo khoảng cách ban đầu S(t)
+
+- Trên cùng holdout, ghép mỗi mốc hội tụ với mốc phân kỳ có S(t) gần nhất (đối chứng có thể tái sử dụng). Chênh lệch ΔS(+1) giảm từ +6.07 thô xuống +0.59 với caliper 1; +0.60 ở caliper 0.5; +0.96 ở caliper 2; kết quả nhạy theo caliper.
+- Hồi quy ΔS(+1) theo đa thức S(t) trên holdout: chênh lệch phần dư hội tụ−phân kỳ gần 0 ở bậc 1/2/3 lần lượt −0.0144, +0.0335, +0.0104.
+- Diễn giải: khác biệt thô vòng 1 phần lớn bị giải thích bởi mức S ban đầu khác nhau/hồi quy về trung bình; chưa thấy hiệu ứng độc lập ổn định của hướng dS3.
+- Giới hạn: matching có tái sử dụng đối chứng, các mốc thời gian chồng lấp; chưa bootstrap CI cho ước lượng điều chỉnh; chưa chạy null bảo toàn tần suất/phụ thuộc.
+- Kết luận: không xác nhận lợi thế dự báo; không tích hợp và không đổi mô hình chính. Bước tiếp là thiết kế null theo từng số và chạy lại toàn bộ pipeline.
+- Báo cáo: `research/convergence-divergence-round2-adjustment.md`.
+- Commit báo cáo: `3ac722ee2cb7edaae51c0ab551ebee5056133db6`.
