@@ -747,3 +747,16 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Quyết định: đây là giao thức nghiên cứu mới, chưa có kết quả thực nghiệm và chưa tác động đến dự đoán. Nếu chỉ xác nhận động học khoảng cách mà không xác nhận outcome số, chỉ giữ làm mô tả cấu trúc.
 - Tài liệu: `research/convergence-divergence-dynamics-preregistered.md`.
 - Commit tài liệu: `6af05a47ad26bc1c1a42b3abd962d2c144122f4f`.
+
+
+## 2026-12-12 — Kết quả vòng 1: động học hội tụ / phân kỳ
+
+- Nguồn CSV blob SHA `3456911ab4fbb6482e2531aa82140228819cb46b`, 7.641 kỳ hợp lệ từ 01/10/2005 đến 11/12/2026; 26 số G1–G7, bỏ ĐB.
+- Tín hiệu dS3 = S(t)−S(t−3), ngưỡng học trước 2023: Q25 −2.95693; Q75 +2.94940. Holdout từ 2023: 369 mốc hội tụ, 362 phân kỳ, 689 trung tính.
+- ΔS(+1) trung bình: hội tụ +4.01 (chỉ 18.16% tiếp tục giảm S); phân kỳ −2.07 (33.98% tiếp tục tăng S); trung tính −1.04.
+- Chênh lệch ΔS(+1) hội tụ−phân kỳ +6.0717; moving-block bootstrap 30 kỳ, 2.000 lần, seed 20261212: CI 95% [+5.4567,+6.7060].
+- +3 và +5 cũng cho hướng đảo chiều trung bình. Mẫu hình phù hợp hồi quy về trung bình sau khi chọn biến động cực trị.
+- Cảnh báo quan trọng: S ban đầu nhóm hội tụ thấp hơn nhóm phân kỳ 6.09 đơn vị; phân tầng decile thô có overlap kém. CI không loại bỏ confounding, selection bias hay ảnh hưởng thuật toán. Chưa chạy null bảo toàn biên và phụ thuộc chuỗi.
+- Kết luận: chưa xác nhận tín hiệu dự báo số; không tích hợp, không thay đổi trọng số hoặc giao diện. Bước tiếp: null mô phỏng và kiểm soát S ban đầu chặt hơn.
+- Báo cáo: `research/convergence-divergence-round1-results.md`; giao thức khóa trước: `research/convergence-divergence-dynamics-preregistered.md`.
+- Commit báo cáo: `737d4ca27b9d6a182982464c02a869b5e2e3ba5b`.
