@@ -419,6 +419,15 @@ tbody tr:hover{background:#f7faf9}
 #prediction .probability-forecast-card .probability-track{height:7px;min-width:72px;background:#e8efec;border-radius:99px;overflow:hidden}
 #prediction .probability-forecast-card .probability-fill{height:100%;background:linear-gradient(90deg,#91d4b6,#176b5c);border-radius:99px}
 #prediction .probability-forecast-card td{vertical-align:middle}
+
+/* Prediction numbers: extra-compact layout */
+#prediction .prediction-number-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+#prediction .prediction-number-card{aspect-ratio:1.35/1;padding:2px;border-radius:6px;box-shadow:none}
+#prediction .prediction-number-card strong{font-size:clamp(13px,1.15vw,17px);letter-spacing:0}
+@media(max-width:900px){#prediction .prediction-number-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}}
+@media(max-width:600px){#prediction .prediction-number-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}#prediction .prediction-number-card{border-radius:5px}#prediction .prediction-number-card strong{font-size:14px}}
+@media(max-width:360px){#prediction .prediction-number-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}}
+
 /* Prediction numbers: compact rounded-square tiles */
 #prediction .prediction-number-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
 #prediction .prediction-number-card{min-width:0;aspect-ratio:1/1;display:grid;place-items:center;padding:3px;border:1px solid #dce5e1;border-radius:11px;background:#f4f7f6;box-shadow:0 2px 5px rgba(25,65,52,.035);transition:transform .18s ease}
