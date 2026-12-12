@@ -736,3 +736,14 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Quyết định: đây là công cụ kiểm soát chất lượng và tiến độ, không phải thay đổi mô hình. Giữ nguyên toàn bộ trọng số, danh sách dự đoán, baseline xác suất và giao thức +4 đã đăng ký trước.
 
 - Làm rõ định nghĩa vận hành trong mã: +4 là bốn kỳ quay hoàn tất tiếp theo, không phải bốn ngày lịch; các ngày nghỉ/khoảng trống lịch không tự động làm hỏng chuỗi quan sát. Khoảng trống ngày lịch được báo cáo để rà soát, không dùng làm điều kiện loại kỳ.
+
+
+## 2026-12-12 — Khóa giao thức nghiên cứu động học hội tụ / phân kỳ
+
+- Trọng tâm mới: kiểm tra riêng hướng vận động của khoảng cách hai tâm (hội tụ khi dS3<0, phân kỳ khi dS3>0), thay vì chỉ phân tích độ rộng từng cụm.
+- Đã khóa trước định nghĩa S, dS3, ngưỡng Q25/Q75 lấy từ giai đoạn trước 2023, outcome động học chính ở +1 và outcome phụ +3/+5, độ bền hướng, cùng outcome hit số ở kỳ kế tiếp.
+- Thiết kế holdout theo thời gian; matching theo decile S ban đầu; moving-block bootstrap 30 kỳ; null phải chạy lại toàn bộ pipeline, có các mức bảo toàn tần suất biên và phụ thuộc ngắn hạn.
+- Các chân trời phụ phải hiệu chỉnh Holm. Không chọn chân trời sau khi xem kết quả.
+- Quyết định: đây là giao thức nghiên cứu mới, chưa có kết quả thực nghiệm và chưa tác động đến dự đoán. Nếu chỉ xác nhận động học khoảng cách mà không xác nhận outcome số, chỉ giữ làm mô tả cấu trúc.
+- Tài liệu: `research/convergence-divergence-dynamics-preregistered.md`.
+- Commit tài liệu: `6af05a47ad26bc1c1a42b3abd962d2c144122f4f`.
