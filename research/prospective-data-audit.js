@@ -40,16 +40,15 @@ const byDate=new Map(valid.map((x,i)=>[x.date,i]));
 const eligible=[];
 for(let i=0;i<valid.length;i++){
   if(valid[i].date<=cutoff) continue;
-  let contiguous=true;
-  for(let j=1;j<=4;j++) if(!valid[i+j] || (valid[i+j].ms-valid[i+j-1].ms)!==86400000) contiguous=false;
-  if(contiguous) eligible.push(valid[i].date);
+  // +4 means four subsequent completed draws, not four calendar days.
+  if(valid[i+4]) eligible.push(valid[i].date);
 }
 const nextFourReady=valid.filter(x=>x.date>cutoff).length;
-const integrityOK=headerOK && invalid.length===0 && duplicateDates.length===0 && gaps.length===0;
+const integrityOK=headerOK && invalid.length===0 && duplicateDates.length===0;
 const report={
-  audit:{file,sha256:crypto.createHash("sha256").update(raw).digest("hex"),headerOK,expectedColumns:28,validDraws:valid.length,invalidRows:invalid.length,duplicateDates,gapCount:gaps.length,gapExamples:gaps.slice(0,10),firstDate:valid[0]?.date||null,lastDate:valid.at(-1)?.date||null,integrityOK},
+  audit:{file,sha256:crypto.createHash("sha256").update(raw).digest("hex"),headerOK,expectedColumns:28,validDraws:valid.length,invalidRows:invalid.length,duplicateDates,calendarGapCount:gaps.length,calendarGapExamples:gaps.slice(0,10),firstDate:valid[0]?.date||null,lastDate:valid.at(-1)?.date||null,integrityOK},
   prospectivePlus4:{frozenAnchorCutoffExclusive:cutoff,postCutoffDrawsAvailable:nextFourReady,eligibleAnchorsWithFourContiguousFutureDraws:eligible.length,firstEligibleAnchor:eligible[0]||null,lastEligibleAnchor:eligible.at(-1)||null,calibrationRequired:200,confirmationRequired:300,confirmationOpened:false,outcomeValuesRead:false,decision:"READINESS_ONLY_NO_MODEL_CHANGE"},
-  interpretation:integrityOK?"Dataset structure and chronology pass the strict audit. Prospective outcomes remain sealed; this report only counts whether +4 follow-up draws exist.":"Do not run the prospective analysis until the source data integrity issues are resolved and documented."
+  interpretation:integrityOK?"Schema, values, unique dates, and chronological source structure pass. Calendar gaps are reported descriptively and do not redefine +4, which is counted in completed-draw order. Prospective outcomes remain sealed.":"Do not run the prospective analysis until the source data integrity issues are resolved and documented."
 };
 console.log(JSON.stringify(report,null,2));
 if(!integrityOK) process.exitCode=2;
