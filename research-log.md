@@ -730,7 +730,9 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 ## 2026-12-12 — Bộ kiểm tra dữ liệu và theo dõi mức sẵn sàng của thử nghiệm tiến cứu +4
 
 - Thêm `research/prospective-data-audit.js`, công cụ chỉ đọc để rà soát CSV trước khi chạy nghiên cứu: đúng 28 cột theo schema đã khóa; ngày hợp lệ; 27 giá trị hai chữ số trong miền 00–99; dòng lỗi; ngày trùng; ngày bị thiếu; SHA-256 của nội dung CSV.
-- Công cụ cũng đếm số kỳ sau mốc neo đã khóa 2026-12-09 có đủ bốn kỳ tiếp theo liên tục. Nó **không đọc giá trị kết quả +4, không tính hit, không mở tập xác nhận**, không thay đổi ngưỡng hay mô hình.
-- Kiểm tra nguồn dữ liệu công khai: blob SHA `3456911ab4fbb6482e2531aa82140228819cb46b`, 7641 dòng dữ liệu 28 cột, kỳ mới nhất 2026-12-11. Nguồn đang có dữ liệu đến 2026-12-11; do mốc neo phải sau 2026-12-09 và cần đủ bốn kỳ tương lai, hiện chưa có kỳ neo nào đủ điều kiện hoàn tất outcome +4. Vì vậy chưa có kết quả tiến cứu để phân tích; không được suy diễn từ dữ liệu lịch sử.
+- Công cụ cũng đếm số kỳ sau mốc neo đã khóa 2026-12-09 có đủ bốn kỳ quay tiếp theo theo thứ tự các kỳ hoàn tất (không phải bốn ngày lịch). Nó **không đọc giá trị kết quả +4, không tính hit, không mở tập xác nhận**, không thay đổi ngưỡng hay mô hình.
+- Kiểm tra nguồn dữ liệu công khai: blob SHA `3456911ab4fbb6482e2531aa82140228819cb46b`, 7641 dòng dữ liệu 28 cột, kỳ mới nhất 2026-12-11. Nguồn đang có dữ liệu đến 2026-12-11; do mốc neo phải sau 2026-12-09 và dữ liệu mới nhất chỉ đến 2026-12-11, hiện chưa có kỳ neo nào đủ bốn kỳ quay tiếp theo để hoàn tất outcome +4. Các khoảng cách ngày lịch trong CSV chỉ được báo cáo riêng; +4 luôn tính theo thứ tự kỳ quay. Vì vậy chưa có kết quả tiến cứu để phân tích; không được suy diễn từ dữ liệu lịch sử.
 - Lệnh chạy: `node research/prospective-data-audit.js path/to/xsmb-2-digits.csv`.
 - Quyết định: đây là công cụ kiểm soát chất lượng và tiến độ, không phải thay đổi mô hình. Giữ nguyên toàn bộ trọng số, danh sách dự đoán, baseline xác suất và giao thức +4 đã đăng ký trước.
+
+- Làm rõ định nghĩa vận hành trong mã: +4 là bốn kỳ quay hoàn tất tiếp theo, không phải bốn ngày lịch; các ngày nghỉ/khoảng trống lịch không tự động làm hỏng chuỗi quan sát. Khoảng trống ngày lịch được báo cáo để rà soát, không dùng làm điều kiện loại kỳ.
