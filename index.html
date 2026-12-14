@@ -712,6 +712,69 @@ tbody tr:hover{background:#0b2917}
   .nav button{min-height:34px!important;padding:7px 9px!important;font-size:10px!important}
 }
 
+
+/* Restore the classic left-side navigation */
+.app{display:grid!important;grid-template-columns:245px minmax(0,1fr)!important;min-height:100vh}
+.sidebar{
+ position:sticky!important;inset:auto!important;top:0!important;z-index:20!important;
+ width:auto!important;height:100vh!important;min-height:100vh!important;
+ display:block!important;padding:26px 17px!important;
+ border:0!important;border-right:1px solid #17452c!important;
+ border-bottom:0!important;overflow:hidden!important;
+ background:linear-gradient(180deg,#061a10,#030d08)!important;
+ box-shadow:none!important;backdrop-filter:none!important
+}
+.brand{display:flex!important;grid-column:auto!important;grid-row:auto!important;align-self:auto!important;justify-self:auto!important;padding:0 9px 28px!important}
+.brand>div{display:block!important}
+.navlabel,.sidebottom{display:block!important}
+.menu-toggle{display:none!important}
+.nav,.nav.open{
+ display:grid!important;grid-template-columns:1fr!important;grid-column:auto!important;grid-row:auto!important;
+ gap:5px!important;width:auto!important;height:auto!important;max-height:calc(100vh - 150px)!important;
+ overflow-y:auto!important;overflow-x:hidden!important;flex-wrap:nowrap!important;
+ opacity:1!important;visibility:visible!important;transform:none!important;margin:0!important;padding:0!important
+}
+.nav button{
+ width:100%!important;min-height:40px!important;height:auto!important;justify-content:flex-start!important;
+ text-align:left!important;white-space:normal!important;padding:11px 12px!important;
+ border:1px solid transparent!important;border-radius:10px!important;
+ background:transparent!important;color:#a9cbb5!important;font-size:12px!important;gap:12px!important
+}
+.nav button i{width:20px!important;font-size:16px!important}
+.nav button.active{box-shadow:inset 3px 0 #49f17d!important}
+.main{width:auto!important;max-width:none!important;margin:0!important;padding:28px clamp(16px,3vw,46px) 56px!important}
+.page{scroll-margin-top:20px}
+@media(max-width:1050px) and (min-width:701px){
+ .app{grid-template-columns:205px minmax(0,1fr)!important}
+ .sidebar{padding:20px 12px!important}
+ .main{padding:20px 18px 40px!important}
+}
+@media(max-width:700px){
+ .app{display:block!important;min-height:100vh}
+ .sidebar{
+  position:fixed!important;inset:0 auto 0 0!important;z-index:50!important;
+  width:62px!important;height:100vh!important;min-height:0!important;
+  padding:14px 8px!important;overflow:hidden!important;
+  border-right:1px solid #17452c!important;border-bottom:0!important
+ }
+ .brand{justify-content:center!important;padding:0 0 22px!important}
+ .brand-logo{width:40px!important;height:40px!important}
+ .brand>div,.navlabel,.sidebottom,.menu-toggle{display:none!important}
+ .nav,.nav.open{
+  display:grid!important;grid-template-columns:1fr!important;gap:5px!important;
+  max-height:calc(100vh - 86px)!important;overflow-y:auto!important;overflow-x:hidden!important
+ }
+ .nav button{
+  width:46px!important;height:44px!important;min-height:44px!important;
+  justify-content:center!important;white-space:nowrap!important;
+  padding:8px 0!important;font-size:0!important;gap:0!important
+ }
+ .nav button i{font-size:19px!important;width:auto!important}
+ .main{margin-left:62px!important;width:calc(100% - 62px)!important;padding:16px 12px 35px!important}
+ .topbar{align-items:flex-start!important}
+ .top-actions{flex-direction:column!important;align-items:flex-end!important}
+}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
