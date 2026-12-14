@@ -1238,6 +1238,16 @@ td{font-size:15px!important}
  .sidebar .sidebottom{display:block!important;position:static!important;margin:18px 7px 0!important}
 }
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
+
+/* Mobile drawer: compact navigation and allow the entire menu to scroll */
+@media(max-width:700px){
+ .sidebar{box-sizing:border-box!important;padding:12px 12px 22px!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+ .sidebar .brand{margin-bottom:10px!important;padding-bottom:10px!important}
+ .sidebar .nav{display:flex!important;flex-direction:column!important;gap:2px!important;max-height:none!important;height:auto!important;overflow:visible!important;padding:0 0 8px!important}
+ .sidebar .navlabel{margin:7px 8px 3px!important;line-height:1.15!important;font-size:11px!important}
+ .sidebar .nav button{box-sizing:border-box!important;min-height:36px!important;height:auto!important;padding:7px 11px!important;margin:0!important;font-size:15px!important;line-height:1.2!important;border-radius:8px!important}
+ .sidebar .sidebottom{margin:10px 7px 4px!important;padding-top:8px!important}
+}
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
