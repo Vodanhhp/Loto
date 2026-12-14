@@ -1,0 +1,16 @@
+{
+  "appId": "com.lotolab.app",
+  "appName": "LotoLab",
+  "webDir": "www",
+  "server": {
+    "url": "https://lotolab-xsmb.vercel.app",
+    "cleartext": false,
+    "allowNavigation": [
+      "lotolab-xsmb.vercel.app",
+      "loto.vieclamhp247.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
