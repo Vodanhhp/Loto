@@ -9,7 +9,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
 gtag('config','G-9YV5XPHLJ3');
 </script>
-<meta name="theme-color" content="#176B5C">
+<meta name="theme-color" content="#080f1c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="description" content="LotoLab – Thống kê và nghiên cứu XSMB: dữ liệu, chu kỳ, hội tụ – phân kỳ và bản đồ tâm ảo.">
   <link rel="canonical" href="https://loto.vieclamhp247.com/">
   <meta property="og:locale" content="vi_VN">
@@ -441,6 +441,65 @@ tbody tr:hover{background:#f7faf9}
 @media(max-width:900px){#prediction .prediction-number-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}}
 @media(max-width:600px){#prediction .prediction-number-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#prediction .prediction-number-card{border-radius:9px}#prediction .prediction-number-card strong{font-size:clamp(19px,5vw,25px)}}
 @media(max-width:360px){#prediction .prediction-number-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}}
+
+
+/* LotoLab mobile app refresh */
+:root{--bg:#080f1c;--panel:#101b2c;--panel2:#15243a;--line:#22334a;--text:#eef4fb;--muted:#8fa2bb;--green:#42ddb0;--gold:#f5c96c}
+body{background:radial-gradient(ellipse at 50% -20%,#18364b 0,transparent 48%),var(--bg);letter-spacing:.01em}
+.card{border-radius:16px;box-shadow:0 8px 28px #00000018}
+.sectionhead h2{font-size:14px;letter-spacing:.1px}
+.sectionhead p,.statfoot{font-size:10px}
+.number{border-radius:8px}
+#prediction .probability-forecast-card{border-color:#2c4b60;background:linear-gradient(145deg,#12263a,#101b2c)}
+#prediction .probability-forecast-card th{font-size:10px}
+#prediction .probability-forecast-card td{padding:8px 10px;font-size:12px}
+#prediction .prediction-number-grid{gap:7px}
+#prediction .prediction-number-card{padding:8px 3px;border-radius:10px;min-height:56px}
+#prediction .prediction-number-card strong{font-size:clamp(18px,4vw,23px)}
+#prediction .prediction-number-card small{font-size:9px}
+#prediction .sectionhead p{display:none}
+@media(max-width:700px){
+ .sidebar{inset:auto 0 0 0;width:100%;height:68px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid #2a3b50;background:rgba(8,15,28,.96);backdrop-filter:blur(18px);overflow:hidden}
+ .brand,.navlabel,.sidebottom,.menu-toggle{display:none!important}
+ .nav{display:flex;align-items:stretch;gap:3px;height:100%;max-height:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 64px;width:64px;height:100%;min-width:56px;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:4px 2px;border-radius:10px;font-size:9px;line-height:1.1;color:#8ea2bb;white-space:normal;text-align:center}
+ .nav button.active{background:#173b38;color:#8ff2d2;box-shadow:inset 0 2px var(--green)}
+ .nav button i{font-size:18px;width:auto}
+ .main{margin:0;width:100%;padding:calc(14px + env(safe-area-inset-top)) 12px calc(86px + env(safe-area-inset-bottom))}
+ .topbar{margin-bottom:15px;align-items:center}
+ .eyebrow{font-size:9px;letter-spacing:1.2px}
+ .topbar h1{font-size:19px;margin-top:2px}
+ .top-actions{flex-direction:row;gap:6px;align-items:center}
+ .top-actions .pill{font-size:9px;padding:6px 8px}
+ .top-actions .btn{font-size:10px;padding:7px 9px}
+ .notice{padding:8px 10px;font-size:10px;margin-bottom:12px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+ .card{padding:12px;border-radius:13px}
+ .stathead{font-size:10px}
+ .staticon{width:26px;height:26px;font-size:12px}
+ .statnum{font-size:22px;margin:7px 0 0}
+ .statfoot{font-size:9px}
+ .twocol{gap:9px;margin-bottom:10px}
+ .sectionhead{margin-bottom:10px}
+ .sectionhead h2{font-size:13px}
+ .sectionhead p{font-size:9px}
+ .resultbox{grid-template-columns:54px 1fr;gap:8px;padding:9px 0}
+ .prizelabel{font-size:10px}
+ .numbers{gap:4px}
+ .number{font-size:10px;padding:4px 6px}
+ .number.db{font-size:17px;padding:5px 9px}
+ .freqgrid{gap:4px}
+ .freqcell{padding:6px 1px;border-radius:7px}
+ .freqcell b{font-size:12px}
+ .freqcell small{font-size:8px}
+ #prediction .prediction-number-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ #prediction .prediction-number-card{min-height:48px;padding:6px 2px}
+ #prediction .prediction-number-card strong{font-size:19px}
+ #prediction .probability-forecast-card .filters{gap:5px}
+ #prediction .probability-forecast-card .filters button{padding:6px 9px;font-size:10px}
+}
+@media(max-width:370px){.nav button{flex-basis:58px;min-width:52px}.top-actions .pill{display:none}}
 
 </style>
 </head>
@@ -1488,4 +1547,5 @@ async function updatePageViewCounter(){
 updatePageViewCounter();
 
 $('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu lịch sử từ GitHub…';loadData();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
 </script></body></html>
