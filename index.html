@@ -512,6 +512,102 @@ tbody tr:hover{background:#f7faf9}
 }
 @media(max-width:370px){.top-actions .pill{display:none}#prediction .prediction-number-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}}
 
+
+/* Emerald Black — LotoLab dark emerald redesign */
+:root{
+ --bg:#030b08;--panel:#071710;--panel2:#0b2116;--line:#17452c;
+ --text:#e8fff0;--muted:#8eb5a0;--green:#39f078;--gold:#c9f56a;
+ --red:#ff7185;--blue:#42d9bb;
+ color-scheme:dark;
+}
+html{background:#030b08}
+body{
+ background:
+  radial-gradient(ellipse at 12% -12%,rgba(28,140,68,.26),transparent 42%),
+  radial-gradient(ellipse at 100% 18%,rgba(0,92,58,.2),transparent 35%),
+  linear-gradient(145deg,#020805,#06140d 52%,#020906);
+ color:var(--text)
+}
+.sidebar{background:linear-gradient(180deg,#061a10,#030d08);border-color:#17452c}
+.brand{border-color:#17452c}
+.brandmark,.staticon{background:linear-gradient(145deg,#43f47c,#087b46);color:#03190c;box-shadow:0 0 22px rgba(42,240,112,.16)}
+.brand b,.topbar h1,.sectionhead h2{color:#f0fff4}
+.brand small,.navlabel{color:#80ad91}
+.nav button{color:#a9cbb5}
+.nav button.active,.nav button:hover,.nav button:focus-visible{background:linear-gradient(90deg,#103c24,#0a2416);color:#eaffef}
+.nav button.active{box-shadow:inset 3px 0 #49f17d,0 0 18px rgba(44,227,103,.08)}
+.sidebottom{border-color:#17452c;color:#80a990}
+.main{color:var(--text)}
+.eyebrow{color:#4bf184}
+.pill,.filters input,.filters select,.heat-focus select{
+ background:#081a10;border-color:#245438;color:#c9e9d2
+}
+.btn{background:#0b321d;border-color:#258b4b;color:#dffff0}
+.btn:hover{background:#104626}
+.btn.primary{background:linear-gradient(135deg,#4af27e,#13a957);border-color:#4af27e;color:#03190b;box-shadow:0 0 18px rgba(54,239,117,.18)}
+.card{
+ background:linear-gradient(145deg,rgba(10,35,21,.98),rgba(4,17,10,.98));
+ border-color:#17472c;box-shadow:0 8px 26px rgba(0,0,0,.22),inset 0 1px rgba(129,255,164,.035)
+}
+.stathead,.statfoot,.muted,.prizelabel{color:#91b49d}
+.statfoot strong{color:#55f18a}
+.tag{background:#10351f;color:#8ff3ad}
+.notice{background:#2b2410;border-color:#80672b;color:#f5dfa1}
+.notice.live{background:#092d1a;border-color:#1b8c4b;color:#b7ffd0}
+.number{background:#0d2a19;border-color:#1b5833;color:#dffff0}
+.number.db{background:#26300f;border-color:#7a8b2c;color:#e5fa80}
+.freqcell{background:#091e12;border-color:#17472c;color:#e3ffeb}
+.freqcell small{color:#8eb5a0}
+.freqcell.hot{background:#0d3820;border-color:#35cf6c}
+.freqcell.cold{background:#25240f;border-color:#77752b}
+.resultbox{border-color:#173c27}
+.chart{border-color:#205234}
+.bar{background:linear-gradient(180deg,#8cff68,#11a85a);box-shadow:0 0 12px rgba(57,240,120,.18)}
+.baritem b,.single-bar b{color:#dffff0}
+.baritem small,.single-bar small{color:#8eb5a0}
+table th{color:#8eb5a0;border-color:#17452c}
+table td{color:#d2edda;border-color:#123821}
+tbody tr:hover{background:#0b2917}
+.virtual-cell{background:#092015;border-color:#17472c;color:#c9ead2}
+.virtual-cell.focus{background:#0c3b20;border-color:#4bf184;color:#e7ffed;box-shadow:0 0 18px rgba(57,240,120,.2)}
+.virtual-hero{border-color:#1a5934;background:radial-gradient(circle,#104322,#06150c 72%)}
+.virtual-number{color:#8affaa;text-shadow:0 0 24px rgba(57,240,120,.38)}
+.cluster-num{background:#0b2416;color:#8eb5a0}
+.cluster-num.a{background:#104326;color:#baffca;outline-color:#39d976}
+.cluster-num.b{background:#18352b;color:#a8f3d5;outline-color:#45cfa4}
+.cluster-num.center-a{background:#43e978;color:#03200e}
+.cluster-num.center-b{background:#35c99b;color:#032319}
+.heat-scroll,.motion-chart{background:#06150c;border-color:#17452c}
+.motion-note{background:#27220e;color:#f1dfa5;border-left-color:#c9e66a}
+.toast{background:#0b2e1a;border-color:#279b53;color:#caffd8}
+.footer{color:#789c84}
+#prediction .probability-forecast-card{background:linear-gradient(145deg,#0b2415,#06150c);border-color:#1b5833}
+#prediction .probability-forecast-card th{color:#8eb5a0}
+#prediction .probability-forecast-card td{color:#d9f3df;border-color:#173c27}
+#prediction .probability-forecast-card .probability-value{color:#70f49a}
+#prediction .probability-forecast-card .probability-track{background:#183323}
+#prediction .probability-forecast-card .probability-fill{background:linear-gradient(90deg,#a5ff6b,#16c66a)}
+#prediction .prediction-number-card{background:linear-gradient(145deg,#0b2415,#07170e);border-color:#1c4b2d}
+#prediction .prediction-number-card strong{color:#b5cbb9}
+#prediction .prediction-number-card.high{background:linear-gradient(145deg,#104326,#092315);border-color:#42ec79;box-shadow:0 0 14px rgba(57,240,120,.12)}
+#prediction .prediction-number-card.high strong{color:#7dffa0}
+#prediction .prediction-number-card.mid{background:#0b2b20;border-color:#2b9974}
+#prediction .prediction-number-card.mid strong{color:#75e9c1}
+#prediction .prediction-number-card.low{background:#0a1710;opacity:.68}
+.loading-overlay{background:rgba(0,8,4,.86)}
+.loading-card{background:#071b10;border-color:#24643a;color:#eaffef;box-shadow:0 20px 70px #000b}
+.loading-spinner{border-color:#1e432c;border-top-color:#4bf184}
+.loading-message{color:#b4d7bf}
+.loading-track{background:#173823}
+.loading-track span{background:#4bf184}
+.loading-foot{color:#87ae94}
+@media(max-width:700px){
+ .sidebar{background:linear-gradient(180deg,#061a10,#030d08);border-bottom-color:#17452c}
+ .menu-toggle{background:linear-gradient(135deg,#0e4825,#0a2a18);border-color:#287c43;color:#eaffef}
+ .nav button{background:#0b2817;border-color:#1b5632;color:#d7f2df}
+ .nav button.active{background:#164326;color:#8dffab;border-color:#3cce6c;box-shadow:inset 3px 0 #49f17d}
+}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
