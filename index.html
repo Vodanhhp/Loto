@@ -920,6 +920,74 @@ tbody tr:hover{background:#142d21!important}
 }
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
 
+
+/* Emerald deep-green refinement + minimalist dashboard */
+:root{--bg:#061b16;--panel:#0b2b22;--panel2:#10382c;--line:#1d5945;--text:#e7f5ed;--muted:#8eb7a3;--green:#35c98b;--gold:#d4b46a;--red:#e47777;--blue:#71bca1;color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% -20%,#124b37 0,transparent 52%),#061b16!important;color:#e7f5ed!important}
+.loto-appbar{background:linear-gradient(110deg,#063d2c,#07543a 58%,#063b2b)!important;border-bottom:1px solid #247653}
+.loto-appbar small{color:#a9d8bf!important}
+.loto-appbar button{background:#0b6545!important;border-color:#398b65!important;color:#eafff2!important}
+.sidebar{background:linear-gradient(180deg,#06251c,#041b15)!important;border-color:#1b5b43!important;color:#e7f5ed!important}
+.sidebar .brand{border-color:#1b5b43!important}
+.sidebar .navlabel,.sidebar .brand small,.sidebar .sidebottom{color:#83b59a!important}
+.sidebar .nav button{color:#b9d9c7!important}
+.sidebar .nav button.active,.sidebar .nav button:hover{background:#0d4933!important;color:#fff!important}
+.sidebar .nav button.active{box-shadow:inset 3px 0 #45d995!important}
+.main,.main-content-wrap{color:#e7f5ed!important}
+.topbar h1,.sectionhead h2{color:#e7f5ed!important}
+.eyebrow{color:#55d99a!important}
+.card{background:linear-gradient(145deg,#0d3025,#09251d)!important;border-color:#1c5943!important;color:#e7f5ed!important;box-shadow:0 5px 18px #00140e55!important}
+.pill,.filters input,.filters select,.heat-focus select{background:#08251c!important;border-color:#286348!important;color:#d9f1e3!important}
+.btn{background:#0d5438!important;border-color:#27784f!important;color:#eafff2!important}
+.btn:hover,.btn.primary{background:#168451!important;border-color:#38b879!important;color:#fff!important}
+.stathead,.statfoot,.muted,.prizelabel,.sectionhead p{color:#91b9a3!important}
+.staticon,.tag{background:#104532!important;color:#8de2b2!important}
+.number{background:#10402e!important;border-color:#236b4a!important;color:#e6f7ed!important}
+.number.db{background:#49391c!important;border-color:#8c7136!important;color:#f5d88b!important}
+th{background:#0b3024!important;color:#91b9a3!important;border-color:#20543e!important}
+td{background:transparent!important;color:#d4eadc!important;border-color:#1b4937!important}
+tbody tr:hover{background:#10402e!important}
+.resultbox,.chart{border-color:#20543e!important}
+.bar{background:linear-gradient(180deg,#65e5a8,#168451)!important}
+.baritem b,.single-bar b{color:#e2f5e9!important}
+.baritem small,.single-bar small{color:#91b9a3!important}
+.freqcell,.virtual-cell{background:#0d3528!important;border-color:#205a40!important;color:#e1f4e8!important}
+.freqcell.hot,.virtual-cell.focus{background:#14553a!important;border-color:#43c987!important;color:#fff!important}
+.freqcell.cold{background:#3d321d!important;border-color:#806a36!important}
+.virtual-hero{background:radial-gradient(circle,#14553a,#08251c 72%)!important;border-color:#205a40!important}
+.virtual-number{color:#8cf0b6!important}
+.cluster-num{background:#103b2b!important;color:#a6cdb5!important}
+.cluster-num.a,.cluster-num.center-a{background:#147348!important;color:#fff!important}
+.cluster-num.b,.cluster-num.center-b{background:#49345c!important;color:#fff!important}
+.heat-scroll,.motion-chart{background:#08251c!important;border-color:#205a40!important}
+.motion-note,.notice{background:#3b321e!important;color:#f0d99d!important;border-color:#806a36!important}
+.notice.live{background:#0e4933!important;color:#a8edc6!important;border-color:#28794f!important}
+.toast{background:#104532!important;color:#dff8e9!important;border-color:#3a9b68!important}
+.footer{color:#80a993!important}
+#overview .statfoot{display:none!important}
+#overview .stathead{font-size:11px;letter-spacing:.1px}
+#overview .statnum{font-size:clamp(23px,3vw,31px);margin:7px 0 0}
+#overview #liveDataSource,#overview .card:has(#recentRows){display:none!important}
+#overview .sectionhead p{display:none!important}
+#overview .sectionhead{margin-bottom:10px}
+#overview .grid.stats{gap:10px;margin-bottom:12px}
+#overview .grid.twocol{gap:10px;margin-bottom:0}
+#overview .card{padding:14px}
+#overview .chart{height:125px}
+#overview .sectionhead h2{font-size:13px}
+#prediction .prediction-number-card{background:#0e3a29!important;border-color:#246b49!important;box-shadow:none!important}
+#prediction .prediction-number-card strong{color:#dff9e9!important}
+#prediction .prediction-number-card.high{background:#14613d!important;border-color:#45d58a!important}
+#prediction .prediction-number-card.high strong{color:#fff!important}
+#prediction .prediction-number-card.mid{background:#104b36!important;border-color:#2c9461!important}
+#prediction .prediction-number-card.mid strong{color:#d5f5e2!important}
+#prediction .prediction-number-card.low{background:#0a2a20!important;opacity:.78}
+#prediction .prediction-number-card>*:not(strong){display:none!important}
+#prediction .probability-forecast-card{background:linear-gradient(145deg,#0d3025,#09251d)!important;border-color:#1c5943!important}
+#prediction .probability-forecast-card .probability-track{background:#174a35!important}
+#prediction .probability-forecast-card .probability-fill{background:linear-gradient(90deg,#79e6ac,#15945b)!important}
+@media(max-width:700px){#overview .grid.stats{grid-template-columns:repeat(2,minmax(0,1fr))}#overview .statnum{font-size:25px}#overview .card{padding:12px}}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
