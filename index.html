@@ -689,6 +689,29 @@ tbody tr:hover{background:#0b2917}
  .card{border-radius:12px!important}
 }
 
+
+/* Navigation visibility fix: show every section without horizontal scrolling */
+.sidebar{overflow:visible!important}
+.nav,.nav.open{
+  display:flex!important;flex-wrap:wrap!important;align-content:center!important;
+  align-items:center!important;justify-content:flex-start!important;
+  overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;
+  max-width:100%!important;height:auto!important;max-height:none!important;
+  white-space:normal!important;scrollbar-width:none!important;
+}
+.nav button{
+  flex:0 0 auto!important;white-space:nowrap!important;
+}
+@media(max-width:900px){
+  .sidebar{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important}
+  .nav,.nav.open{width:100%!important;gap:6px!important}
+}
+@media(max-width:600px){
+  .sidebar{position:relative!important;padding:9px 11px 10px!important}
+  .nav,.nav.open{gap:5px!important;row-gap:6px!important}
+  .nav button{min-height:34px!important;padding:7px 9px!important;font-size:10px!important}
+}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
