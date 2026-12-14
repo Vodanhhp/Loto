@@ -775,6 +775,92 @@ tbody tr:hover{background:#0b2917}
  .top-actions{flex-direction:column!important;align-items:flex-end!important}
 }
 
+
+/* LotoLab: restore classic left text sidebar; change theme colors only */
+:root{--bg:#07130f;--panel:#10231c;--panel2:#142d24;--line:#244638;--text:#e8f5ee;--muted:#9ab5a7;--green:#39d39b;--gold:#e8bd68;--red:#f07878;--blue:#79aef5;color-scheme:dark}
+html,body{background:#07130f!important;color:#e8f5ee!important}
+body{background:radial-gradient(ellipse at 15% -10%,#123c2d 0,transparent 42%),#07130f!important;color:#e8f5ee!important}
+.app{display:grid!important;grid-template-columns:245px minmax(0,1fr)!important;min-height:100vh!important}
+.sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:245px!important;height:100vh!important;max-height:100vh!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;overflow-x:hidden!important;padding:24px 16px!important;background:#091d16!important;border-right:1px solid #244638!important;z-index:100!important}
+.brand{display:flex!important;justify-content:flex-start!important;align-items:center!important;padding:0 8px 22px!important;border-bottom:1px solid #244638!important}
+.brand>div,.brand b,.brand small{display:block!important}
+.brand b{color:#f0fff7!important}.brand small{color:#91b9a6!important}
+.navlabel{display:block!important;color:#83a997!important}
+.nav{display:grid!important;grid-template-columns:1fr!important;gap:5px!important;max-height:none!important;overflow:visible!important;flex:0 0 auto!important}
+.nav button{display:flex!important;width:100%!important;height:auto!important;min-height:42px!important;justify-content:flex-start!important;gap:11px!important;padding:10px 12px!important;white-space:normal!important;text-align:left!important;font-size:13px!important;line-height:1.35!important;background:transparent!important;border:1px solid transparent!important;color:#c1d8cb!important}
+.nav button i{display:inline-block!important;flex:0 0 20px!important;width:20px!important;font-size:16px!important;text-align:center!important}
+.nav button.active,.nav button:hover,.nav button:focus-visible{background:#153b2d!important;border-color:#285b45!important;color:#f2fff7!important}
+.nav button.active{box-shadow:inset 3px 0 #39d39b!important}
+.menu-toggle{display:none!important}
+.sidebottom{display:block!important;position:static!important;left:auto!important;right:auto!important;bottom:auto!important;margin-top:auto!important;padding-top:14px!important;color:#83a997!important;border-top:1px solid #244638!important}
+.main{grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important;margin:0!important;padding:28px clamp(14px,3vw,42px) 55px!important;background:transparent!important;color:#e8f5ee!important}
+.topbar h1,.sectionhead h2{color:#effaf4!important}
+.eyebrow{color:#55d9a4!important}
+.pill{background:#10251c!important;border-color:#28513e!important;color:#c2d9cb!important}
+.card{background:linear-gradient(145deg,#12291f,#0d1e17)!important;border-color:#244638!important;box-shadow:0 4px 16px #0003!important}
+.stathead,.statfoot,.sectionhead p,.prizelabel,.muted{color:#9ab5a7!important}
+.staticon{background:#1a3b2c!important;color:#54dba6!important}
+.statfoot strong,.tag{color:#65e0b0!important}
+.tag{background:#183a2b!important}
+.btn,.btn.primary{background:#176b4c!important;border-color:#2e9d70!important;color:#f0fff7!important}
+.btn:hover{background:#20865e!important}
+.notice{background:#332a18!important;border-color:#72582a!important;color:#f2d99f!important}
+.notice.live{background:#103629!important;border-color:#247b58!important;color:#b9f5d8!important}
+.number,.freqcell{background:#172d23!important;border-color:#2a4d3a!important;color:#e8f5ee!important}
+.number.db{background:#3a301b!important;border-color:#80652b!important;color:#f3ce78!important}
+.freqcell small,th,.baritem small,.single-bar small{color:#9ab5a7!important}
+.freqcell.hot{background:#174631!important;border-color:#2c9b6a!important}
+.freqcell.cold{background:#352b19!important;border-color:#80652b!important}
+.filters input,.filters select,.heat-focus select{background:#0b1b14!important;border-color:#2a4d3a!important;color:#e8f5ee!important}
+th{background:#10231a!important;border-color:#244638!important}
+td{background:transparent!important;color:#d5e8dc!important;border-color:#203d2e!important}
+tbody tr:hover{background:#142d21!important}
+.resultbox,.chart{border-color:#244638!important}
+.bar{background:linear-gradient(180deg,#54e3ad,#16734f)!important}
+.baritem b,.single-bar b{color:#e4f4e9!important}
+.virtual-cell{background:#142a20!important;border-color:#2a4d3a!important;color:#d8eee0!important}
+.virtual-cell.focus{background:#145b3d!important;color:#effff7!important;border-color:#54d9a2!important}
+.virtual-hero{background:radial-gradient(circle,#174631,#0d1e17 72%)!important;border-color:#2a6548!important}
+.virtual-number{color:#caffdf!important;text-shadow:0 0 18px #39d39b66!important}
+.cluster-num{background:#172d23!important;color:#a9c6b5!important}
+.cluster-num.a{background:#174631!important;color:#d9ffeb!important}
+.cluster-num.b{background:#352644!important;color:#f0dcff!important}
+.cluster-num.center-a{background:#39a879!important;color:#071b12!important}
+.cluster-num.center-b{background:#865bb0!important;color:#fff!important}
+.heat-scroll,.motion-chart{background:#0d1e17!important;border-color:#244638!important}
+.heat-tooltip{color:#e8f5ee!important}
+.motion-note{background:#332a18!important;color:#f2d99f!important}
+.footer{color:#83a997!important}
+.toast{background:#103629!important;border-color:#247b58!important;color:#b9f5d8!important}
+.loading-overlay{background:#020a06bb!important}
+.loading-card{background:#10231c!important;color:#e8f5ee!important;border-color:#2a6548!important}
+.loading-message{color:#b8d2c3!important}
+.loading-track{background:#244638!important}.loading-track span{background:#39d39b!important}
+@media(max-width:1050px){.app{grid-template-columns:215px minmax(0,1fr)!important}.sidebar{width:215px!important;padding:20px 12px!important}}
+@media(max-width:700px){
+ .app{display:grid!important;grid-template-columns:190px minmax(0,1fr)!important;align-items:start!important}
+ .sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:190px!important;height:100vh!important;max-height:100vh!important;padding:14px 9px!important;overflow-y:auto!important;overflow-x:hidden!important}
+ .brand{padding:0 4px 14px!important}.brand-logo{width:34px!important;height:34px!important}
+ .brand b{font-size:14px!important}.brand small{font-size:9px!important}
+ .navlabel{font-size:9px!important;padding:10px 7px 6px!important}
+ .nav{display:grid!important;grid-template-columns:1fr!important;gap:4px!important;overflow:visible!important}
+ .nav button{min-height:39px!important;padding:8px 7px!important;gap:7px!important;font-size:11px!important;line-height:1.25!important}
+ .nav button i{flex-basis:17px!important;width:17px!important;font-size:14px!important}
+ .menu-toggle{display:none!important}
+ .sidebottom{display:none!important}
+ .main{grid-column:2!important;grid-row:1!important;width:100%!important;margin:0!important;padding:16px 9px 30px!important}
+ .topbar{gap:8px!important;flex-wrap:wrap!important}.topbar h1{font-size:19px!important}
+ .top-actions{flex-wrap:wrap!important;gap:5px!important}
+ .stats{grid-template-columns:1fr!important;gap:7px!important}
+ .card{padding:10px!important}
+}
+@media(max-width:390px){
+ .app{grid-template-columns:176px minmax(0,1fr)!important}
+ .sidebar{width:176px!important;padding:12px 7px!important}
+ .nav button{font-size:10px!important;padding:7px 5px!important}
+ .main{padding:14px 7px 25px!important}
+}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
