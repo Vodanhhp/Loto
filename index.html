@@ -608,6 +608,87 @@ tbody tr:hover{background:#0b2917}
  .nav button.active{background:#164326;color:#8dffab;border-color:#3cce6c;box-shadow:inset 3px 0 #49f17d}
 }
 
+
+/* Emerald Black — Command Deck layout: horizontal navigation, full-width workspace */
+.app{display:block!important;min-height:100vh}
+.sidebar{
+ position:sticky!important;top:0!important;z-index:50!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;
+ align-items:center;gap:0 30px;padding:13px clamp(16px,3vw,46px) 10px!important;
+ border:0!important;border-bottom:1px solid #1b5634!important;
+ background:linear-gradient(180deg,rgba(4,22,12,.98),rgba(3,13,8,.97))!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.24);backdrop-filter:blur(16px)
+}
+.brand{grid-column:1;grid-row:1/3;align-self:center;padding:0!important;gap:12px}
+.brand-logo{width:40px;height:40px;object-fit:contain}
+.brand b{font-size:19px;letter-spacing:.2px}
+.brand small{font-size:9px;letter-spacing:1.8px}
+.navlabel,.sidebottom{display:none!important}
+.menu-toggle{display:none!important}
+.nav,.nav.open{
+ grid-column:2;grid-row:1/3;display:flex!important;align-items:center;gap:6px!important;
+ max-height:none!important;height:auto!important;overflow-x:auto!important;overflow-y:hidden!important;
+ opacity:1!important;visibility:visible!important;transform:none!important;
+ margin:0!important;padding:0 0 3px!important;scrollbar-width:thin;
+ scrollbar-color:#24643a transparent
+}
+.nav button{
+ flex:0 0 auto;width:auto!important;min-height:36px;margin:0!important;padding:8px 11px!important;
+ border:1px solid transparent!important;border-radius:9px!important;
+ background:transparent!important;color:#a8cbb4!important;
+ font-size:11px!important;white-space:nowrap!important;gap:7px!important;
+ transition:background .18s,border-color .18s,color .18s
+}
+.nav button i{width:auto!important;font-size:14px!important;color:#6ddc91}
+.nav button.active,.nav button:hover{
+ background:linear-gradient(135deg,#123c22,#0a2817)!important;
+ border-color:#267344!important;color:#eaffef!important;
+ box-shadow:inset 0 -2px #4af27e,0 5px 18px rgba(0,0,0,.12)!important
+}
+.nav button.active i{color:#67ff91}
+.main{max-width:1540px!important;padding:28px clamp(16px,3vw,46px) 56px!important;margin:0 auto!important}
+.topbar{padding:18px 22px!important;margin:0 0 18px!important;border:1px solid #1a4a2d!important;border-radius:16px!important;
+ background:linear-gradient(110deg,rgba(11,43,24,.94),rgba(5,22,13,.94))!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.topbar h1{font-size:25px!important}
+.eyebrow{letter-spacing:2.2px!important}
+.notice{border-radius:10px!important}
+.stats{gap:12px!important}
+.stats>.card{position:relative;overflow:hidden;min-height:116px}
+.stats>.card:after{content:"";position:absolute;right:-24px;top:-34px;width:105px;height:105px;border:1px solid rgba(78,239,128,.12);border-radius:50%;box-shadow:0 0 0 14px rgba(78,239,128,.025),0 0 0 29px rgba(78,239,128,.018)}
+.twocol{gap:14px!important}
+.card{border-radius:15px!important}
+.sectionhead{align-items:center}
+.page{scroll-margin-top:130px}
+@media(max-width:900px){
+ .sidebar{grid-template-columns:1fr;grid-template-rows:auto auto;gap:10px;padding:10px 14px 8px!important}
+ .brand{grid-column:1;grid-row:1;justify-self:start}
+ .nav,.nav.open{grid-column:1;grid-row:2}
+ .nav button{font-size:10px!important;padding:8px 10px!important}
+ .main{padding:16px 13px 38px!important}
+ .topbar{padding:14px 15px!important;margin-bottom:12px!important}
+ .topbar h1{font-size:20px!important}
+}
+@media(max-width:600px){
+ .sidebar{gap:8px;padding:9px 11px 7px!important}
+ .brand-logo{width:34px;height:34px}
+ .brand b{font-size:16px}
+ .brand small{font-size:8px}
+ .nav,.nav.open{gap:5px!important;padding-bottom:3px!important}
+ .nav button{min-height:33px!important;padding:7px 9px!important;font-size:10px!important}
+ .nav button i{font-size:13px!important}
+ .main{padding:12px 10px 30px!important}
+ .topbar{border-radius:12px!important;padding:12px!important;gap:8px!important}
+ .topbar h1{font-size:18px!important}
+ .top-actions{gap:5px!important}
+ .top-actions .pill{font-size:9px!important;padding:6px 7px!important}
+ .top-actions .btn{font-size:10px!important;padding:7px 8px!important}
+ .stats{gap:7px!important}
+ .stats>.card{min-height:100px}
+ .card{border-radius:12px!important}
+}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
