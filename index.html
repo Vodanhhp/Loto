@@ -2199,8 +2199,7 @@ async function loadData(forceNetwork=false){if(loading)return;loading=true;setLo
  finally{loading=false;$('refreshBtn').classList.remove('loading');hideLoading()}
 }
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.page);$('mainNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false')}));
-$('menuToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open))});
+/* Điều hướng menu được đăng ký tập trung trong bộ điều khiển drawer bên dưới. */
 $('closeAbout').addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='overview'));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='overview'));$('pageTitle').textContent='Tổng quan XSMB'});
 $('about').addEventListener('click',e=>{if(e.target===$('about'))$('closeAbout').click()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('about').classList.contains('active'))$('closeAbout').click()});document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
@@ -2254,21 +2253,6 @@ updatePageViewCounter();
 $('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu…';$('notice').style.display='none';loadData();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
 </script><script>
-/* Sidebar expand/collapse; existing menu click still handles mobile navigation state */
-(function(){
- const app=document.querySelector('.app');
- const toggle=document.getElementById('menuToggle');
- if(!app||!toggle)return;
- toggle.innerHTML='<span class="hamburger-icon" aria-hidden="true">☰</span><span>Thu gọn menu</span>';
- toggle.setAttribute('aria-label','Thu gọn hoặc mở rộng menu');
- toggle.addEventListener('click',function(){
-   const collapsed=app.classList.toggle('menu-collapsed');
-   toggle.setAttribute('aria-expanded',String(!collapsed));
-   toggle.querySelector('span:last-child').textContent=collapsed?'Mở menu':'Thu gọn menu';
- });
-})();
-</script>
-<script>
 /* Baotri Mini-style app bar and off-canvas navigation */
 (function(){
  const app=document.querySelector('.app'),main=document.querySelector('.main'),sidebar=document.querySelector('.sidebar');
@@ -2284,7 +2268,12 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
  function toggle(){const opened=app.classList.toggle('drawer-open');btn.setAttribute('aria-expanded',String(opened));btn.setAttribute('aria-label',opened?'Đóng danh mục':'Mở danh mục')}
  btn.addEventListener('click',toggle);
  app.addEventListener('click',e=>{if(e.target===app&&app.classList.contains('drawer-open'))close()});
- sidebar.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',close));
+ sidebar.addEventListener('click',e=>{
+   const item=e.target.closest('.nav button[data-page]');
+   if(!item||!sidebar.contains(item))return;
+   go(item.dataset.page);
+   close();
+ });
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 </script>
