@@ -1072,6 +1072,38 @@ tbody tr:hover{background:#10402e!important}
 #prediction.page:not(.active){display:none!important}
 #prediction.page.active{display:grid!important}
 
+
+/* Special-prize page: compact horizontal dashboard, prevent overflow */
+#special{min-width:0;display:block}
+#special>.grid.stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;margin:0 0 10px!important}
+#special>.grid.twocol{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr)!important;gap:10px!important;margin:0 0 10px!important;align-items:start}
+#special>.card{min-width:0;overflow:hidden;margin:0 0 10px!important}
+#special .card{padding:11px!important;border-radius:11px!important}
+#special .stathead{font-size:10px!important;line-height:1.25!important}
+#special .statnum{font-size:22px!important;line-height:1.1!important;margin:5px 0!important;overflow-wrap:anywhere}
+#special .statfoot{display:none!important}
+#special .sectionhead{margin:0 0 8px!important;gap:6px!important}
+#special .sectionhead h2{font-size:13px!important}
+#special .sectionhead p{display:none!important}
+#special .freqgrid{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:4px!important}
+#special .freqcell{min-width:0!important;padding:5px 1px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:1px!important;border-radius:5px!important}
+#special .freqcell b{font-size:10px!important;line-height:1.1!important}
+#special .freqcell small{font-size:8px!important;line-height:1.1!important}
+#special .tablewrap{max-height:300px!important;overflow:auto!important;min-width:0!important}
+#special table{width:100%!important;min-width:0!important;table-layout:auto!important}
+#special th,#special td{padding:5px 7px!important;font-size:10px!important;white-space:nowrap}
+#special .dbtext{font-weight:800;color:#8de2b2!important}
+@media(max-width:760px){
+ #special>.grid.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #special>.grid.twocol{grid-template-columns:1fr!important}
+ #special .freqgrid{grid-template-columns:repeat(10,minmax(0,1fr))!important}
+ #special .tablewrap{max-height:240px!important}
+}
+@media(max-width:360px){
+ #special .freqgrid{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+ #special .statnum{font-size:20px!important}
+}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
