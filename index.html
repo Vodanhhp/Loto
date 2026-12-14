@@ -888,6 +888,38 @@ tbody tr:hover{background:#142d21!important}
  .app.menu-collapsed .nav button{min-height:40px!important}
 }
 
+
+/* Baotri Mini-inspired navigation: compact top app bar + slide-out drawer */
+.app{display:block!important;min-height:100vh}
+.sidebar{position:fixed!important;inset:0 auto 0 0!important;width:min(310px,86vw)!important;height:100dvh!important;z-index:120!important;overflow-y:auto!important;transform:translateX(-110%);transition:transform .24s ease;box-shadow:0 18px 55px #061d1940;padding:22px 17px!important;border-right:1px solid #31584f!important}
+.app.drawer-open .sidebar{transform:translateX(0)}
+.app.drawer-open:before{content:"";position:fixed;inset:0;background:rgba(5,20,17,.48);backdrop-filter:blur(2px);z-index:110}
+.menu-toggle{display:none!important}
+.main{margin:0!important;width:100%!important;max-width:none!important;padding:0 0 38px!important}
+.loto-appbar{height:76px;display:flex;align-items:center;gap:16px;padding:10px clamp(16px,3vw,32px);background:#176b5c;color:#fff;box-shadow:0 3px 14px #123d3320;position:sticky;top:0;z-index:90}
+.loto-appbar button{width:48px;height:48px;flex:0 0 48px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff18;color:#fff;font-size:25px;display:grid;place-items:center}
+.loto-appbar button:focus-visible{outline:2px solid #d8fff0;outline-offset:3px}
+.loto-appbar strong{font-size:20px;letter-spacing:.2px;line-height:1.2}
+.loto-appbar small{display:block;color:#d2e9e2;font-size:11px;letter-spacing:.7px;margin-top:3px}
+.main-content-wrap{padding:22px clamp(14px,3vw,34px) 40px;max-width:1600px;margin:0 auto}
+.topbar{margin-bottom:22px}
+.sidebar .brand{padding-bottom:20px}
+.sidebar .nav{display:grid!important;grid-template-columns:1fr!important;gap:5px!important;max-height:calc(100dvh - 135px);overflow:auto}
+.sidebar .nav button{width:100%!important;height:auto!important;min-height:44px;justify-content:flex-start!important;white-space:normal!important;text-align:left!important;padding:10px 12px!important;font-size:13px!important;gap:12px!important;background:transparent;border:0}
+.sidebar .nav button i{font-size:17px!important;width:20px!important}
+.sidebar .navlabel{display:block!important}
+.sidebar .sidebottom{display:block!important;position:static;margin:20px 7px 0;padding-top:14px}
+@media(max-width:700px){
+ .loto-appbar{height:68px;padding:8px 14px}
+ .loto-appbar button{width:44px;height:44px;flex-basis:44px}
+ .loto-appbar strong{font-size:18px}
+ .main-content-wrap{padding:17px 13px 30px}
+ .topbar{align-items:flex-start;gap:12px}
+ .top-actions{flex-direction:row;align-items:center}
+ .sidebar{width:min(300px,88vw)!important}
+}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
@@ -1949,4 +1981,25 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
    toggle.querySelector('span:last-child').textContent=collapsed?'Mở menu':'Thu gọn menu';
  });
 })();
-</script></body></html>
+</script>
+<script>
+/* Baotri Mini-style app bar and off-canvas navigation */
+(function(){
+ const app=document.querySelector('.app'),main=document.querySelector('.main'),sidebar=document.querySelector('.sidebar');
+ if(!app||!main||!sidebar)return;
+ const bar=document.createElement('header');
+ bar.className='loto-appbar';
+ bar.innerHTML='<button type="button" aria-label="Mở danh mục" aria-expanded="false">☰</button><div><strong>LotoLab</strong><small>THỐNG KÊ VÀ NGHIÊN CỨU XSMB</small></div>';
+ const content=document.createElement('div');content.className='main-content-wrap';
+ while(main.firstChild)content.appendChild(main.firstChild);
+ main.appendChild(bar);main.appendChild(content);
+ const btn=bar.querySelector('button');
+ function close(){app.classList.remove('drawer-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Mở danh mục')}
+ function toggle(){const opened=app.classList.toggle('drawer-open');btn.setAttribute('aria-expanded',String(opened));btn.setAttribute('aria-label',opened?'Đóng danh mục':'Mở danh mục')}
+ btn.addEventListener('click',toggle);
+ app.addEventListener('click',e=>{if(e.target===app&&app.classList.contains('drawer-open'))close()});
+ sidebar.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',close));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+</script>
+</body></html>
