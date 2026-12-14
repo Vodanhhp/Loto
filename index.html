@@ -1345,6 +1345,25 @@ body{background:radial-gradient(ellipse at 15% -10%,#15365b 0,transparent 44%),#
 #virtual .virtual-number,#virtual .virtual-meta .statnum,#virtual .virtual-meta .muted,#virtual #virtualEvidence,#virtual #virtualDate{color:#a9d9ff!important}
 #virtual .tag{background:#17395d!important;color:#8bc9ff!important}
 
+
+/* Full dashboard audit: neutralize every leftover Emerald background on overview */
+html,body,.app,.main,.page,#overview{background-color:#071426!important;color:#eaf3ff!important}
+#overview .card,#overview .grid.stats>.card,#overview .grid.twocol>.card{
+ background:linear-gradient(145deg,#102541,#0b1c31)!important;
+ background-color:#0d1d33!important;border-color:#29496b!important;
+ box-shadow:0 4px 16px #020b1833!important;color:#eaf3ff!important;
+}
+#overview .stathead,#overview .statnum,#overview .sectionhead h2{color:#eaf3ff!important}
+#overview .statfoot,#overview .sectionhead p{color:#9bb1cc!important}
+#overview .staticon,#overview .tag{background:#17395d!important;color:#8bc9ff!important}
+#overview .number{background:#142d4b!important;border-color:#2b4e73!important;color:#e6f2ff!important}
+#overview .number.db{background:#3a3020!important;border-color:#70582a!important;color:#ffdc91!important}
+#overview .chart{background:transparent!important;border-color:#29496b!important}
+#overview .bar{background:linear-gradient(180deg,#70c4ff,#2478d4)!important}
+#overview .baritem b,#overview .single-bar b{color:#e0efff!important}
+#overview .baritem small,#overview .single-bar small{color:#9bb1cc!important}
+#overview a{color:#69b8ff!important}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
