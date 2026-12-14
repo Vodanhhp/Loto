@@ -1206,6 +1206,11 @@ td{font-size:15px!important}
 /* Hide technical source/status notices from the user interface */
 #notice,.top-actions .pill{display:none!important}
 
+
+/* Single navigation source: one left menu, no duplicate appbar/hamburger */
+.loto-appbar{display:none!important}
+.menu-toggle{display:none!important}
+#mainNav{display:grid!important}
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
@@ -2231,6 +2236,9 @@ async function ensurePageRendered(page){
  initializedPages.add(page);
 }
 function go(page){if(typeof gtag==='function'){const virtualPath='/?page='+encodeURIComponent(page);gtag('event','page_view',{page_title:({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu',about:'Giới thiệu LotoLab'})[page]||page,page_location:window.location.origin+virtualPath,page_path:virtualPath});}document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu',about:'Giới thiệu LotoLab'})[page];window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;ensurePageRendered(page).catch(e=>{console.error(e);toast('Chưa thể dựng mục này: '+e.message)})}
+/* One delegated click handler for all left-menu items */
+$('mainNav').addEventListener('click',e=>{const item=e.target.closest('button[data-page]');if(!item)return;e.preventDefault();e.stopPropagation();go(item.dataset.page)});
+
 $('refreshBtn').addEventListener('click',()=>loadData(true));$('predictionWindow')?.addEventListener('change',renderPrediction);$('convWindow').addEventListener('change',renderConvergence);$('virtualWindow').addEventListener('change',renderVirtualCenter);$('dateFilter').addEventListener('change',renderAllRows);$('resultsPeriod').addEventListener('change',()=>{$('dateFilter').value='';renderAllRows()});$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);$('freqSort').addEventListener('change',renderFreq);
 $('heatFocus').addEventListener('change',e=>renderHeatFocus(e.target.value));$('heatCanvas').addEventListener('mousemove',heatCanvasHover);$('heatCanvas').addEventListener('mouseleave',()=>{$('heatTooltip').textContent='Di chuột lên ô màu để xem tháng, số lần xuất hiện và độ lệch.'});
 $('singleSearch').addEventListener('click',renderSingleNumber);$('singleNumber').addEventListener('keydown',e=>{if(e.key==='Enter')renderSingleNumber()});
@@ -2252,29 +2260,5 @@ updatePageViewCounter();
 
 $('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu…';$('notice').style.display='none';loadData();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
-</script><script>
-/* Baotri Mini-style app bar and off-canvas navigation */
-(function(){
- const app=document.querySelector('.app'),main=document.querySelector('.main'),sidebar=document.querySelector('.sidebar');
- if(!app||!main||!sidebar)return;
- const bar=document.createElement('header');
- bar.className='loto-appbar';
- bar.innerHTML='<button type="button" aria-label="Mở danh mục" aria-expanded="false">☰</button><div><strong>LotoLab</strong><small>THỐNG KÊ VÀ NGHIÊN CỨU XSMB</small></div>';
- const content=document.createElement('div');content.className='main-content-wrap';
- while(main.firstChild)content.appendChild(main.firstChild);
- main.appendChild(bar);main.appendChild(content);
- const btn=bar.querySelector('button');
- function close(){app.classList.remove('drawer-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Mở danh mục')}
- function toggle(){const opened=app.classList.toggle('drawer-open');btn.setAttribute('aria-expanded',String(opened));btn.setAttribute('aria-label',opened?'Đóng danh mục':'Mở danh mục')}
- btn.addEventListener('click',toggle);
- app.addEventListener('click',e=>{if(e.target===app&&app.classList.contains('drawer-open'))close()});
- sidebar.addEventListener('click',e=>{
-   const item=e.target.closest('.nav button[data-page]');
-   if(!item||!sidebar.contains(item))return;
-   go(item.dataset.page);
-   close();
- });
- document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-})();
 </script>
 </body></html>
