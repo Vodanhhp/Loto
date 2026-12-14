@@ -1208,6 +1208,11 @@ td{font-size:15px!important}
 
 
 /* Navigation: desktop sidebar stays fixed; mobile uses an auto-closing drawer */
+@media(min-width:701px){
+ .app{display:grid!important;grid-template-columns:245px minmax(0,1fr)!important;min-height:100vh}
+ .sidebar{position:sticky!important;inset:auto!important;top:0!important;width:auto!important;height:100vh!important;transform:none!important;visibility:visible!important;opacity:1!important;overflow-y:auto!important}
+ .main{display:block!important;grid-column:2!important;grid-row:1!important;width:100%!important;max-width:1600px!important;margin:0 auto!important;padding:30px clamp(18px,3.5vw,52px) 50px!important}
+}
 .loto-appbar{display:none!important}
 #menuToggle{display:none}
 #mainNav{display:grid!important}
