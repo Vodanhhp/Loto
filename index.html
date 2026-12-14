@@ -1202,6 +1202,10 @@ td{font-size:15px!important}
  .number.db{font-size:22px!important}
 }
 
+
+/* Hide technical source/status notices from the user interface */
+#notice,.top-actions .pill{display:none!important}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
@@ -1614,7 +1618,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function nums(draw){return keys.flatMap(k=>(draw.data?.[k]||[]).map(pad2))}
 function dbNum(draw){return pad2((draw.data?.db||[])[0]??'')}
 function freqFor(list,selector=nums){const f=Array(100).fill(0);list.forEach(d=>selector(d).forEach(n=>f[+n]++));return f}
-function setStatus(msg,live=true){$('notice').className='notice'+(live?' live':'');$('notice').innerHTML='<span>'+(live?'✓':'ⓘ')+'</span><div><b>'+(live?'Đã tải dữ liệu GitHub:':'Chưa tải được dữ liệu:')+'</b> '+msg+'</div>';$('statusText').textContent=live?'Kho GitHub':'Lỗi dữ liệu';$('statusDot').style.background=live?'#38d39f':'#e7b85d'}
+function setStatus(msg,live=true){/* Trạng thái nguồn và số kỳ chỉ phục vụ nội bộ, không hiển thị cho người dùng. */$('notice').style.display='none';}
 function parseCsv(csv){
  const lines=csv.trim().split(/\r?\n/),head=lines.shift().split(',');
  const groups={db:['special'],g1:['prize1'],g2:['prize2_1','prize2_2'],g3:Array.from({length:6},(_,i)=>'prize3_'+(i+1)),g4:Array.from({length:4},(_,i)=>'prize4_'+(i+1)),g5:Array.from({length:6},(_,i)=>'prize5_'+(i+1)),g6:Array.from({length:3},(_,i)=>'prize6_'+(i+1)),g7:Array.from({length:4},(_,i)=>'prize7_'+(i+1))};
@@ -2171,20 +2175,20 @@ function lotoModelKey(){const first=draws[0],last=draws[draws.length-1];return [
 async function readTwoClusterCache(){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readonly'),req=tx.objectStore('datasets').get('twoClusterModel');req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}
 async function writeTwoClusterCache(model){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readwrite');tx.objectStore('datasets').put({id:'twoClusterModel',key:lotoModelKey(),model});tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||Error('Không lưu được mô hình hai cụm'))};tx.onabort=()=>{db.close();reject(tx.error||Error('Lưu mô hình bị hủy'))}})}
 async function writeLotoCache(data){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readwrite');tx.objectStore('datasets').put({id:'xsmb',day:lotoCacheDay(),savedAt:Date.now(),draws:data});tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||Error('Không lưu được dữ liệu'))};tx.onabort=()=>{db.close();reject(tx.error||Error('Lưu bộ nhớ tạm bị hủy'))}})}
-async function loadData(forceNetwork=false){if(loading)return;loading=true;setLoadingStage('Đang mở LotoLab','Đang kiểm tra dữ liệu đã lưu trên thiết bị.','Nếu dữ liệu hôm nay đã có, trang sẽ mở mà không tải lại lịch sử.');$('refreshBtn').classList.add('loading');
+async function loadData(forceNetwork=false){if(loading)return;loading=true;setLoadingStage('Đang mở LotoLab','Đang chuẩn bị dữ liệu thống kê.','Vui lòng chờ trong giây lát.');$('refreshBtn').classList.add('loading');
  try{
   if(!forceNetwork){
    try{const cached=await readLotoCache();if(cached&&cached.day===lotoCacheDay()&&Array.isArray(cached.draws)&&cached.draws.length){draws=cached.draws;setStatus('Đã mở bộ nhớ tạm trên thiết bị · '+draws.length.toLocaleString('vi-VN')+' kỳ · lưu lúc '+new Date(cached.savedAt).toLocaleTimeString('vi-VN')+'.');render();return}}
    catch(cacheError){console.warn('LotoLab cache read failed',cacheError)}
   }
-  setLoadingStage('Đang tải dữ liệu lịch sử','LotoLab đang lấy dữ liệu từ kho GitHub và kiểm tra kết quả mới nhất.','Chỉ cần tải đầy đủ lần đầu trong ngày; các lần mở sau sẽ dùng bộ nhớ tạm.');
+  setLoadingStage('Đang cập nhật dữ liệu','LotoLab đang chuẩn bị kết quả mới nhất.','Vui lòng chờ trong giây lát.');
   let historical=[];
   try{const r=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(r.ok)historical=parseCsv(await r.text())}catch(e){console.warn('CSV fallback unavailable',e)}
   let live=[],liveError='';
   try{const r=await fetch(LIVE_API_URL+'&_='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const payload=await r.json();if(payload.success===false)throw Error(payload.error||'API báo lỗi');live=parseLiveApi(payload);if(!live.length)liveError='API chưa có kỳ hoàn tất đủ 27 số'}catch(e){liveError=e.message}
   if(!historical.length&&!live.length)throw Error('Không tải được cả API Xổ Số VN lẫn kho lịch sử GitHub. '+liveError);
   const byDate=new Map(historical.map(d=>[d.date,d]));live.forEach(d=>byDate.set(d.date,d));draws=[...byDate.values()].sort((a,b)=>dateObj(b.date)-dateObj(a.date));twoClusterHistory=[];twoClusterBuildPromise=null;initializedPages.clear();initializedPages.add('overview');
-  setLoadingStage('Đang phân tích toàn bộ lịch sử','Đã tải '+draws.length.toLocaleString('vi-VN')+' kỳ. Chương trình đang tính toán mô hình Hội tụ – Phân kỳ trên toàn bộ chuỗi dữ liệu.','Dữ liệu sẽ được lưu trên thiết bị để những lần mở tiếp theo trong ngày không phải tải lại.');
+  setLoadingStage('Đang xử lý dữ liệu','LotoLab đang cập nhật các thống kê và mô hình phân tích.','Vui lòng chờ trong giây lát.');
   await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
   try{await writeLotoCache(draws)}catch(cacheError){console.warn('LotoLab cache write failed',cacheError)}
   if(live.length)setStatus('Đã tải mới và lưu bộ nhớ tạm · '+live.length+' kỳ từ Xổ Số VN API; tổng kho '+draws.length.toLocaleString('vi-VN')+' kỳ. Kỳ mới nhất: '+draws[0].date+'.');
@@ -2247,7 +2251,7 @@ async function updatePageViewCounter(){
 }
 updatePageViewCounter();
 
-$('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu lịch sử từ GitHub…';loadData();
+$('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu…';$('notice').style.display='none';loadData();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
 </script><script>
 /* Sidebar expand/collapse; existing menu click still handles mobile navigation state */
