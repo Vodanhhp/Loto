@@ -861,6 +861,33 @@ tbody tr:hover{background:#142d21!important}
  .main{padding:14px 7px 25px!important}
 }
 
+
+/* Hamburger collapse control for the classic left sidebar */
+.menu-toggle{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;margin:12px 0!important;padding:10px 12px!important;border:1px solid #285b45!important;border-radius:9px!important;background:#123b2b!important;color:#eafff3!important;font-size:13px!important;cursor:pointer!important}
+.menu-toggle:hover{background:#19543c!important}
+.menu-toggle .hamburger-icon{font-size:19px;line-height:1}
+.app.menu-collapsed{grid-template-columns:76px minmax(0,1fr)!important}
+.app.menu-collapsed .sidebar{width:76px!important;padding:18px 9px!important}
+.app.menu-collapsed .brand{justify-content:center!important;padding:0 0 16px!important}
+.app.menu-collapsed .brand>div,.app.menu-collapsed .navlabel,.app.menu-collapsed .menu-toggle span,.app.menu-collapsed .sidebottom{display:none!important}
+.app.menu-collapsed .menu-toggle{justify-content:center!important;padding:9px 4px!important}
+.app.menu-collapsed .nav button{justify-content:center!important;gap:0!important;padding:9px 2px!important;font-size:0!important}
+.app.menu-collapsed .nav button i{font-size:18px!important;flex:0 0 auto!important}
+.app.menu-collapsed .main{grid-column:2!important}
+@media(min-width:701px){
+ .app.menu-collapsed .sidebar{width:76px!important}
+}
+@media(max-width:700px){
+ .app{grid-template-columns:190px minmax(0,1fr)!important}
+ .app .sidebar{width:190px!important}
+ .app.menu-collapsed{grid-template-columns:58px minmax(0,1fr)!important}
+ .app.menu-collapsed .sidebar{width:58px!important;padding:12px 6px!important}
+ .app.menu-collapsed .brand{justify-content:center!important}
+ .app.menu-collapsed .brand-logo{width:34px!important;height:34px!important}
+ .app.menu-collapsed .menu-toggle{margin:10px 0!important;padding:8px 2px!important}
+ .app.menu-collapsed .nav button{min-height:40px!important}
+}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
@@ -1908,4 +1935,18 @@ updatePageViewCounter();
 
 $('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu lịch sử từ GitHub…';loadData();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
+</script><script>
+/* Sidebar expand/collapse; existing menu click still handles mobile navigation state */
+(function(){
+ const app=document.querySelector('.app');
+ const toggle=document.getElementById('menuToggle');
+ if(!app||!toggle)return;
+ toggle.innerHTML='<span class="hamburger-icon" aria-hidden="true">☰</span><span>Thu gọn menu</span>';
+ toggle.setAttribute('aria-label','Thu gọn hoặc mở rộng menu');
+ toggle.addEventListener('click',function(){
+   const collapsed=app.classList.toggle('menu-collapsed');
+   toggle.setAttribute('aria-expanded',String(!collapsed));
+   toggle.querySelector('span:last-child').textContent=collapsed?'Mở menu':'Thu gọn menu';
+ });
+})();
 </script></body></html>
