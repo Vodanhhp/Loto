@@ -9,7 +9,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
 gtag('config','G-9YV5XPHLJ3');
 </script>
-<meta name="theme-color" content="#102f2b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#07130d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="description" content="LotoLab – Thống kê và nghiên cứu XSMB: dữ liệu, chu kỳ, hội tụ – phân kỳ và bản đồ tâm ảo.">
   <link rel="canonical" href="https://loto.vieclamhp247.com/">
   <meta property="og:locale" content="vi_VN">
@@ -1483,6 +1483,266 @@ tbody tr:hover{background:#f7faf9!important}
 @media(max-width:900px){
  .sidebar{background:#102f2b!important}
  .app.drawer-open .sidebar{box-shadow:0 12px 35px rgba(10,38,33,.24)!important}
+}
+
+
+/* DARK EMERALD — final site-wide palette, overrides all legacy page themes */
+:root{
+ color-scheme:dark!important;
+ --bg:#07130d!important;
+ --panel:#0d1e14!important;
+ --panel2:#12281a!important;
+ --line:#254332!important;
+ --text:#e5f3e9!important;
+ --muted:#9ab5a2!important;
+ --green:#35c978!important;
+ --blue:#35c978!important;
+ --gold:#8fcea5!important;
+ --red:#83c99a!important;
+ --emerald-950:#06110b;
+ --emerald-900:#0a1a11;
+ --emerald-850:#0d2116;
+ --emerald-800:#122a1b;
+ --emerald-700:#1b3b27;
+ --emerald-500:#25864d;
+ --emerald-400:#35c978;
+ --emerald-300:#7be0a5;
+}
+html,body{
+ background:#07130d!important;color:#e5f3e9!important;
+ color-scheme:dark!important;
+}
+body{
+ background:radial-gradient(ellipse at 12% -12%,#163b25 0,transparent 42%),linear-gradient(180deg,#07130d,#09180f 70%,#07130d)!important;
+ font-family:'Be Vietnam Pro',Arial,sans-serif!important;
+}
+.app,.main,.main-content-wrap,.page,.page.active,
+#overview,#results,#frequency,#gan,#prediction,#special,#convergence,
+#virtual,#motion,#heatmap,#single-number,#research,#about{
+ background:transparent!important;color:#e5f3e9!important;
+}
+.main{color:#e5f3e9!important}
+.sidebar{
+ background:linear-gradient(180deg,#0b2115 0%,#07170e 100%)!important;
+ border-right:1px solid #254332!important;color:#e5f3e9!important;
+ box-shadow:10px 0 32px #0008!important;
+}
+.sidebar .brand{background:transparent!important;border-color:#254332!important}
+.brand b,.sidebar .brand b{color:#f0faf3!important}
+.brand small,.navlabel,.sidebottom,.sidebar .navlabel{color:#91b79d!important}
+.brandmark,.brand-logo{
+ background:linear-gradient(145deg,#39d17c,#176b3c)!important;
+ color:#04150a!important;border:1px solid #58df91!important;
+ box-shadow:0 0 20px #2fc97833!important;
+}
+.nav button,.sidebar .nav button,.nav button:visited{
+ background:#0e2417!important;border:1px solid #1d3a28!important;
+ color:#c7dfce!important;box-shadow:none!important;
+}
+.nav button i,.sidebar .nav button i{color:#83c99a!important}
+.nav button.active,.nav button:hover,.nav button:focus-visible,
+.sidebar .nav button.active,.sidebar .nav button:hover{
+ background:linear-gradient(100deg,#17452a,#12351f)!important;
+ border-color:#347c4d!important;color:#f4fff7!important;
+}
+.nav button.active,.sidebar .nav button.active{
+ box-shadow:inset 3px 0 #45dc86,0 3px 12px #0003!important;
+}
+.menu-toggle,#menuToggle{
+ background:#17452a!important;border:1px solid #347c4d!important;
+ color:#effff4!important;
+}
+.topbar{
+ background:#0b1b12f2!important;border-color:#254332!important;
+ color:#e5f3e9!important;box-shadow:0 4px 18px #0003!important;
+}
+.topbar h1,.sectionhead h2,.card h2,.card h3,.brand b,
+.page h1,.page h2,.page h3{color:#edf8f0!important}
+.eyebrow,.statusdot,.statfoot strong,.staticon,.tag{color:#69d994!important}
+.pill{
+ background:#10251a!important;border-color:#2a4b35!important;color:#b8d3c0!important;
+}
+.card,.panel,.statcard,.loading-card,.probability-forecast-card,
+.prediction-number-card,.about-card,.heat-insight .card,
+.motion-grid .card,.cluster-summary .card,.virtual-meta .card{
+ background:linear-gradient(145deg,#10251a,#0b1c12)!important;
+ background-color:#0d1e14!important;border:1px solid #254332!important;
+ color:#e5f3e9!important;box-shadow:0 5px 18px #0005!important;
+}
+.card p,.card label,.card span,.panel p,.panel label{color:inherit}
+.stathead,.statfoot,.muted,.prizelabel,.sectionhead p,
+.stat-card small,.stat-card span,.footer,.motion-chart small{
+ color:#9ab5a2!important;
+}
+.statnum,.statfoot strong,.staticon,.tag{color:#69d994!important}
+.staticon,.tag{
+ background:#153b25!important;border:1px solid #28583a!important;
+}
+button,.btn,.btn.primary,.primary-btn{
+ background:#17472b!important;border:1px solid #347c4d!important;
+ color:#effff4!important;
+}
+button:hover,.btn:hover,.btn.primary:hover,.primary-btn:hover{
+ background:#205d37!important;border-color:#48a96a!important;
+}
+.soft-btn,.filters button.active,.segmented button.active,
+button[aria-pressed="true"]{
+ background:#173c26!important;border-color:#347c4d!important;color:#dff8e7!important;
+}
+button:disabled{opacity:.48!important}
+input,select,textarea,
+.filters input,.filters select,.heat-focus select,
+#virtualWindow,#predictionWindow,#freqRange,#freqSort,
+#convWindow,#dateFilter,#resultsPeriod{
+ background:#091a10!important;border:1px solid #2a4b35!important;
+ color:#e5f3e9!important;accent-color:#35c978!important;
+}
+input::placeholder,textarea::placeholder{color:#789783!important}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid #35c97855!important;border-color:#35c978!important;
+}
+option{background:#0d1e14!important;color:#e5f3e9!important}
+table{color:#e5f3e9!important;border-color:#254332!important}
+table th,th{
+ background:#132b1c!important;color:#a9cbb4!important;
+ border-color:#294b35!important;
+}
+table td,td{
+ background:transparent!important;color:#d7eadc!important;
+ border-color:#203c2a!important;
+}
+tbody tr:hover{background:#173322!important}
+.resultbox,.chart,.tablewrap,.heat-scroll,.motion-chart,
+.motion-table,.cluster-chart,.cluster-track{
+ background:#0a1b11!important;border-color:#254332!important;
+}
+.number,.freqcell,.virtual-cell,.cluster-num{
+ background:#142d1d!important;border:1px solid #2b5137!important;
+ color:#dff3e5!important;
+}
+.number.db,.dbtext{
+ background:#1b3a25!important;border-color:#3d744d!important;color:#a9e6ba!important;
+}
+.freqcell.hot,.virtual-cell.focus{
+ background:#1d5833!important;border-color:#42bd70!important;color:#f1fff5!important;
+ box-shadow:0 0 12px #35c97822!important;
+}
+.freqcell.cold{
+ background:#102519!important;border-color:#294b35!important;color:#a9cbb4!important;
+}
+.freqcell small{color:#9ab5a2!important}
+.bar,.bar span,.progress-bar,.probability-fill{
+ background:linear-gradient(90deg,#1b8d4b,#49d883)!important;
+}
+.baritem b,.single-bar b{color:#e5f3e9!important}
+.baritem small,.single-bar small{color:#9ab5a2!important}
+.virtual-hero{
+ background:radial-gradient(circle at 50% 40%,#1b5833,#0a1b11 74%)!important;
+ border:1px solid #2b6540!important;
+}
+.virtual-number{
+ color:#7be0a5!important;text-shadow:0 0 22px #35c97855!important;
+}
+.virtual-cell.focus{
+ background:#1c5934!important;border-color:#58d88a!important;
+ color:#f1fff5!important;
+}
+.cluster-num.a,.cluster-num.b,.cluster-num.center-a,.cluster-num.center-b{
+ background:#17452a!important;color:#dff8e7!important;
+ outline-color:#45bd70!important;
+}
+.cluster-num.b,.cluster-num.center-b{
+ background:#193d28!important;color:#c7e8d0!important;
+ outline-color:#348653!important;
+}
+.motion-note,.notice{
+ background:#142b1c!important;color:#c9e8d2!important;
+ border-color:#315d3d!important;
+}
+.notice.live{
+ background:#12351f!important;color:#b9efca!important;
+ border-color:#347c4d!important;
+}
+.toast{
+ background:#10291a!important;color:#eaffef!important;
+ border:1px solid #347c4d!important;box-shadow:0 8px 28px #0008!important;
+}
+.loading-overlay{background:#06110beF!important}
+.loading-card{background:#0d2116!important;border-color:#2a5538!important}
+.loading-title{color:#edf8f0!important}
+.loading-message,.loading-foot{color:#a9cbb4!important}
+.loading-spinner{border-color:#254332!important;border-top-color:#35c978!important}
+.loading-track{background:#1a3523!important}
+.loading-track span{background:#35c978!important}
+a,.page a,#about a,#overview a{color:#69d994!important}
+a:hover{color:#a0efba!important}
+hr,.divider{border-color:#254332!important}
+::selection{background:#267c49!important;color:#fff!important}
+#overview .card,#overview .grid.stats>.card,#overview .grid.twocol>.card,
+#virtual .card,#virtual .virtual-meta .card,
+#convergence .card,#motion .card,#heatmap .card,
+#prediction .probability-forecast-card,#prediction .prediction-number-card,
+#about .about-card{
+ background:linear-gradient(145deg,#10251a,#0b1c12)!important;
+ border-color:#254332!important;color:#e5f3e9!important;
+}
+#overview .stathead,#overview .statnum,#overview .sectionhead h2,
+#prediction .probability-forecast-card td,
+#prediction .prediction-number-card strong,
+#about .about-card h2,#about .about-card h3{
+ color:#e5f3e9!important;
+}
+#overview .statfoot,#overview .sectionhead p,
+#virtual .virtual-meta .muted,#virtual #virtualEvidence,
+#virtual #virtualDate{color:#9ab5a2!important}
+#overview .staticon,#overview .tag,#virtual .tag{
+ background:#153b25!important;color:#69d994!important;
+}
+#overview .number,#prediction .prediction-number-card{
+ background:#142d1d!important;border-color:#2b5137!important;
+}
+#overview .number.db{background:#1b3a25!important;color:#a9e6ba!important;border-color:#3d744d!important}
+#overview .bar{background:linear-gradient(180deg,#49d883,#176b3c)!important}
+#overview .baritem b,#overview .single-bar b{color:#e5f3e9!important}
+#overview .baritem small,#overview .single-bar small{color:#9ab5a2!important}
+#virtual .virtual-hero{
+ background:radial-gradient(circle at 50% 40%,#1b5833,#0a1b11 74%)!important;
+ border-color:#2b6540!important;
+}
+#virtual .virtual-number,#virtual .virtual-meta .statnum{
+ color:#7be0a5!important;text-shadow:0 0 18px #35c97833!important;
+}
+#virtual .virtual-cell,#virtual #virtualWindow{
+ background:#142d1d!important;border-color:#2b5137!important;color:#dff3e5!important;
+}
+#virtual .virtual-cell.focus{background:#1c5934!important;border-color:#58d88a!important}
+#convergence .cluster-num.a,#convergence .cluster-num.center-a,
+#convergence .cluster-num.b,#convergence .cluster-num.center-b{
+ background:#17452a!important;color:#dff8e7!important;outline-color:#45bd70!important;
+}
+#prediction .probability-forecast-card th{background:#132b1c!important;color:#a9cbb4!important}
+#prediction .probability-forecast-card .probability-value{color:#69d994!important}
+#prediction .probability-forecast-card .probability-track{background:#1a3523!important}
+#prediction .probability-forecast-card .probability-fill{background:linear-gradient(90deg,#1b8d4b,#49d883)!important}
+#prediction .prediction-number-card.high{background:#1b462a!important;border-color:#3d8954!important}
+#prediction .prediction-number-card.mid{background:#163722!important;border-color:#315f3d!important}
+#prediction .prediction-number-card.low{background:#102519!important;border-color:#254332!important}
+#special .dbtext{color:#a9e6ba!important}
+#about .about-card .about-lead,#about .about-card .about-contact,
+#about .about-card .about-contact span{color:#c8dfcf!important}
+/* SVG charts and canvas labels: keep all data accents in the emerald family */
+svg text{fill:#a9cbb4!important}
+svg .axis text,svg .tick text{fill:#9ab5a2!important}
+svg .grid line,svg .domain,svg .tick line{stroke:#294b35!important}
+svg [fill="#69b8ff"],svg [fill="#4da3ff"],svg [fill="#318ee8"],
+svg [fill="#2478d4"],svg [fill="#536fc1"],svg [fill="#bd8cf2"],
+svg [stroke="#69b8ff"],svg [stroke="#4da3ff"],svg [stroke="#318ee8"],
+svg [stroke="#2478d4"],svg [stroke="#536fc1"],svg [stroke="#bd8cf2"]{
+ fill:#35c978!important;stroke:#35c978!important;
+}
+@media(max-width:900px){
+ .sidebar{background:linear-gradient(180deg,#0b2115,#07170e)!important}
+ .app.drawer-open .sidebar{box-shadow:0 12px 35px #0009!important}
 }
 
 </style>
