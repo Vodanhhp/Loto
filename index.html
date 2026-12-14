@@ -1066,6 +1066,12 @@ tbody tr:hover{background:#10402e!important}
  #virtual .virtual-number{font-size:48px!important}
 }
 
+
+/* Keep prediction page hidden whenever it is not the active page.
+   Its compact grid layout must not override the shared page visibility rule. */
+#prediction.page:not(.active){display:none!important}
+#prediction.page.active{display:grid!important}
+
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
