@@ -1207,23 +1207,32 @@ td{font-size:15px!important}
 #notice,.top-actions .pill{display:none!important}
 
 
-/* Single navigation source: one left menu, no duplicate appbar/hamburger */
+/* Navigation: desktop sidebar stays fixed; mobile uses an auto-closing drawer */
 .loto-appbar{display:none!important}
-.menu-toggle{display:none!important}
+#menuToggle{display:none}
 #mainNav{display:grid!important}
-
-/* Fix: keep the single left menu visible; no hidden drawer dependency */
-.sidebar{transform:none!important;visibility:visible!important;opacity:1!important;left:0!important}
-.app.drawer-open:before{display:none!important;content:none!important}
+.page:not(.active){display:none!important}
+.page.active{display:block!important}
+#prediction.page.active{display:grid!important}
+#about.page.active{display:grid!important}
 @media(max-width:700px){
- .app{display:grid!important;grid-template-columns:190px minmax(0,1fr)!important}
- .sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:190px!important;height:100vh!important;transform:none!important;visibility:visible!important;z-index:100!important}
- .main{grid-column:2!important;grid-row:1!important;width:100%!important;margin:0!important}
+ .app{display:block!important;min-height:100vh}
+ .sidebar{position:fixed!important;inset:0 auto 0 0!important;width:min(310px,86vw)!important;height:100dvh!important;z-index:120!important;overflow-y:auto!important;transform:translateX(-110%)!important;visibility:hidden!important;opacity:1!important;transition:transform .24s ease,visibility .24s ease!important;box-shadow:0 18px 55px #061d1940;padding:18px 14px!important}
+ .app.drawer-open .sidebar{transform:translateX(0)!important;visibility:visible!important}
+ .app.drawer-open:before{content:""!important;display:block!important;position:fixed!important;inset:0!important;background:rgba(5,20,17,.48)!important;backdrop-filter:blur(2px);z-index:110!important}
+ #menuToggle{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;margin:0 8px 0 0!important;padding:0!important;border:1px solid #398b65!important;border-radius:10px!important;background:#0b6545!important;color:#eafff2!important;font-size:23px!important;line-height:1!important}
+ .topbar{display:flex!important;align-items:center!important;gap:8px!important;margin-bottom:18px!important}
+ .topbar>div:first-of-type{min-width:0;flex:1}
+ .topbar h1{font-size:24px!important}
+ .main{display:block!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;max-width:none!important;margin:0!important;padding:18px 13px 32px!important}
+ .main-content-wrap{width:100%!important;max-width:none!important;padding:0!important}
+ .sidebar .nav{display:grid!important;grid-template-columns:1fr!important;gap:5px!important;max-height:calc(100dvh - 120px)!important;overflow-y:auto!important}
+ .sidebar .nav button{width:100%!important;min-height:44px!important;justify-content:flex-start!important;white-space:normal!important;text-align:left!important;padding:10px 12px!important;font-size:16px!important;gap:0!important}
+ .sidebar .nav button i{display:none!important}
+ .sidebar .navlabel{display:block!important}
+ .sidebar .sidebottom{display:block!important;position:static!important;margin:18px 7px 0!important}
 }
-@media(max-width:390px){
- .app{grid-template-columns:176px minmax(0,1fr)!important}
- .sidebar{width:176px!important}
-}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
 </style>
 </head>
 <body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
@@ -1239,7 +1248,6 @@ td{font-size:15px!important}
 <aside class="sidebar">
  <div class="brand"><img class="brand-logo" src="/icon-247.svg" alt="247"><div><b>LotoLab</b><small>HỆ SINH THÁI 247</small></div></div>
  <div class="navlabel">KHÔNG GIAN LÀM VIỆC</div>
- <button class="menu-toggle" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false">☰ <span>Danh mục chức năng</span></button>
  <nav class="nav" id="mainNav" aria-label="Menu chức năng">
   <button class="active" title="Tổng quan" aria-label="Tổng quan" data-page="overview"><i>◫</i>Tổng quan</button>
   <button title="Sổ kết quả" aria-label="Sổ kết quả" data-page="results"><i>▤</i>Sổ kết quả</button>
@@ -1258,7 +1266,7 @@ td{font-size:15px!important}
  <div class="sidebottom">LOTO LAB · BẢN DEMO 0.1<br>Phân tích dữ liệu lịch sử XSMB</div>
 </aside>
 <main class="main">
- <header class="topbar"><div><div class="eyebrow">LOTTERY DATA INTELLIGENCE</div><h1 id="pageTitle">Tổng quan XSMB</h1></div><div class="top-actions"><span class="pill"><span class="statusdot" id="statusDot"></span><span id="statusText">Đang kết nối dữ liệu</span></span><button class="btn" id="refreshBtn">↻ Làm mới</button></div></header>
+ <header class="topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Mở danh mục">☰</button><div><div class="eyebrow">LOTTERY DATA INTELLIGENCE</div><h1 id="pageTitle">Tổng quan XSMB</h1></div><div class="top-actions"><span class="pill"><span class="statusdot" id="statusDot"></span><span id="statusText">Đang kết nối dữ liệu</span></span><button class="btn" id="refreshBtn">↻ Làm mới</button></div></header>
  <div class="notice" id="notice"><span>ⓘ</span><div><b>Chế độ xem trước:</b> số liệu mẫu chỉ để kiểm tra giao diện và chức năng, không phải kết quả xổ số thực tế.</div></div>
  <section class="page" id="about" aria-label="Giới thiệu LotoLab">
   <div class="card about-card">
@@ -2248,9 +2256,11 @@ async function ensurePageRendered(page){
  else if(page==='single-number'){$('singleMessage').textContent='Nhập số từ 00 đến 99 để bắt đầu thống kê.'}
  initializedPages.add(page);
 }
-function go(page){if(typeof gtag==='function'){const virtualPath='/?page='+encodeURIComponent(page);gtag('event','page_view',{page_title:({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu',about:'Giới thiệu LotoLab'})[page]||page,page_location:window.location.origin+virtualPath,page_path:virtualPath});}document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu',about:'Giới thiệu LotoLab'})[page];window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;ensurePageRendered(page).catch(e=>{console.error(e);toast('Chưa thể dựng mục này: '+e.message)})}
+function go(page){if(typeof gtag==='function'){const virtualPath='/?page='+encodeURIComponent(page);gtag('event','page_view',{page_title:({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu',about:'Giới thiệu LotoLab'})[page]||page,page_location:window.location.origin+virtualPath,page_path:virtualPath});}const targetPage=$(page);if(!targetPage||!targetPage.classList.contains('page'))return;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));targetPage.classList.add('active');document.querySelector('.app')?.classList.remove('drawer-open');$('menuToggle')?.setAttribute('aria-expanded','false');$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu',about:'Giới thiệu LotoLab'})[page];window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;ensurePageRendered(page).catch(e=>{console.error(e);toast('Chưa thể dựng mục này: '+e.message)})}
 /* One delegated click handler for all left-menu items */
+const appShell=document.querySelector('.app');$('menuToggle')?.addEventListener('click',()=>{const opened=appShell.classList.toggle('drawer-open');$('menuToggle').setAttribute('aria-expanded',String(opened));});
 $('mainNav').addEventListener('click',e=>{const item=e.target.closest('button[data-page]');if(!item)return;e.preventDefault();e.stopPropagation();go(item.dataset.page)});
+appShell?.addEventListener('click',e=>{if(e.target===appShell&&appShell.classList.contains('drawer-open')){appShell.classList.remove('drawer-open');$('menuToggle')?.setAttribute('aria-expanded','false')}});
 
 $('refreshBtn').addEventListener('click',()=>loadData(true));$('predictionWindow')?.addEventListener('change',renderPrediction);$('convWindow').addEventListener('change',renderConvergence);$('virtualWindow').addEventListener('change',renderVirtualCenter);$('dateFilter').addEventListener('change',renderAllRows);$('resultsPeriod').addEventListener('change',()=>{$('dateFilter').value='';renderAllRows()});$('clearDate').addEventListener('click',()=>{$('dateFilter').value='';renderAllRows()});$('freqRange').addEventListener('change',renderFreq);$('freqSort').addEventListener('change',renderFreq);
 $('heatFocus').addEventListener('change',e=>renderHeatFocus(e.target.value));$('heatCanvas').addEventListener('mousemove',heatCanvasHover);$('heatCanvas').addEventListener('mouseleave',()=>{$('heatTooltip').textContent='Di chuột lên ô màu để xem tháng, số lần xuất hiện và độ lệch.'});
