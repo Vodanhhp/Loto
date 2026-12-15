@@ -1878,12 +1878,15 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
    <p id="predictionMethod" class="muted" style="font-size:11px;line-height:1.6;margin:7px 0 0"></p>
   </div>
   <div class="card" style="margin-bottom:16px">
-   <div class="sectionhead"><div><h2>Kết quả kiểm định mô hình</h2><p>Walk-forward 365 kỳ, chỉ dùng dữ liệu quá khứ cho từng lượt dự đoán</p></div></div>
+   <div class="sectionhead"><div><h2>Kiểm định dự đoán · 100 vòng mới</h2><p>Walk-forward 365 kỳ cuối · mỗi lần chỉ dùng dữ liệu có trước ngày dự đoán</p></div></div>
    <div class="grid stats" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0">
-    <div class="card"><div class="stathead">Top 10 mô hình · trung bình</div><div class="statnum">2,732</div><div class="statfoot">Số lần xuất hiện trong 26 vị trí mỗi kỳ</div></div>
-    <div class="card"><div class="stathead">Mốc tham chiếu đều</div><div class="statnum">2,600</div><div class="statfoot">Số lần/kỳ nếu chọn ngẫu nhiên 10 số</div></div>
+    <div class="card"><div class="stathead">Top 10 · cửa sổ 60 kỳ</div><div class="statnum">2,729</div><div class="statfoot">Lượt xuất hiện trung bình/kỳ</div></div>
+    <div class="card"><div class="stathead">Top 10 · cửa sổ 365 kỳ</div><div class="statnum">2,693</div><div class="statfoot">Lượt xuất hiện trung bình/kỳ</div></div>
+    <div class="card"><div class="stathead">Mốc tham chiếu đều</div><div class="statnum">2,600</div><div class="statfoot">Lượt/kỳ với 10 số chọn</div></div>
+    <div class="card"><div class="stathead">CI 95% · cửa sổ 365</div><div class="statnum" style="font-size:20px">−0,063 → +0,288</div><div class="statfoot">Bootstrap block 30 kỳ, chứa 0</div></div>
    </div>
-   <p class="muted" style="font-size:11px;line-height:1.6;margin:12px 0 0">Mức vượt mốc: +0,132 số/kỳ; khoảng tin cậy bootstrap 95%: −0,049 đến +0,312, vẫn chứa 0. Chưa xác nhận được lợi thế dự báo ổn định. Vì vậy giữ nguyên trọng số và quy tắc mô hình, không tự nâng điểm thành xác suất thắng.</p>
+   <p class="muted" style="font-size:11px;line-height:1.6;margin:12px 0 0">Cửa sổ 60 kỳ là kết quả tốt nhất trong sáu cửa sổ được so sánh (mức vượt mốc +0,129 lượt/kỳ), nhưng CI 95% bootstrap block 10 vẫn chứa 0 (−0,016 đến +0,271). Tín hiệu này chỉ đáng theo dõi, chưa đủ xác nhận lợi thế dự báo. Tự tương quan lag 1 của biến động khoảng cách hai tâm là −0,522 nhưng mới là đặc tính hình học, chưa chứng minh khả năng dự báo kết quả. Tỷ lệ kỳ sau theo nhóm gan dao động gần nhau, khoảng 22,9–23,5%. Giữ nguyên trọng số và quy tắc mô hình; điểm xếp hạng không phải xác suất thắng.</p>
+   <p class="muted" style="font-size:10px;line-height:1.5;margin:8px 0 0">Nguồn: 7.644 kỳ đến 14/12/2026 · nghiên cứu bổ sung 100/100 vòng · chi tiết tại research/session-2026-12-15-next-100-rounds.md.</p>
   </div>
  </section>
 <section class="page" id="special">
