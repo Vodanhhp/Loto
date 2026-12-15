@@ -781,3 +781,17 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Việc tiếp theo khi mở lại: (1) xác minh trạng thái commit và chạy lại audit trên CSV mới nhất; (2) xây dựng null bảo toàn tần suất biên từng số và phụ thuộc ngắn hạn, chạy lại toàn bộ pipeline hội tụ/phân kỳ; (3) tiếp tục chờ các kỳ tương lai đủ điều kiện cho thử nghiệm +4; (4) chỉ báo cáo kết quả, chưa tích hợp khi chưa đạt tiêu chí đã khóa.
 - Quyết định bảo toàn mô hình: không thay đổi trọng số tổng hợp, công thức, số lượng ứng viên, danh sách dự đoán hay bảng xác suất nền. Không triển khai thay đổi giao diện trong phiên lưu nhật ký này.
 - Trạng thái phiên: tạm dừng theo yêu cầu người dùng; giữ nguyên các giao thức và mốc nghiên cứu để tiếp tục ở phiên sau.
+
+
+
+## 2026-12-15 — Cập nhật dữ liệu, kiểm tra tiến cứu và snapshot dự đoán
+
+- Nguồn CSV công khai: `https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis/blob/main/data/xsmb-2-digits.csv`; kiểm tra ngày 15/12/2026, có 7.644 kỳ từ 01/10/2005 đến 14/12/2026.
+- Audit schema: đúng 28 cột; 7.644 dòng hợp lệ; 0 dòng lỗi; 0 ngày trùng. Có 24 khoảng trống ngày lịch (được báo cáo riêng, không coi là lỗi vì +4 tính theo thứ tự kỳ quay hoàn tất).
+- Giao thức tiến cứu +4 đã khóa với mốc sau 09/12/2026: hiện có 5 kỳ sau mốc; mới có 1 mốc neo đủ bốn kỳ tương lai là 10/12/2026 (các kỳ tiếp theo đến 14/12). Chưa đạt 200 mốc hiệu chuẩn và 300 mốc xác nhận; không mở outcome +4, không chạy kiểm định kết quả và không thay đổi mô hình.
+- Chạy lại đúng thuật toán hai cụm và ghép nhãn liên tiếp trên toàn bộ 7.644 kỳ, dùng 26 số G1–G7, không gồm ĐB. Hai tâm kỳ 14/12: 84 và 28; bán kính trung bình tương ứng 11,64 và 11,00; khoảng cách hai tâm 44. Trung bình khoảng cách toàn chuỗi 44,945; bán kính trung bình toàn chuỗi 10,423.
+- So sánh cửa sổ 7 kỳ mới nhất với 7 kỳ liền trước: khoảng cách hai tâm thay đổi -0,571 (có co lại nhẹ theo mô tả). Điểm co cụm 0,583; điểm hội tụ 0,511; vị trí lịch sử 0,519; điểm tổng hợp điều chỉnh số lượng 0,542, cho 15 ứng viên. Đây là điểm quy mô danh sách, không phải xác suất.
+- Tâm ảo 7 kỳ = 32, nhưng kiểm định hướng tâm Rayleigh p=0,587 và quét mật độ sau hiệu chỉnh p=0,906; không đạt. Do đó virtualStrength=0 và thành phần tâm ảo 25% không đóng góp vào điểm số lần này.
+- Snapshot mô hình tổng hợp cho kỳ 15/12/2026 (điểm giảm dần): 29, 84, 32, 78, 92, 26, 30, 83, 80, 35, 82, 85, 86, 24, 31.
+- Bảng xác suất nền tham khảo 365 kỳ, theo định nghĩa một số có ít nhất một lần xuất hiện trong 27 kết quả mỗi kỳ và prior co rút strength 30: top 10 là 52 (29,91%), 91 (28,90%), 14 (28,39%), 83 (27,63%), 94 (27,38%), 17 (27,13%), 95 (27,13%), 13 (26,62%), 48 (26,37%), 09 (26,11%). Đây là ước tính tần suất co rút chưa hiệu chuẩn; không nhập chung với điểm mô hình tổng hợp.
+- Quyết định: không thay đổi trọng số 40/25/20/15, ngưỡng, số lượng ứng viên, baseline hoặc giao diện. Không đưa các nghiên cứu co/giãn và chuyển cụm chưa xác nhận vào dự đoán. Tiếp tục thu thập các kỳ mới để tăng số mốc tiến cứu; chỉ mở phân tích +4 khi đủ cỡ mẫu theo giao thức.
