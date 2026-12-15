@@ -1861,19 +1861,29 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
  </section>
  <section class="page" id="prediction">
   <div class="card probability-forecast-card" style="margin-bottom:16px">
-   <div class="sectionhead"><div><h2>Xác suất tham khảo</h2></div></div>
+   <div class="sectionhead"><div><h2>Xác suất tham khảo</h2><p>10 số có tỷ lệ xuất hiện lịch sử cao nhất trong cửa sổ đã chọn</p></div></div>
    <div class="filters" role="group" aria-label="Cửa sổ dữ liệu" style="margin:0 0 10px">
     <button class="btn primary" type="button" data-prob-window="all" aria-pressed="true">Toàn bộ</button>
     <button class="btn" type="button" data-prob-window="365" aria-pressed="false">365 kỳ</button>
     <button class="btn" type="button" data-prob-window="30" aria-pressed="false">30 kỳ</button>
    </div>
-   <div class="tablewrap"><table><thead><tr><th>Số</th><th>Xác suất</th></tr></thead><tbody id="probabilityForecastRows"><tr><td colspan="2" class="empty">Đang tính…</td></tr></tbody></table></div>
+   <div class="tablewrap"><table><thead><tr><th>Số</th><th>Tỷ lệ tham khảo</th></tr></thead><tbody id="probabilityForecastRows"><tr><td colspan="2" class="empty">Đang tính…</td></tr></tbody></table></div>
    <p id="probabilityForecastMeta" class="muted" style="font-size:10px;margin:8px 0 0"></p>
-   <p id="probabilityForecastNote" style="display:none"></p>
+   <p id="probabilityForecastNote" class="muted" style="font-size:11px;line-height:1.55;margin:7px 0 0"></p>
   </div>
   <div class="card" style="margin-bottom:16px">
-   <div class="sectionhead"><div><h2>Bộ số dự đoán</h2></div></div>
+   <div class="sectionhead"><div><h2>Bộ số dự đoán hôm nay</h2><p>Danh sách xếp hạng theo điểm tổng hợp của mô hình hiện tại</p></div></div>
    <div id="predictionNumbers" class="prediction-number-grid" aria-label="Các con số dự đoán"></div>
+   <p id="predictionMeta" class="muted" style="font-size:11px;line-height:1.5;margin:12px 0 0"></p>
+   <p id="predictionMethod" class="muted" style="font-size:11px;line-height:1.6;margin:7px 0 0"></p>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Kết quả kiểm định mô hình</h2><p>Walk-forward 365 kỳ, chỉ dùng dữ liệu quá khứ cho từng lượt dự đoán</p></div></div>
+   <div class="grid stats" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0">
+    <div class="card"><div class="stathead">Top 10 mô hình · trung bình</div><div class="statnum">2,732</div><div class="statfoot">Số lần xuất hiện trong 26 vị trí mỗi kỳ</div></div>
+    <div class="card"><div class="stathead">Mốc tham chiếu đều</div><div class="statnum">2,600</div><div class="statfoot">Số lần/kỳ nếu chọn ngẫu nhiên 10 số</div></div>
+   </div>
+   <p class="muted" style="font-size:11px;line-height:1.6;margin:12px 0 0">Mức vượt mốc: +0,132 số/kỳ; khoảng tin cậy bootstrap 95%: −0,049 đến +0,312, vẫn chứa 0. Chưa xác nhận được lợi thế dự báo ổn định. Vì vậy giữ nguyên trọng số và quy tắc mô hình, không tự nâng điểm thành xác suất thắng.</p>
   </div>
  </section>
 <section class="page" id="special">
@@ -2397,7 +2407,8 @@ function renderProbabilityForecast(){
   const p=x.probability*100,observed=x.observed*100;
   return '<tr><td><b>'+String(x.v).padStart(2,'0')+'</b></td><td><div class="probability-value">'+p.toFixed(2)+'%</div><div class="probability-track"><div class="probability-fill" style="width:'+Math.max(0,Math.min(100,p))+'%"></div></div></td></tr>';
  }).join('');
- note.textContent='';
+ note.textContent='Tỷ lệ là phần trăm số kỳ có xuất hiện ít nhất một lần, được làm trơn với mức nền 30 kỳ. Mốc tham chiếu lý thuyết khoảng 23% nếu 26 lượt số độc lập phân bố đều trên 00–99. Đây là thống kê lịch sử, không phải xác suất đã hiệu chuẩn cho kỳ tiếp theo.';
+ note.style.display='block';
  document.querySelectorAll('[data-prob-window]').forEach(button=>{
   const active=button.dataset.probWindow===probabilityWindow;
   button.classList.toggle('primary',active);button.setAttribute('aria-pressed',String(active));
@@ -2475,6 +2486,9 @@ async function renderPrediction(){
   }
   const ranked=saved.ranked||[],strongCount=Math.max(1,Math.ceil(ranked.length*.2)),midCount=Math.max(strongCount,Math.ceil(ranked.length*.6));
   $('predictionNumbers').innerHTML=ranked.map((x,i)=>{const level=i<strongCount?'high':i<midCount?'mid':'low';return '<div class="prediction-number-card '+level+'"><strong>'+String(x.v).padStart(2,'0')+'</strong></div>'}).join('');
+  const meta=$('predictionMeta'),method=$('predictionMethod');
+  if(meta)meta.textContent='Khóa bộ số ngày '+today+' · dữ liệu kết quả đến '+(saved.dataThrough||draws[0]?.date||'—')+' · '+ranked.length+' số · '+(saved.state||'trạng thái chưa có');
+  if(method)method.textContent='Trọng số đang giữ nguyên: 40% khoảng cách tới hai tâm cụm · 25% tâm ảo có điều chỉnh bằng kiểm định tập trung · 20% nhịp chu kỳ · 15% tần suất 30 kỳ. Điểm xếp hạng không phải xác suất cá nhân của từng số. Nghiên cứu 100 vòng gần nhất chưa xác nhận lợi thế dự báo ổn định.';
  }catch(e){
   console.error('Prediction daily snapshot error:',e);
   $('predictionNumbers').innerHTML='';
