@@ -864,3 +864,11 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Kết quả nổi bật: tương quan dịch chuyển hai tâm 0,848; hướng ΔS cùng dấu liên tiếp 34,5%; trung bình ΔS 730 kỳ −0,0013; moving-block bootstrap block 5/10 đều có CI chứa 0. Walk-forward top-10 cửa sổ 365 đạt 2,732 hit/kỳ so với mốc đều 2,60, nhưng CI bootstrap đã ghi nhận trước đó [−0,049; +0,312] chứa 0; chưa xác nhận lợi thế ổn định.
 - Một số phép thử null chỉ là kiểm tra bất biến toán học hoặc hoán vị phá phụ thuộc; không được diễn giải như kiểm định xác nhận toàn pipeline. Phân tầng thứ trong tuần chỉ mang tính mô tả.
 - Kết luận: hoàn tất 100 vòng không đồng nghĩa có 100 phát hiện. Chưa có bằng chứng đủ mạnh để thay đổi mô hình. Giữ nguyên trọng số 40/25/20/15, thuật toán, ngưỡng, số ứng viên, UI và production.
+
+
+## 2026-12-15 — Phiên nghiên cứu bổ sung 100 vòng
+
+- Đã thực thi 100/100 phép kiểm tra/diagnostic trên snapshot 7.644 kỳ đến 14/12/2026; dữ liệu nguồn commit `a957444a2ccf431934900bc4cda8ccd0cf9e5079`. Chi tiết phương pháp, danh mục 100 vòng và kết quả: `research/session-2026-12-15-next-100-rounds.md`.
+- Walk-forward top-10 trên 365 kỳ cuối: cửa sổ 30/60/120/365/730/1.825 lần lượt đạt 2,663 / 2,729 / 2,693 / 2,693 / 2,567 / 2,627 lượt/kỳ; mốc tham chiếu đơn giản 2,60. Cửa sổ 60 kỳ đứng đầu nhưng CI bootstrap block10 95% [-0,016; +0,271] chứa 0; cửa sổ 365 kỳ CI block30 [-0,063; +0,288] cũng chứa 0.
+- Gap/streak không cho thấy quy luật gan tăng đều; nhóm gap đủ mẫu dao động khoảng 22,9–23,5%. Hai cụm trên 730 kỳ có tâm mới nhất 28,33 và 84,18; Δ khoảng cách lag1 = -0,522, nhưng đây là đặc tính hình học, chưa chứng minh dự báo kết quả.
+- Kết luận: có tín hiệu thăm dò để tiếp tục theo dõi cửa sổ 60 kỳ; chưa xác nhận lợi thế dự báo ổn định. Không thay đổi thuật toán, trọng số 40/25/20/15, ngưỡng hoặc số ứng viên. Đã cập nhật thẻ kiểm định ở mục Dự đoán trên website để phản ánh kết quả mới và khoảng bất định.
