@@ -813,3 +813,45 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 10. **Tổng hợp:** không thay trọng số, thuật toán, ngưỡng, số ứng viên hoặc UI; không tích hợp tín hiệu tâm/hội tụ/turnover. Giữ top 365 kỳ là bảng nền tham khảo, không phải xác suất dự báo đã hiệu chuẩn.
 
 **Giới hạn:** chưa chạy lại full holdout lịch sử và block bootstrap 5.000 lần trong phiên bổ sung; chưa đối chiếu từng bản ghi với nguồn kết quả chính thức. Tiếp tục theo dõi prospective +4 đã khóa và kiểm định block-preserving trước mọi thay đổi mô hình.
+
+
+## 2026-12-15 — Phiên nghiên cứu 100 vòng (đang thực hiện, tiến độ xác minh 30/100)
+
+### Nguồn và kiểm tra dữ liệu
+- Nguồn CSV: `khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv`, nhánh `main`; commit nguồn dữ liệu được xác định: `be0cb4da49c0d86ac09799705f46f27c73e4ee67` (commit ngày 15/12/2026).
+- Bản CSV đọc được: 7.644 kỳ, từ 01/10/2005 đến 14/12/2026; 28 cột theo schema dự kiến; 0 dòng sai schema/giá trị, 0 ngày trùng. Có 24 khoảng cách ngày lịch dài hơn 1 ngày, phù hợp các ngày nghỉ/không có kỳ; không coi đó là kỳ bị thiếu khi tính theo thứ tự kỳ quay.
+- Phân tích lô tô dùng 26 số G1–G7; giải Đặc biệt không đưa vào phân cụm và tần suất 26 vị trí. Nguồn cập nhật 15/12 nhưng kỳ cuối cùng trong CSV là 14/12.
+
+### 30 vòng đã thực sự chạy
+- Vòng 01: kiểm tra schema, giá trị 00–99, ngày, trùng lặp và khoảng cách lịch.
+- Vòng 02–08: xếp hạng tần suất 30, 60, 120, 365, 730, 1.825 và toàn bộ 7.644 kỳ.
+- Vòng 09–10: fit hai cụm tròn trên 365 kỳ gần nhất; đo tâm, khoảng cách, hướng dịch chuyển và biến thiên khoảng cách.
+- Vòng 11–17: thống kê độ lệch tần suất dạng chi-square mô tả trên 7 cửa sổ nêu trên. Không diễn giải p-value iid vì phụ thuộc trong kỳ và giữa các vị trí chưa được xử lý.
+- Vòng 18: giao nhau top 10 giữa cửa sổ 30/365 và 365/toàn lịch sử.
+- Vòng 19: tương quan thứ hạng Spearman giữa 30/365 và 365/toàn lịch sử.
+- Vòng 20: walk-forward top 10 trên 365 kỳ 11/12/2025–14/12/2026, mỗi ngày chỉ dùng dữ liệu trước ngày dự báo, so sánh 6 cửa sổ lịch sử.
+- Vòng 21–30: hình học hai cụm trên 365 kỳ: khoảng cách hai tâm, độ rộng, cân bằng kích thước, dịch chuyển, tương quan dịch chuyển, tự tương quan thay đổi khoảng cách, turnover và Jaccard.
+
+### Kết quả tần suất
+- Top 10 trong 365 kỳ gần nhất: 52, 91, 14, 92, 17, 94, 13, 34, 09, 32.
+- Top 10 trong toàn bộ 7.644 kỳ: 62, 52, 38, 92, 59, 79, 44, 64, 72, 54.
+- Top 10 cửa sổ 30 và 365 chỉ trùng 2 số; top 10 cửa sổ 365 và toàn lịch sử cũng trùng 2 số. Spearman thứ hạng 30/365 = 0,322; 365/toàn lịch sử = 0,134. Đây là biến động thứ hạng, không phải bằng chứng dự báo.
+
+### Kết quả walk-forward top 10
+- Giai đoạn: 365 kỳ, 11/12/2025–14/12/2026; 9.490 vị trí G1–G7.
+- Số hit trung bình/kỳ và đối chiếu mốc đều 2,60 hit/kỳ: cửa sổ 30 = 2,605; 60 = 2,641; 120 = 2,699; 365 = 2,732; 730 = 2,638; 1.825 = 2,652.
+- Với cửa sổ 365, chênh so mốc đều = +0,132 hit/kỳ; moving-block bootstrap 30 kỳ, 10.000 lần, seed 20261215 cho CI 95% của chênh lệch [-0,049; +0,312], xác suất bootstrap chênh lệch không dương 0,0792.
+- Diễn giải: chưa đủ bằng chứng để xác nhận lợi thế top 10; CI còn chứa 0, lựa chọn cửa sổ không được preregister riêng cho phép thử này. Không thay đổi bảng xác suất nền hoặc trọng số mô hình.
+
+### Kết quả hai tâm và hội tụ/phân kỳ (365 kỳ, 11/12/2025–14/12/2026)
+- Tâm cuối kỳ: 28,33 và 84,18; khoảng cách tròn 44,15. Khoảng cách trung vị 46,22; trung bình 45,39; min 33,49; max 50.
+- Độ rộng RMS trung bình cụm hẹp/rộng: 11,30 / 13,25; tỷ lệ 0,853. Kích thước cụm nhỏ/lớn trung bình 11,33 / 14,67; tỷ lệ cân bằng trung bình 0,436.
+- Dịch chuyển có dấu trung bình mỗi kỳ: +0,529 / +0,521; dịch chuyển tuyệt đối trung bình: 13,01 / 13,03. Tương quan dịch chuyển hai tâm: 0,860.
+- Thay đổi khoảng cách hai tâm: 187 ngày/kỳ hội tụ, 177 phân kỳ; xu hướng trung bình +0,0085 mỗi kỳ. Tự tương quan bậc 1 của thay đổi khoảng cách -0,549; các độ trễ 2–7 gần 0 (0,013–0,060, ngoại trừ lag 2 = 0,041).
+- Turnover nhãn thành viên trong các số xuất hiện ở hai kỳ liên tiếp: trung bình 20,51%, trung vị 16,67%; Jaccard trung bình của cụm 1 giữa hai kỳ 0,102, trung vị 0,095.
+- Cụm được tối ưu hóa thành hai đoạn liên tiếp trên vòng 00–99 nên tâm/khoảng cách/turnover một phần phản ánh cấu trúc do thuật toán tạo ra. Chưa có đối chứng block-null toàn quy trình trong phiên này; các thống kê trên chỉ mô tả, không phải tín hiệu dự báo.
+
+### Kết luận và trạng thái
+- Đã hoàn thành 30/100 vòng có phép tính thực tế; 70 vòng còn lại chưa chạy trong phiên này.
+- Không có kết quả nào đủ xác nhận lợi thế dự báo hoặc hiệu chuẩn xác suất. Giữ nguyên toàn bộ thuật toán, trọng số, giao diện và quy tắc dự đoán.
+- Phiên này không thay đổi mã dự đoán. Các vòng 31–100 tiếp tục tập trung kiểm định dịch chuyển có hướng, hội tụ/phân kỳ đa cửa sổ, độ bền/turnover, block permutation bảo toàn phụ thuộc và holdout đã khóa trước.
