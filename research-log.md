@@ -855,3 +855,12 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Đã hoàn thành 30/100 vòng có phép tính thực tế; 70 vòng còn lại chưa chạy trong phiên này.
 - Không có kết quả nào đủ xác nhận lợi thế dự báo hoặc hiệu chuẩn xác suất. Giữ nguyên toàn bộ thuật toán, trọng số, giao diện và quy tắc dự đoán.
 - Phiên này không thay đổi mã dự đoán. Các vòng 31–100 tiếp tục tập trung kiểm định dịch chuyển có hướng, hội tụ/phân kỳ đa cửa sổ, độ bền/turnover, block permutation bảo toàn phụ thuộc và holdout đã khóa trước.
+
+
+## 2026-12-15 — Hoàn tất phiên nghiên cứu 100 vòng
+
+- Đã chạy bổ sung các vòng 31–100 bằng snapshot CSV 7.644 kỳ đến 14/12/2026; hoàn tất 100/100 vòng (30 vòng đã ghi trước đó + 70 vòng bổ sung). Chi tiết từng vòng, phương pháp và số liệu: `research/session-2026-12-15-100-rounds-complete.md`.
+- Các phân tích bổ sung gồm: dịch chuyển có hướng hai tâm; hội tụ/phân kỳ đa cửa sổ; bán kính/cân bằng cụm; giữ lại thành viên qua nhiều độ trễ; tần suất theo thứ trong tuần; phân bố Đặc biệt; đối chứng permutation/bootstrap; walk-forward top-10 trên 365 kỳ.
+- Kết quả nổi bật: tương quan dịch chuyển hai tâm 0,848; hướng ΔS cùng dấu liên tiếp 34,5%; trung bình ΔS 730 kỳ −0,0013; moving-block bootstrap block 5/10 đều có CI chứa 0. Walk-forward top-10 cửa sổ 365 đạt 2,732 hit/kỳ so với mốc đều 2,60, nhưng CI bootstrap đã ghi nhận trước đó [−0,049; +0,312] chứa 0; chưa xác nhận lợi thế ổn định.
+- Một số phép thử null chỉ là kiểm tra bất biến toán học hoặc hoán vị phá phụ thuộc; không được diễn giải như kiểm định xác nhận toàn pipeline. Phân tầng thứ trong tuần chỉ mang tính mô tả.
+- Kết luận: hoàn tất 100 vòng không đồng nghĩa có 100 phát hiện. Chưa có bằng chứng đủ mạnh để thay đổi mô hình. Giữ nguyên trọng số 40/25/20/15, thuật toán, ngưỡng, số ứng viên, UI và production.
