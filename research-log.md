@@ -795,3 +795,21 @@ Tài liệu chuẩn bắt buộc: `MODEL_CORE_PRINCIPLES.md` (ở thư mục g�
 - Snapshot mô hình tổng hợp cho kỳ 15/12/2026 (điểm giảm dần): 29, 84, 32, 78, 92, 26, 30, 83, 80, 35, 82, 85, 86, 24, 31.
 - Bảng xác suất nền tham khảo 365 kỳ, theo định nghĩa một số có ít nhất một lần xuất hiện trong 27 kết quả mỗi kỳ và prior co rút strength 30: top 10 là 52 (29,91%), 91 (28,90%), 14 (28,39%), 83 (27,63%), 94 (27,38%), 17 (27,13%), 95 (27,13%), 13 (26,62%), 48 (26,37%), 09 (26,11%). Đây là ước tính tần suất co rút chưa hiệu chuẩn; không nhập chung với điểm mô hình tổng hợp.
 - Quyết định: không thay đổi trọng số 40/25/20/15, ngưỡng, số lượng ứng viên, baseline hoặc giao diện. Không đưa các nghiên cứu co/giãn và chuyển cụm chưa xác nhận vào dự đoán. Tiếp tục thu thập các kỳ mới để tăng số mốc tiến cứu; chỉ mở phân tích +4 khi đủ cỡ mẫu theo giao thức.
+
+
+## 2026-12-15 — Bổ sung phiên kiểm tra 10 vòng độc lập
+
+Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 kỳ, 01/10/2005–14/12/2026. Dữ liệu có 28 cột đúng cấu trúc, 0 dòng không hợp lệ, 0 ngày trùng và 24 khoảng nghỉ ngày lịch. Kết quả 15/12 chưa có trong CSV nên không tự thêm.
+
+1. **Audit dữ liệu:** cấu trúc và miền 00–99 đạt; ghi nhận riêng 24 khoảng nghỉ lịch.
+2. **Cửa sổ 365 kỳ:** top 10: 52, 91, 14, 83, 94, 17, 95, 13, 48, 09. Ước tính co rút lần lượt 29,91%; 28,90%; 28,39%; 27,63%; 27,38%; 27,13%; 27,13%; 26,62%; 26,37%; 26,11%.
+3. **Cửa sổ 30 kỳ:** top đầu 04 (13/30), 61 (12/30), 19/32/92/95 (11/30); biến động mạnh so với cửa sổ dài, chỉ dùng tham khảo.
+4. **Hai tâm gần nhất:** 84,18 và 28,33; khoảng cách vòng tròn 44,15 (làm tròn tâm theo thuật toán đang chạy).
+5. **Hội tụ/phân kỳ:** khoảng cách 10 kỳ cuối: 42,40; 48,42; 49,84; 41,21; 48,95; 43,69; 42,64; 40,69; 47,75; 44,15. Thay đổi đầu-cuối +1,75; không cho thấy chuỗi co liên tục.
+6. **Chuyển động có hướng:** 5 bước cuối của hai tâm lần lượt (-7,98;-2,72), (-4,63;-3,58), (+27,50;+10,83), (+7,90;+19,47), (-12,36;-20,47). Hướng thay đổi; không ngoại suy thành tín hiệu.
+7. **Turnover cụm:** trung bình 21,30% trên 39 cặp kỳ gần nhất (chỉ tính số hiện diện ở cả hai kỳ); 5 cặp cuối 0%, 20%, 50%, 0%, 16,67%. Chỉ là chẩn đoán phụ thuộc quy tắc gán nhãn.
+8. **Null hình học:** 1.200 cặp mô phỏng độc lập đồng đều, seed 20261215; khoảng cách quan sát 44,15, trung vị null 46,03, phân vị dưới 32,64%. Đây là so sánh mô tả một kỳ, không phải p-value xác nhận; null không bảo toàn phụ thuộc thời gian hay tần suất biên.
+9. **Rolling-origin 365 mục tiêu:** giai đoạn 11/12/2025–14/12/2026. Brier cửa sổ 365 = 0,181828 so với global = 0,181457; log loss 0,550021 so với 0,548988; số hit trung bình trong top-10 là 2,4575 so với 2,2767. Brier/log loss kém hơn baseline global; top-10 hit cao hơn nhưng chưa có CI/bootstrap trong phiên này, không đủ kết luận lợi thế.
+10. **Tổng hợp:** không thay trọng số, thuật toán, ngưỡng, số ứng viên hoặc UI; không tích hợp tín hiệu tâm/hội tụ/turnover. Giữ top 365 kỳ là bảng nền tham khảo, không phải xác suất dự báo đã hiệu chuẩn.
+
+**Giới hạn:** chưa chạy lại full holdout lịch sử và block bootstrap 5.000 lần trong phiên bổ sung; chưa đối chiếu từng bản ghi với nguồn kết quả chính thức. Tiếp tục theo dõi prospective +4 đã khóa và kiểm định block-preserving trước mọi thay đổi mô hình.
