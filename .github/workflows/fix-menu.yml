@@ -1,0 +1,26 @@
+name: Fix LotoLab menu drawer
+
+on:
+  push:
+    paths:
+      - 'scripts/fix-menu.py'
+      - '.github/workflows/fix-menu.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch luxury CSS
+        run: python3 scripts/fix-menu.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then echo "no changes"; exit 0; fi
+          git add lotolab-luxury.css
+          git commit -m "Fix menu: restore hamburger button and left slide-in drawer in gold theme"
+          git push
