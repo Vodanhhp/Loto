@@ -1,0 +1,616 @@
+/* ============================================================
+   LOTOLAB 247 — GIAO DIỆN DARK LUXURY (giống MyFinance 247)
+   Nạp sau vùng <style> trong index.html.
+   Nền tối xanh-đen #0b1210, thẻ viền vàng mảnh, điểm nhấn vàng
+   gold #d4af6a / #e8c987. Khung ứng dụng 520px, thanh điều hướng
+   dưới, vùng chạm >= 40px. Chỉ đổi giao diện, không đổi DOM,
+   dữ liệu hay thuật toán.
+   ============================================================ */
+
+:root{
+  color-scheme:dark!important;
+  --bg:#0b1210!important;--panel:#141d18!important;--panel2:#18231d!important;
+  --line:rgba(212,175,106,.18)!important;--text:#f1ede1!important;--muted:#93a198!important;
+  --green:#d4af6a!important;--blue:#d4af6a!important;--gold:#e8c987!important;--red:#ee9c85!important;
+  --mf-gold:#d4af6a;--mf-gold-bright:#e8c987;--mf-gold-deep:#c99b4e;
+  --mf-page:#0b1210;--mf-surface:#141d18;--mf-surface-raised:#1b2821;
+  --mf-text:#f1ede1;--mf-text-secondary:#a3b0a8;--mf-text-muted:#84938b;
+  --mf-border:rgba(212,175,106,.18);--mf-border-strong:rgba(212,175,106,.34);
+}
+
+/* ---------- Nền, chữ, thanh cuộn ---------- */
+html,html body#lotoApp{background:#0b1210!important;color:#f1ede1!important}
+html body#lotoApp{
+  font-size:14px!important;line-height:1.5;
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(212,175,106,.08),transparent 42%),
+    radial-gradient(ellipse at 100% 30%,rgba(40,120,85,.06),transparent 45%),
+    #0b1210!important;
+  font-family:'Be Vietnam Pro',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif!important;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+}
+html body#lotoApp *{scrollbar-color:rgba(212,175,106,.34) transparent;scrollbar-width:thin}
+html body#lotoApp ::-webkit-scrollbar{width:7px;height:7px}
+html body#lotoApp ::-webkit-scrollbar-track{background:transparent}
+html body#lotoApp ::-webkit-scrollbar-thumb{background:rgba(212,175,106,.30);border-radius:99px}
+html body#lotoApp ::selection{background:rgba(212,175,106,.35)!important;color:#fff8e8!important}
+html body#lotoApp :focus-visible{outline:2px solid #e8c987!important;outline-offset:2px}
+
+/* ---------- Khung ứng dụng 520px ---------- */
+html body#lotoApp .app.app,
+html body#lotoApp .app.app.menu-collapsed,
+html body#lotoApp .app.app.drawer-open{
+  display:block!important;position:relative;
+  width:100%!important;max-width:520px!important;min-height:100vh;
+  grid-template-columns:none!important;
+  margin:0 auto!important;padding:0!important;
+  background:
+    radial-gradient(ellipse at 50% -8%,rgba(212,175,106,.10),transparent 42%),
+    linear-gradient(180deg,#0b1210 0%,#0d1613 45%,#0f1a15 100%)!important;
+  box-shadow:0 0 45px rgba(0,0,0,.6);
+}
+html body#lotoApp .app.app.menu-collapsed .main{grid-column:auto!important}
+html body#lotoApp .app.app .main{
+  display:block!important;grid-column:auto!important;grid-row:auto!important;
+  width:100%!important;max-width:520px!important;
+  margin:0 auto!important;padding:0 14px calc(116px + env(safe-area-inset-bottom))!important;
+  background:transparent!important;color:#f1ede1!important;
+}
+html body#lotoApp .app.app .menu-toggle,
+html body#lotoApp #menuToggle{display:none!important}
+html body#lotoApp .app.app.drawer-open:before{display:none!important}
+html body#lotoApp .app.app .page{display:none}
+html body#lotoApp .app.app .page.active{display:block!important;background:transparent!important;color:#f1ede1!important}
+html body#lotoApp .app.app #prediction.page:not(.active){display:none!important}
+html body#lotoApp .app.app #prediction.page.active{display:block!important}
+
+/* ---------- Thanh đầu trang ---------- */
+html body#lotoApp .app.app .topbar{
+  position:sticky;top:0;z-index:45;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  flex-wrap:nowrap!important;gap:10px!important;
+  margin:0 -14px 14px!important;padding:9px 14px!important;
+  min-height:0!important;
+  background:rgba(11,18,16,.94)!important;
+  border-bottom:1px solid rgba(212,175,106,.20)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.35);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+html body#lotoApp .app.app .topbar>div:not(.top-actions){min-width:0;flex:1 1 auto}
+html body#lotoApp .app.app .topbar .eyebrow{
+  display:block!important;margin:0 0 2px!important;
+  color:#c9a86a!important;font-size:9px!important;font-weight:800!important;
+  letter-spacing:1.4px!important;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+html body#lotoApp .app.app .topbar h1{
+  margin:0!important;color:#f5f1e5!important;
+  font-size:19px!important;font-weight:800!important;letter-spacing:-.4px!important;line-height:1.25!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+html body#lotoApp .app.app .topbar .top-actions{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-end!important;gap:8px!important;flex:0 0 auto!important;
+}
+html body#lotoApp .app.app .topbar .pill{display:none!important}
+html body#lotoApp .app.app .topbar #refreshBtn{
+  min-height:40px!important;padding:0 12px!important;font-size:12px!important;
+  border-radius:12px!important;white-space:nowrap;
+}
+
+/* ---------- Thanh điều hướng dưới ---------- */
+html body#lotoApp .app.app .sidebar,
+html body#lotoApp .app.app.menu-collapsed .sidebar,
+html body#lotoApp .app.app.drawer-open .sidebar{
+  position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:0!important;
+  transform:translateX(-50%)!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;max-width:520px!important;height:auto!important;
+  z-index:60!important;box-sizing:border-box!important;
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;
+  background:rgba(11,18,16,.96)!important;
+  border:0!important;border-top:1px solid rgba(212,175,106,.22)!important;
+  box-shadow:0 -10px 30px rgba(0,0,0,.5)!important;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  overflow:visible!important;transition:none!important;
+}
+html body#lotoApp .app.app .sidebar .brand,
+html body#lotoApp .app.app .sidebar .navlabel,
+html body#lotoApp .app.app .sidebar .sidebottom,
+html body#lotoApp .app.app.menu-collapsed .sidebar .brand>div{display:none!important}
+html body#lotoApp .app.app .sidebar .nav{
+  display:flex!important;flex-direction:row!important;gap:2px!important;
+  grid-template-columns:none!important;
+  max-height:none!important;height:auto!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding:0!important;margin:0!important;
+}
+html body#lotoApp .app.app .sidebar .nav::-webkit-scrollbar{display:none}
+html body#lotoApp .app.app .sidebar .nav button,
+html body#lotoApp .app.app.menu-collapsed .sidebar .nav button{
+  flex:0 0 auto!important;width:auto!important;min-width:64px!important;height:auto!important;min-height:52px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+  position:relative;margin:0!important;padding:6px 10px!important;
+  background:transparent!important;border:1px solid transparent!important;border-radius:12px!important;
+  color:#87958d!important;font-size:10.5px!important;font-weight:600!important;line-height:1.2!important;
+  letter-spacing:0;text-align:center!important;white-space:nowrap!important;
+  box-shadow:none!important;
+}
+html body#lotoApp .app.app .sidebar .nav button i,
+html body#lotoApp .app.app.menu-collapsed .sidebar .nav button i{
+  display:inline-block!important;font-size:18px!important;line-height:1!important;width:auto!important;
+  color:inherit!important;flex:0 0 auto!important;font-style:normal;
+}
+html body#lotoApp .app.app .sidebar .nav button:hover,
+html body#lotoApp .app.app .sidebar .nav button:focus-visible{
+  color:#e8c987!important;background:rgba(212,175,106,.07)!important;border-color:rgba(212,175,106,.16)!important;
+}
+html body#lotoApp .app.app .sidebar .nav button.active,
+html body#lotoApp .app.app.menu-collapsed .sidebar .nav button.active{
+  color:#e8c987!important;background:rgba(212,175,106,.11)!important;border-color:rgba(212,175,106,.22)!important;
+  font-weight:700!important;box-shadow:none!important;
+}
+html body#lotoApp .app.app .sidebar .nav button.active:after{
+  content:"";position:absolute;left:50%;bottom:2px;width:22px;height:2px;margin-left:-11px;border-radius:99px;
+  background:linear-gradient(90deg,#c99b4e,#e8c987);box-shadow:0 0 10px rgba(232,201,135,.55);
+}
+
+/* ---------- Lưới & thẻ ---------- */
+html body#lotoApp .app.app .grid{gap:12px!important}
+html body#lotoApp .app.app .grid.stats{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-bottom:14px!important;
+}
+html body#lotoApp .app.app .twocol,
+html body#lotoApp .app.app #overview .grid.twocol{
+  grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin-bottom:14px!important;
+}
+html body#lotoApp .app.app #special>.grid.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0 0 14px!important}
+html body#lotoApp .app.app #special>.grid.twocol{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin:0 0 14px!important}
+html body#lotoApp .app.app #special>.card{margin:0 0 14px!important}
+
+html body#lotoApp .app.app .page .card,
+html body#lotoApp .app.app #about .about-card{
+  background:linear-gradient(150deg,#18231d 0%,#121a16 100%)!important;
+  border:1px solid rgba(212,175,106,.16)!important;
+  border-radius:18px!important;
+  color:#e9e5d9!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.04)!important;
+  padding:14px!important;
+  min-width:0;
+}
+html body#lotoApp .app.app .page .card:hover{border-color:rgba(212,175,106,.22)!important}
+html body#lotoApp .app.app #prediction>.card{margin:0 0 14px!important}
+html body#lotoApp .app.app #convergence>.card,
+html body#lotoApp .app.app #heatmap>.card,
+html body#lotoApp .app.app #motion>.card{margin-bottom:14px!important}
+
+/* ---------- Tiêu đề mục ---------- */
+html body#lotoApp .app.app .sectionhead{align-items:flex-start!important;gap:10px!important;margin-bottom:12px!important}
+html body#lotoApp .app.app .sectionhead h2{
+  display:block!important;margin:0!important;color:#f5f1e5!important;
+  font-size:14px!important;font-weight:700!important;letter-spacing:-.1px!important;line-height:1.35!important;
+}
+html body#lotoApp .app.app .sectionhead p,
+html body#lotoApp .app.app #overview .sectionhead p,
+html body#lotoApp .app.app #special .sectionhead p{
+  display:block!important;margin:3px 0 0!important;color:#93a198!important;
+  font-size:11px!important;line-height:1.5!important;font-weight:400!important;
+}
+
+/* ---------- Chữ phụ, thẻ nhãn ---------- */
+html body#lotoApp .app.app .muted{color:#93a198!important}
+html body#lotoApp .app.app .page a,
+html body#lotoApp .app.app #overview a,
+html body#lotoApp .app.app #about a{color:#e8c987!important;text-decoration:none}
+html body#lotoApp .app.app .page a:hover,
+html body#lotoApp .app.app #about a:hover{color:#f5deb1!important;text-decoration:underline}
+html body#lotoApp .app.app .tag{
+  display:inline-flex;align-items:center;
+  background:rgba(212,175,106,.12)!important;color:#e8c987!important;
+  border:1px solid rgba(212,175,106,.24)!important;
+  border-radius:999px!important;padding:4px 9px!important;
+  font-size:10px!important;font-weight:700!important;letter-spacing:.2px!important;line-height:1.3!important;
+  white-space:nowrap;flex:0 0 auto;
+}
+html body#lotoApp .app.app .prizelabel{color:#a3b0a8!important;font-size:12px!important}
+html body#lotoApp .app.app .page p{line-height:1.65}
+html body#lotoApp .app.app .page h3{color:#f4f0e4!important;font-size:13px!important}
+
+/* ---------- Thông báo ---------- */
+html body#lotoApp .app.app .notice{
+  display:flex!important;align-items:flex-start!important;gap:10px!important;
+  margin:0 0 14px!important;padding:11px 12px!important;
+  background:linear-gradient(145deg,#1b1810,#14130f)!important;
+  border:1px solid rgba(212,175,106,.28)!important;border-radius:16px!important;
+  color:#e3cf9f!important;font-size:12px!important;line-height:1.55!important;
+}
+html body#lotoApp .app.app .notice.live{
+  background:linear-gradient(145deg,#16211b,#111813)!important;
+  border-color:rgba(212,175,106,.22)!important;color:#c9d2cc!important;
+}
+html body#lotoApp .app.app .notice b{color:#f3dfae!important}
+html body#lotoApp .app.app .notice>span{flex:0 0 auto;color:#e8c987!important;font-size:15px;line-height:1.35}
+html body#lotoApp .app.app .notice a{color:#f0d9a3!important}
+
+/* ---------- Nút & ô nhập ---------- */
+html body#lotoApp .app.app .btn,
+html body#lotoApp .app.app .btn.primary,
+html body#lotoApp .app.app .primary-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;padding:8px 14px!important;
+  background:rgba(212,175,106,.10)!important;
+  border:1px solid rgba(212,175,106,.32)!important;
+  color:#e8c987!important;border-radius:12px!important;
+  font-size:13px!important;font-weight:700!important;line-height:1.2!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.22)!important;
+}
+html body#lotoApp .app.app .btn:hover,
+html body#lotoApp .app.app .btn.primary:hover{
+  background:rgba(212,175,106,.16)!important;border-color:rgba(232,201,135,.5)!important;color:#f0d9a3!important;
+}
+html body#lotoApp .app.app .btn.primary{
+  background:linear-gradient(135deg,#e8c987 0%,#d4af6a 48%,#c2913f 100%)!important;
+  border:1px solid rgba(232,201,135,.55)!important;color:#1a1408!important;font-weight:800!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.28)!important;
+}
+html body#lotoApp .app.app .btn:disabled{opacity:.55}
+html body#lotoApp .app.app .btn.loading{opacity:.65;pointer-events:none}
+html body#lotoApp .app.app .filters{gap:8px!important;flex-wrap:wrap!important;align-items:center!important}
+html body#lotoApp .app.app .filters label{color:#a3b0a8!important;font-size:11px!important}
+html body#lotoApp .app.app input,
+html body#lotoApp .app.app select,
+html body#lotoApp .app.app textarea,
+html body#lotoApp .app.app .filters input,
+html body#lotoApp .app.app .filters select,
+html body#lotoApp .app.app .heat-focus select{
+  background:#101914!important;border:1px solid rgba(212,175,106,.22)!important;
+  color:#f1ede1!important;border-radius:11px!important;
+  min-height:40px;padding:8px 10px!important;font-size:12px!important;
+  box-shadow:none!important;
+}
+html body#lotoApp .app.app input::placeholder{color:#7d8b83!important}
+html body#lotoApp .app.app input:focus,
+html body#lotoApp .app.app select:focus,
+html body#lotoApp .app.app textarea:focus{
+  border-color:rgba(232,201,135,.65)!important;outline:none!important;
+  box-shadow:0 0 0 3px rgba(212,175,106,.14)!important;
+}
+html body#lotoApp .app.app select option{background:#101914!important;color:#f1ede1!important}
+html body#lotoApp .app.app #singleNumber{
+  font-size:20px!important;font-weight:800!important;color:#e8c987!important;
+  min-height:44px!important;border-color:rgba(212,175,106,.32)!important;
+}
+html body#lotoApp .app.app #singleSearch{min-height:44px!important;padding:0 18px!important}
+
+/* ---------- Thẻ thống kê ---------- */
+html body#lotoApp .app.app .stathead{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+  color:#a3b0a8!important;font-size:11px!important;font-weight:500!important;line-height:1.35!important;
+}
+html body#lotoApp .app.app .staticon{
+  display:grid!important;place-items:center!important;flex:0 0 auto;
+  width:32px!important;height:32px!important;border-radius:11px!important;
+  background:rgba(212,175,106,.13)!important;color:#e8c987!important;
+  border:1px solid rgba(212,175,106,.24)!important;
+  font-size:14px!important;line-height:1!important;
+}
+html body#lotoApp .app.app .statnum{
+  color:#f4f0e4!important;font-size:26px!important;font-weight:800!important;
+  letter-spacing:-.8px!important;line-height:1.15!important;margin:10px 0 2px!important;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+html body#lotoApp .app.app #overview .statnum{font-size:26px!important}
+html body#lotoApp .app.app #special .statnum{font-size:26px!important}
+html body#lotoApp .app.app .statfoot,
+html body#lotoApp .app.app #overview .statfoot,
+html body#lotoApp .app.app #special .statfoot{
+  display:block!important;color:#84938b!important;font-size:11px!important;line-height:1.45!important;margin-top:2px;
+}
+html body#lotoApp .app.app .statfoot strong{color:#e8c987!important;font-weight:700}
+
+/* ---------- Trạng thái rỗng ---------- */
+html body#lotoApp .app.app .empty,
+html body#lotoApp .app.app .single-empty{
+  border:1px dashed rgba(212,175,106,.26)!important;
+  background:linear-gradient(150deg,rgba(24,35,29,.75),rgba(18,26,22,.75))!important;
+  color:#a3b0a8!important;border-radius:14px!important;padding:22px 14px!important;
+  font-size:12px!important;text-align:center;
+}
+
+/* ---------- Kết quả & các ô số ---------- */
+html body#lotoApp .app.app .resultbox{border-bottom:1px solid rgba(212,175,106,.10)!important;padding:10px 0!important;gap:12px!important}
+html body#lotoApp .app.app #overview .resultbox{border-bottom-color:rgba(212,175,106,.10)!important;padding:9px 0!important;grid-template-columns:60px 1fr!important}
+html body#lotoApp .app.app .numbers{gap:6px!important}
+html body#lotoApp .app.app .number{
+  background:#1b2821!important;border:1px solid rgba(212,175,106,.20)!important;
+  color:#f1ede1!important;border-radius:9px!important;
+  padding:5px 8px!important;font-size:13px!important;font-weight:700!important;
+  font-variant-numeric:tabular-nums;
+}
+html body#lotoApp .app.app #overview .number{padding:4px 6px!important;font-size:12px!important;border-radius:7px!important}
+html body#lotoApp .app.app .number.small{font-size:12px!important;padding:4px 6px!important;background:#17211b!important}
+html body#lotoApp .app.app .number.db,
+html body#lotoApp .app.app #overview .number.db{
+  background:rgba(212,175,106,.16)!important;border-color:rgba(232,201,135,.5)!important;
+  color:#e8c987!important;padding:5px 10px!important;
+}
+html body#lotoApp .app.app #overview .number.db{font-size:18px!important;padding:5px 9px!important}
+html body#lotoApp .app.app .dbtext{color:#e8c987!important;font-weight:800!important}
+
+/* ---------- Bảng ---------- */
+html body#lotoApp .app.app table{color:#e9e5d9}
+html body#lotoApp .app.app th,
+html body#lotoApp .app.app table th,
+html body#lotoApp .app.app #special th{
+  color:#c9a86a!important;font-size:10px!important;font-weight:700!important;
+  letter-spacing:.7px!important;text-transform:uppercase!important;
+  padding:9px 10px!important;border-bottom:1px solid rgba(212,175,106,.22)!important;
+  background:transparent!important;
+}
+html body#lotoApp .app.app td,
+html body#lotoApp .app.app table td,
+html body#lotoApp .app.app #special td{
+  color:#e9e5d9!important;font-size:12px!important;
+  padding:9px 10px!important;border-bottom:1px solid rgba(212,175,106,.09)!important;
+}
+html body#lotoApp .app.app tbody tr:hover{background:rgba(212,175,106,.05)!important}
+html body#lotoApp .app.app tbody tr:last-child td{border-bottom:0!important}
+html body#lotoApp .app.app .tablewrap{border-radius:12px}
+html body#lotoApp .app.app #prediction table th,
+html body#lotoApp .app.app #prediction table td{padding:7px 8px!important;font-size:12px!important}
+html body#lotoApp .app.app #prediction .tablewrap{max-height:330px;overflow:auto}
+html body#lotoApp .app.app .motion-table th,
+html body#lotoApp .app.app .motion-table td{padding:8px 9px!important}
+html body#lotoApp .app.app .motion-table td .muted{font-size:10px!important;display:block;margin-top:2px}
+
+/* ---------- Lưới tần suất 00–99 ---------- */
+html body#lotoApp .app.app .freqgrid{gap:6px!important}
+html body#lotoApp .app.app .freqcell,
+html body#lotoApp .app.app #special .freqcell{
+  background:linear-gradient(150deg,#18231d,#121a16)!important;
+  border:1px solid rgba(212,175,106,.14)!important;
+  border-radius:10px!important;color:#f1ede1!important;
+  padding:8px 2px!important;
+}
+html body#lotoApp .app.app .freqcell b,
+html body#lotoApp .app.app #special .freqcell b{color:#f4f0e4!important;font-size:15px!important;font-weight:800!important;line-height:1.2!important}
+html body#lotoApp .app.app .freqcell small,
+html body#lotoApp .app.app #special .freqcell small{color:#84938b!important;font-size:9px!important;line-height:1.25!important}
+html body#lotoApp .app.app .freqcell.hot{
+  background:linear-gradient(150deg,#2a2415,#1a160d)!important;
+  border-color:rgba(232,201,135,.6)!important;
+  box-shadow:inset 0 0 0 1px rgba(232,201,135,.14)!important;
+}
+html body#lotoApp .app.app .freqcell.hot b{color:#e8c987!important}
+html body#lotoApp .app.app .freqcell.cold{
+  background:#101813!important;border-color:rgba(163,176,168,.26)!important;
+}
+html body#lotoApp .app.app .freqcell.cold b{color:#a3b0a8!important}
+html body#lotoApp .app.app #special .freqgrid{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:5px!important}
+
+/* ---------- Biểu đồ cột & SVG ---------- */
+html body#lotoApp .app.app .chart,
+html body#lotoApp .app.app #overview .chart{
+  border-bottom:1px solid rgba(212,175,106,.16)!important;border-radius:0 0 10px 10px;
+  padding-top:10px!important;
+}
+html body#lotoApp .app.app #overview .chart{height:132px!important;gap:6px!important}
+html body#lotoApp .app.app .bar,
+html body#lotoApp .app.app #overview .bar{
+  background:linear-gradient(180deg,#e8c987,#9a7434)!important;border-radius:5px 5px 2px 2px!important;
+}
+html body#lotoApp .app.app .baritem b,
+html body#lotoApp .app.app .single-bar b{color:#f1ede1!important;font-size:11px!important;font-weight:700!important}
+html body#lotoApp .app.app .baritem small,
+html body#lotoApp .app.app .single-bar small{color:#93a198!important;font-size:10px!important}
+html body#lotoApp .app.app .single-bar small{font-size:8px!important}
+html body#lotoApp svg text{fill:#a3b0a8!important;font-family:'Be Vietnam Pro',Inter,system-ui,sans-serif}
+html body#lotoApp svg polyline{stroke:#d4af6a!important;stroke-width:2.2!important}
+html body#lotoApp svg line{stroke:rgba(232,201,135,.55)!important}
+html body#lotoApp svg circle{fill:#e8c987!important}
+
+/* ---------- Tâm ảo ---------- */
+html body#lotoApp .app.app #virtual .virtual-hero{
+  background:radial-gradient(circle at 50% 40%,#1d2b23,#0b1210 74%)!important;
+  border:1px solid rgba(212,175,106,.24)!important;border-radius:18px!important;
+  min-height:124px!important;margin:10px 0 12px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+html body#lotoApp .app.app #virtual .virtual-number{
+  color:#e8c987!important;text-shadow:0 0 24px rgba(232,201,135,.35)!important;
+}
+html body#lotoApp .app.app #virtual .virtual-grid{gap:5px!important}
+html body#lotoApp .app.app #virtual .virtual-cell{
+  background:#16211b!important;border:1px solid rgba(212,175,106,.14)!important;
+  color:#e9e5d9!important;border-radius:9px!important;
+}
+html body#lotoApp .app.app #virtual .virtual-cell.focus{
+  border-color:rgba(232,201,135,.65)!important;
+  background:linear-gradient(150deg,#3a3020,#241d10)!important;
+  color:#fff3d6!important;box-shadow:0 0 18px rgba(232,201,135,.28)!important;
+}
+html body#lotoApp .app.app #virtual .virtual-meta{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+}
+html body#lotoApp .app.app #virtual .virtual-meta .card{
+  background:linear-gradient(150deg,#18231d,#121a16)!important;
+  border:1px solid rgba(212,175,106,.16)!important;padding:12px!important;
+}
+html body#lotoApp .app.app #virtual .virtual-meta .muted{color:#a3b0a8!important;font-size:10.5px!important}
+html body#lotoApp .app.app #virtual .virtual-meta .statnum{color:#e8c987!important;font-size:20px!important}
+html body#lotoApp .app.app #virtual .tag{background:rgba(212,175,106,.12)!important;color:#e8c987!important}
+html body#lotoApp .app.app #virtual .notice{display:none!important}
+
+/* ---------- Hai cụm & hội tụ – phân kỳ ---------- */
+html body#lotoApp .app.app .cluster-legend{color:#a3b0a8!important;font-size:11px!important}
+html body#lotoApp .app.app .cluster-track{gap:3px!important}
+html body#lotoApp .app.app .cluster-num{
+  background:#141d18!important;color:#93a198!important;border-radius:5px!important;font-size:9px!important;
+}
+html body#lotoApp .app.app .cluster-num.a{
+  background:rgba(212,175,106,.22)!important;color:#f3dfae!important;
+  outline:1px solid rgba(232,201,135,.55)!important;
+}
+html body#lotoApp .app.app .cluster-num.b{
+  background:rgba(127,217,168,.16)!important;color:#c3ecd8!important;
+  outline:1px solid rgba(127,217,168,.5)!important;
+}
+html body#lotoApp .app.app .cluster-num.center-a{background:#e8c987!important;color:#1a1408!important;outline-color:#e8c987!important;font-weight:800!important}
+html body#lotoApp .app.app .cluster-num.center-b{background:#7fd9a8!important;color:#0b1f16!important;outline-color:#7fd9a8!important;font-weight:800!important}
+html body#lotoApp .app.app .cluster-chart,
+html body#lotoApp .app.app .two-cluster-panel .card{border-radius:16px!important}
+
+/* ---------- Bản đồ nhiệt ---------- */
+html body#lotoApp .app.app .heat-scroll,
+html body#lotoApp .app.app .motion-chart{
+  background:#0b1210!important;border:1px solid rgba(212,175,106,.16)!important;
+  border-radius:14px!important;padding:8px!important;
+}
+html body#lotoApp .app.app .heat-legend{color:#a3b0a8!important;font-size:11px!important;gap:8px!important;align-items:center}
+html body#lotoApp .app.app .heat-swatch{border-radius:4px!important;border:1px solid rgba(255,255,255,.08)}
+html body#lotoApp .app.app .heat-tooltip{
+  background:#1b2620!important;border:1px solid rgba(212,175,106,.30)!important;
+  color:#f1ede1!important;border-radius:10px!important;font-size:11px!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.45);
+}
+html body#lotoApp .app.app .heat-focus label{color:#a3b0a8!important;font-size:11px!important}
+
+/* ---------- Vận động & chu kỳ ---------- */
+html body#lotoApp .app.app .motion-grid{gap:10px!important}
+html body#lotoApp .app.app .motion-note{
+  background:linear-gradient(145deg,#1b1810,#14130f)!important;
+  color:#e3cf9f!important;border-left:3px solid #c9a86a!important;
+  border-radius:0 12px 12px 0!important;padding:10px 12px!important;font-size:12px!important;line-height:1.55!important;
+}
+html body#lotoApp .app.app .motion-chart{padding:6px!important}
+
+/* ---------- Dự đoán ---------- */
+html body#lotoApp .app.app #prediction .probability-forecast-card{
+  background:linear-gradient(150deg,#1d2b23 0%,#121a16 55%,#151c13 100%)!important;
+  border-color:rgba(212,175,106,.24)!important;
+}
+html body#lotoApp .app.app #prediction .filters{flex-wrap:wrap!important;gap:7px!important}
+html body#lotoApp .app.app #prediction .filters .btn{
+  padding:7px 12px!important;font-size:12px!important;min-height:40px!important;
+}
+html body#lotoApp .app.app #prediction .probability-value{
+  color:#e8c987!important;font-weight:800!important;font-size:13px!important;
+  font-variant-numeric:tabular-nums;
+}
+html body#lotoApp .app.app #prediction .probability-track{
+  background:rgba(212,175,106,.12)!important;border-radius:99px!important;overflow:hidden!important;
+  height:7px!important;
+}
+html body#lotoApp .app.app #prediction .probability-fill{
+  background:linear-gradient(90deg,#c99b4e,#e8c987)!important;border-radius:99px!important;
+}
+html body#lotoApp .app.app #prediction .probability-forecast-card .muted{font-size:11px!important;line-height:1.55!important}
+html body#lotoApp .app.app #prediction .prediction-number-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;display:grid!important;
+}
+html body#lotoApp .app.app #prediction .prediction-number-card{
+  background:linear-gradient(150deg,#1c2a22,#121a16)!important;
+  border:1px solid rgba(212,175,106,.18)!important;
+  border-radius:13px!important;aspect-ratio:1.25/1!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important;
+}
+html body#lotoApp .app.app #prediction .prediction-number-card strong{
+  color:#f4f0e4!important;font-size:19px!important;font-weight:800!important;
+}
+html body#lotoApp .app.app #prediction .prediction-number-card.high{
+  background:linear-gradient(150deg,#332a17,#1f180c)!important;
+  border-color:rgba(232,201,135,.65)!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(232,201,135,.18)!important;
+}
+html body#lotoApp .app.app #prediction .prediction-number-card.high strong{color:#e8c987!important}
+html body#lotoApp .app.app #prediction .prediction-number-card.mid{
+  background:linear-gradient(150deg,#1d2620,#131a15)!important;
+  border-color:rgba(212,175,106,.30)!important;
+}
+html body#lotoApp .app.app #prediction .prediction-number-card.mid strong{color:#e9e5d9!important}
+html body#lotoApp .app.app #prediction .prediction-number-card.low{
+  background:#111813!important;border-color:rgba(212,175,106,.12)!important;opacity:.9;
+}
+html body#lotoApp .app.app #prediction .prediction-number-card.low strong{color:#a3b0a8!important}
+
+/* ---------- Giải đặc biệt ---------- */
+html body#lotoApp .app.app #special .dbtext{color:#e8c987!important}
+html body#lotoApp .app.app #special .tablewrap{max-height:320px!important}
+html body#lotoApp .app.app #special>.card{overflow:hidden}
+
+/* ---------- Thống kê một số ---------- */
+html body#lotoApp .app.app #single-number .filters{margin-top:2px}
+html body#lotoApp .app.app #singleMessage{margin-top:12px!important}
+
+/* ---------- Giới thiệu ---------- */
+html body#lotoApp .app.app #about.page.active{display:flex!important;align-items:center;justify-content:center;min-height:60vh}
+html body#lotoApp .app.app #about .about-card{padding:20px 18px!important;position:relative}
+html body#lotoApp .app.app #about .about-card h2{color:#e8c987!important;font-size:18px!important;margin:0 0 8px!important}
+html body#lotoApp .app.app #about .about-card p{color:#c9d2cc!important;font-size:12.5px!important;line-height:1.65!important;margin:0 0 8px!important}
+html body#lotoApp .app.app #about .about-card .about-lead{color:#f4f0e4!important;font-size:14px!important;font-weight:600!important}
+html body#lotoApp .app.app #about .about-card .about-note{color:#93a198!important;font-size:11.5px!important}
+html body#lotoApp .app.app #about .about-close{
+  position:absolute;top:10px;right:10px;width:40px!important;height:40px!important;min-height:40px!important;
+  display:grid;place-items:center;
+  background:rgba(212,175,106,.10)!important;border:1px solid rgba(212,175,106,.28)!important;
+  color:#e8c987!important;border-radius:12px!important;font-size:18px!important;line-height:1!important;
+}
+html body#lotoApp .app.app #about .about-contact,
+html body#lotoApp .app.app #about .about-card .about-contact{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+  background:rgba(11,18,16,.55)!important;border:1px solid rgba(212,175,106,.16)!important;
+  border-radius:14px!important;padding:11px 12px!important;margin-top:12px!important;
+  font-size:12px!important;color:#a3b0a8!important;
+}
+html body#lotoApp .app.app #about .about-contact a,
+html body#lotoApp .app.app #about .about-card .about-contact a{color:#e8c987!important;font-weight:600;word-break:break-all}
+
+/* ---------- Nhật ký nghiên cứu ---------- */
+html body#lotoApp .app.app #research .card p{color:#c9d2cc!important;font-size:12px!important;line-height:1.65!important}
+html body#lotoApp .app.app #research .card b{color:#f4f0e4}
+html body#lotoApp .app.app #research .card h2{color:#f5f1e5!important}
+
+/* ---------- Chân trang ---------- */
+html body#lotoApp .app.app .footer{
+  display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;
+  margin-top:14px!important;padding:16px 8px 8px!important;
+  border-top:1px solid rgba(212,175,106,.10);
+  color:#6f7d75!important;font-size:10.5px!important;line-height:1.5!important;text-align:center!important;
+}
+html body#lotoApp .app.app .footer .footer-views strong,
+html body#lotoApp .app.app .footer strong{color:#c9a86a!important;font-weight:700}
+
+/* ---------- Màn hình chờ & thông báo nổi ---------- */
+html body#lotoApp .loading-overlay{background:rgba(3,8,6,.84)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html body#lotoApp .loading-card{
+  background:linear-gradient(160deg,#1a241e,#111914)!important;
+  border:1px solid rgba(212,175,106,.30)!important;border-radius:20px!important;
+  color:#f1ede1!important;box-shadow:0 24px 70px rgba(0,0,0,.65)!important;
+}
+html body#lotoApp .loading-title{color:#f7f3e7!important}
+html body#lotoApp .loading-message{color:#a3b0a8!important}
+html body#lotoApp .loading-foot{color:#84938b!important}
+html body#lotoApp .loading-spinner{border:4px solid rgba(212,175,106,.18)!important;border-top-color:#e8c987!important}
+html body#lotoApp .loading-track{background:rgba(212,175,106,.14)!important}
+html body#lotoApp .loading-track span{background:linear-gradient(90deg,#c99b4e,#e8c987)!important}
+html body#lotoApp .toast{
+  position:fixed!important;left:50%!important;right:auto!important;
+  bottom:calc(86px + env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%);
+  max-width:min(480px,calc(100vw - 28px));
+  background:#1b2620!important;border:1px solid rgba(212,175,106,.35)!important;
+  color:#f0d9a3!important;border-radius:12px!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.55)!important;
+  font-size:12px!important;padding:11px 14px!important;z-index:70!important;
+}
+
+/* ---------- Màn hình rất nhỏ ---------- */
+@media(max-width:370px){
+  html body#lotoApp .app.app .topbar{padding:8px 12px!important;margin-left:-11px!important;margin-right:-11px!important}
+  html body#lotoApp .app.app .topbar h1{font-size:17px!important}
+  html body#lotoApp .app.app .main{padding-left:11px!important;padding-right:11px!important}
+  html body#lotoApp .app.app .statnum{font-size:23px!important}
+  html body#lotoApp .app.app #prediction .prediction-number-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
+  html body#lotoApp .app.app .sidebar .nav button{min-width:58px!important;padding:6px 8px!important;font-size:10px!important}
+  html body#lotoApp .app.app .sidebar .nav button i{font-size:17px!important}
+}
