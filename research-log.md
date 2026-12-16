@@ -872,3 +872,15 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Walk-forward top-10 trên 365 kỳ cuối: cửa sổ 30/60/120/365/730/1.825 lần lượt đạt 2,663 / 2,729 / 2,693 / 2,693 / 2,567 / 2,627 lượt/kỳ; mốc tham chiếu đơn giản 2,60. Cửa sổ 60 kỳ đứng đầu nhưng CI bootstrap block10 95% [-0,016; +0,271] chứa 0; cửa sổ 365 kỳ CI block30 [-0,063; +0,288] cũng chứa 0.
 - Gap/streak không cho thấy quy luật gan tăng đều; nhóm gap đủ mẫu dao động khoảng 22,9–23,5%. Hai cụm trên 730 kỳ có tâm mới nhất 28,33 và 84,18; Δ khoảng cách lag1 = -0,522, nhưng đây là đặc tính hình học, chưa chứng minh dự báo kết quả.
 - Kết luận: có tín hiệu thăm dò để tiếp tục theo dõi cửa sổ 60 kỳ; chưa xác nhận lợi thế dự báo ổn định. Không thay đổi thuật toán, trọng số 40/25/20/15, ngưỡng hoặc số ứng viên. Đã cập nhật thẻ kiểm định ở mục Dự đoán trên website để phản ánh kết quả mới và khoảng bất định.
+
+
+## 2026-12-16 — Phiên nghiên cứu 100 vòng (90 thực thi, 10 bị chặn)
+
+- Báo cáo tái lập: `research/session-2026-12-16-100-rounds.md`.
+- Nguồn CSV main cập nhật đến 2026-12-15; 7.645 kỳ từ 2005-10-01, Git blob SHA `734c8a6f263de0e21f1a50991a039a8dbd4b2074`, 683.016 byte. Kiểm tra 7.645/7.645 dòng hợp lệ, 0 ngày trùng, 24 khoảng trống lịch, 26 vị trí G1–G7/kỳ.
+- Fit hai cung tròn trên 730 kỳ gần nhất: tâm mới nhất 21,87 và 76,09; độ tách S trung bình 45,32 (SD 3,45; min 32,63; max 50). Tương quan dịch chuyển có dấu giữa hai tâm ở các lag 1–30 gần 0 (−0,069 đến +0,038). ACF của ΔS lag 1 = −0,523; lag 2–60 gần 0.
+- Turnover tập số giữa hai kỳ dao động 67,86–69,42% theo các cửa sổ. Đây là mô tả biến động, không phải tín hiệu dự báo.
+- Walk-forward top-10 trên 365 kỳ cuối (2025-12-12–2026-12-15): cửa sổ 30/60/120/365/730/1.825 lần lượt 2,616 / 2,658 / 2,707 / 2,740 / 2,644 / 2,652 lượt/kỳ, mốc đều 2,60. Block bootstrap 30 kỳ, 10.000 lần cho các cửa sổ 30/60/120/365 có CI 95% lần lượt [−0,173;+0,205], [−0,088;+0,192], [−0,058;+0,271], [−0,044;+0,323] cho phần vượt mốc; tất cả chứa 0.
+- 10 vòng 81–90 bị chặn: IID/circular-shift/block permutation và bootstrap cho cụm/turnover, null bảo toàn biên, Holm và kiểm định end-to-end chưa chạy. Không báo p-value.
+- Giao thức prospective +4 khóa 09/12/2026 mới có tối đa 2 anchor đủ outcome +4; chưa đủ 200 calibration + 300 confirmation, vì vậy không mở phân tích.
+- Quyết định: không có bằng chứng holdout xác nhận; giữ nguyên trọng số 40/25/20/15, thuật toán, ngưỡng và số ứng viên. Không sửa web/production. 90 phép thực thi là các diagnostic có phụ thuộc, không phải 90 giả thuyết độc lập.
