@@ -9,7 +9,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());
 gtag('config','G-9YV5XPHLJ3');
 </script>
-<meta name="theme-color" content="#07130d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b1210"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="description" content="LotoLab – Thống kê và nghiên cứu XSMB: dữ liệu, chu kỳ, hội tụ – phân kỳ và bản đồ tâm ảo.">
   <link rel="canonical" href="https://loto.vieclamhp247.com/">
   <meta property="og:locale" content="vi_VN">
@@ -1786,9 +1786,10 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
 }
 
 </style>
+  <link rel="stylesheet" href="/lotolab-luxury.css?v=gold-20261216">
   <script defer src="/site-analytics.js?v=1"></script>
 </head>
-<body><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
+<body id="lotoApp"><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
  <div class="loading-card">
   <div class="loading-spinner" aria-hidden="true"></div>
   <div class="loading-title" id="loadingTitle">LotoLab đang khởi động</div>
@@ -1921,7 +1922,7 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
     <div class="card"><div class="stathead">Số ngày chưa về Đặc biệt</div><div class="statnum" id="singleDbGap">—</div><div class="statfoot" id="singleDbGapNote">—</div></div>
    </div>
    <div class="grid twocol">
-    <div class="card"><div class="sectionhead"><div><h2>Tần suất theo tháng từ 2025</h2><p>Số lần xuất hiện trong 26 số thường và giải Đặc biệt</p></div><span class="tag" id="singleChartTag">—</span></div><div id="singleMonthChart" class="chart" style="height:220px;gap:5px"></div><div class="cluster-legend"><span><i class="cluster-dot" style="background:#35c978"></i>26 số lô tô</span><span><i class="cluster-dot" style="background:#58d88a"></i>Đặc biệt</span></div></div>
+    <div class="card"><div class="sectionhead"><div><h2>Tần suất theo tháng từ 2025</h2><p>Số lần xuất hiện trong 26 số thường và giải Đặc biệt</p></div><span class="tag" id="singleChartTag">—</span></div><div id="singleMonthChart" class="chart" style="height:220px;gap:5px"></div><div class="cluster-legend"><span><i class="cluster-dot" style="background:#d4af6a"></i>26 số lô tô</span><span><i class="cluster-dot" style="background:#e8c987"></i>Đặc biệt</span></div></div>
     <div class="card"><div class="sectionhead"><div><h2>Diễn biến 60 kỳ gần nhất</h2><p>Số lần xuất hiện trong mỗi kỳ (lô tô và Đặc biệt)</p></div><span class="tag">THEO KỲ</span></div><div id="singleDrawChart" class="chart" style="height:220px;gap:3px"></div></div>
    </div>
    <div class="card"><div class="sectionhead"><div><h2>Lịch sử những lần xuất hiện</h2><p id="singleHistoryNote">Ngày quay và vị trí xuất hiện</p></div><span class="tag" id="singleHistoryCount">—</span></div><div class="tablewrap"><table><thead><tr><th>Ngày quay</th><th>26 số lô tô</th><th>Giải Đặc biệt</th></tr></thead><tbody id="singleHistoryRows"></tbody></table></div></div>
@@ -1932,7 +1933,7 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
   <div class="notice live"><span>▧</span><div><b>Bản đồ nhiệt 100 số:</b> thống kê riêng 26 kết quả G1–G7 mỗi kỳ; không tính giải Đặc biệt. Màu thể hiện độ lệch tần suất theo tháng so với mức bình quân riêng của từng số.</div></div>
   <div class="card" style="margin-bottom:16px">
    <div class="sectionhead"><div><h2>Bản đồ nhiệt 00–99 theo tháng</h2><p id="heatPeriod">Đang tổng hợp dữ liệu lịch sử…</p></div><div class="heat-focus"><label class="muted" for="heatFocus">Số theo dõi</label><select id="heatFocus"><option value="27">27 (số tham chiếu)</option><option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option><option value="60">60</option><option value="61">61</option><option value="62">62</option><option value="63">63</option><option value="64">64</option><option value="65">65</option><option value="66">66</option><option value="67">67</option><option value="68">68</option><option value="69">69</option><option value="70">70</option><option value="71">71</option><option value="72">72</option><option value="73">73</option><option value="74">74</option><option value="75">75</option><option value="76">76</option><option value="77">77</option><option value="78">78</option><option value="79">79</option><option value="80">80</option><option value="81">81</option><option value="82">82</option><option value="83">83</option><option value="84">84</option><option value="85">85</option><option value="86">86</option><option value="87">87</option><option value="88">88</option><option value="89">89</option><option value="90">90</option><option value="91">91</option><option value="92">92</option><option value="93">93</option><option value="94">94</option><option value="95">95</option><option value="96">96</option><option value="97">97</option><option value="98">98</option><option value="99">99</option></select></div></div>
-   <div class="heat-legend"><span>Thấp hơn mức riêng</span><i class="heat-swatch" style="background:#318855"></i><i class="heat-swatch" style="background:#649d7c"></i><i class="heat-swatch" style="background:#294b37"></i><i class="heat-swatch" style="background:#a18c57"></i><i class="heat-swatch" style="background:#c36b4c"></i><span>Cao hơn mức riêng</span><span class="muted">· màu được giới hạn ở ±2,5 độ lệch chuẩn</span></div>
+   <div class="heat-legend"><span>Thấp hơn mức riêng</span><i class="heat-swatch" style="background:#1c4a3c"></i><i class="heat-swatch" style="background:#38604b"></i><i class="heat-swatch" style="background:#6a512d"></i><i class="heat-swatch" style="background:#a16c37"></i><i class="heat-swatch" style="background:#e68e44"></i><span>Cao hơn mức riêng</span><span class="muted">· màu được giới hạn ở ±2,5 độ lệch chuẩn</span></div>
    <div class="heat-scroll" style="margin-top:12px"><canvas id="heatCanvas" aria-label="Bản đồ nhiệt tần suất 100 số theo tháng"></canvas></div>
    <div id="heatTooltip" class="heat-tooltip">Di chuột lên ô màu để xem tháng, số lần xuất hiện và độ lệch.</div>
    <p class="muted" style="font-size:11px;margin:8px 0 0">Trục dọc: 00–99. Trục ngang: tháng. Tần suất được chuẩn hóa theo số kỳ trong tháng; màu so sánh từng số với trung bình và độ lệch chuẩn tháng của chính số đó. Đây là thống kê mô tả, không phải dự báo.</p>
@@ -1965,7 +1966,7 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
  </div>
 </section>
  <section class="page" id="convergence">
-  <div id="convergenceBuildStatus" class="notice live" style="display:none;margin-bottom:16px"><span>◌</span><div><b id="convergenceBuildTitle">Đang chuẩn bị phân tích</b><p id="convergenceBuildMessage" style="margin:5px 0 0">LotoLab đang chuẩn bị dữ liệu.</p><div style="height:6px;background:#dce8e3;border-radius:8px;overflow:hidden;margin-top:10px"><div id="convergenceBuildBar" style="height:100%;width:8%;background:#35c978;border-radius:8px;transition:width .2s"></div></div></div></div>
+  <div id="convergenceBuildStatus" class="notice live" style="display:none;margin-bottom:16px"><span>◌</span><div><b id="convergenceBuildTitle">Đang chuẩn bị phân tích</b><p id="convergenceBuildMessage" style="margin:5px 0 0">LotoLab đang chuẩn bị dữ liệu.</p><div style="height:6px;background:rgba(212,175,106,.14);border-radius:8px;overflow:hidden;margin-top:10px"><div id="convergenceBuildBar" style="height:100%;width:8%;background:#d4af6a;border-radius:8px;transition:width .2s"></div></div></div></div>
   <div class="notice live"><span>◎</span><div><b>Mô hình tâm động:</b> mỗi kỳ được so với tâm tính từ các kỳ trước đó. Chỉ dùng 26 số G1–G7, không dùng giải Đặc biệt. Đây là phép thử thống kê, không phải dự đoán chắc chắn.</div></div>
   <div class="card" style="margin-bottom:16px">
    <div class="sectionhead"><div><h2>Thiết lập cửa sổ tâm ảo</h2><p>Tâm được tính từ các kỳ trước; sau đó đo 26 số của kỳ kế tiếp</p></div><div class="filters"><label for="convWindow" class="muted">Số kỳ làm nền</label><select id="convWindow"><option value="3">3 kỳ</option><option value="5">5 kỳ</option><option value="7" selected>7 kỳ</option><option value="14">14 kỳ</option><option value="21">21 kỳ</option><option value="30">30 kỳ</option><option value="60">60 kỳ</option></select></div></div>
@@ -1999,7 +2000,7 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
     <div class="card"><div class="muted">Khoảng cách hai tâm</div><div class="statnum" id="twoSeparation">—</div><div class="statfoot" id="twoSeparationChange">Thay đổi: —</div></div>
     <div class="card"><div class="muted">Trạng thái kỳ gần nhất</div><div class="statnum" id="twoState" style="font-size:18px">—</div><div class="statfoot" id="twoStateDetail">Chưa phân loại</div></div>
    </div>
-   <div class="cluster-legend"><span><i class="cluster-dot" style="background:#35c978"></i>Cụm A</span><span><i class="cluster-dot" style="background:#58d88a"></i>Cụm B</span><span>Ô sáng đậm = tâm cụm</span></div>
+   <div class="cluster-legend"><span><i class="cluster-dot" style="background:#d4af6a"></i>Cụm A</span><span><i class="cluster-dot" style="background:#e8c987"></i>Cụm B</span><span>Ô sáng đậm = tâm cụm</span></div>
    <div id="twoClusterTrack" class="cluster-track" aria-label="Bản đồ 100 số và hai cụm"></div>
    <p id="twoClusterExplain" class="muted" style="font-size:11px">Hai cụm được tìm bằng cách chia các số liên tiếp trên vòng tròn 00–99 để tối thiểu hóa tổng bình phương khoảng cách trong cụm. Đây là phép phân hoạch mô tả, không mặc định hai cụm là cấu trúc thật.</p>
    <div class="sectionhead" style="margin-top:20px"><div><h2>Đường đi của khoảng cách hai tâm</h2><p>120 kỳ gần nhất; nhãn hội tụ/phân kỳ được tính sau khi ghép tâm A/B giữa các kỳ liên tiếp</p></div><span class="tag" id="twoTrendTag">CHỜ DỮ LIỆU</span></div>
@@ -2250,7 +2251,7 @@ function renderMotion(){
  const start=Math.max(0,M.length-400),vals=M.slice(start),w=900,h=240,p=35,max=Math.max(threshold,...vals)*1.12;
  const pts=vals.map((v,i)=>(p+i*(w-2*p)/Math.max(1,vals.length-1))+','+(h-p-v/max*(h-2*p))).join(' ');
  const ty=h-p-threshold/max*(h-2*p);
- $('motionChart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Chỉ số vận động M"><line x1="'+p+'" y1="'+ty+'" x2="'+(w-p)+'" y2="'+ty+'" stroke="#8fcea5" stroke-dasharray="6 5"/><polyline points="'+pts+'" fill="none" stroke="#35c978" stroke-width="1.7" stroke-linejoin="round"/><text x="'+p+'" y="17" fill="#9ab5a2" font-size="11">M</text><text x="'+(w-p)+'" y="'+(ty-7)+'" text-anchor="end" fill="#8fcea5" font-size="11">Ngưỡng P90 '+threshold.toFixed(2)+'</text><text x="'+p+'" y="'+(h-7)+'" fill="#9ab5a2" font-size="10">'+c.dates[start]+'</text><text x="'+(w-p)+'" y="'+(h-7)+'" text-anchor="end" fill="#9ab5a2" font-size="10">'+c.dates.at(-1)+'</text></svg>';
+ $('motionChart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Chỉ số vận động M"><line x1="'+p+'" y1="'+ty+'" x2="'+(w-p)+'" y2="'+ty+'" stroke="#e8c987" stroke-dasharray="6 5"/><polyline points="'+pts+'" fill="none" stroke="#d4af6a" stroke-width="1.7" stroke-linejoin="round"/><text x="'+p+'" y="17" fill="#93a198" font-size="11">M</text><text x="'+(w-p)+'" y="'+(ty-7)+'" text-anchor="end" fill="#e8c987" font-size="11">Ngưỡng P90 '+threshold.toFixed(2)+'</text><text x="'+p+'" y="'+(h-7)+'" fill="#93a198" font-size="10">'+c.dates[start]+'</text><text x="'+(w-p)+'" y="'+(h-7)+'" text-anchor="end" fill="#93a198" font-size="10">'+c.dates.at(-1)+'</text></svg>';
  const horizons=[{h:1,m:3.824,p:.369},{h:3,m:6.381,p:.241},{h:5,m:4.199,p:.794},{h:7,m:4.114,p:.631},{h:10,m:4.109,p:.602},{h:15,m:3.893,p:.172}];
  $('motionPostTable').innerHTML=horizons.map(x=>'<tr><td>+'+x.h+' kỳ</td><td>'+x.m.toFixed(3)+'</td><td>'+x.p.toFixed(3)+'</td></tr>').join('');
  $('motionAcf').textContent='0.2349 · độ trễ 3';$('motionAcfP').textContent='0.875';$('motionCv').textContent=(intervals.length?Math.sqrt(average(intervals.map(x=>(x-meanI)**2)))/meanI:0).toFixed(3);$('motionCvP').textContent='0.390';
@@ -2383,7 +2384,7 @@ function renderVirtualCenter(){
   const tint=(.035+.23*lens).toFixed(3);
   const glow=(lens*.72).toFixed(2);
   const focused=d<=1;
-  const inlineStyle='opacity:'+opacity+';background:rgba(12,112,78,'+tint+');filter:blur('+blurCell+'px);transform:scale('+scale+');box-shadow:0 0 '+(glow*22).toFixed(1)+'px rgba(28,190,128,'+(glow*.65).toFixed(2)+')';
+  const inlineStyle='opacity:'+opacity+';background:rgba(212,175,106,'+tint+');filter:blur('+blurCell+'px);transform:scale('+scale+');box-shadow:0 0 '+(glow*22).toFixed(1)+'px rgba(232,201,135,'+(glow*.65).toFixed(2)+')';
   cells.push('<div class="virtual-cell '+(focused?'focus':'')+'" style="'+inlineStyle+'">'+String(v).padStart(2,'0')+'</div>');
  }
  $('virtualGrid').innerHTML=cells.join('');
@@ -2563,8 +2564,8 @@ async function renderTwoClusterView(){
  const points=fits.slice(-120),vals=points.map(x=>x.separation),width=720,height=210,pad=30,min=0,max=50;
  const x=i=>pad+i*(width-2*pad)/Math.max(1,vals.length-1),y=v=>height-pad-v*(height-2*pad)/(max-min);
  const poly=vals.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
- const dots=points.map((p,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p.separation).toFixed(1)+'" r="1.8" fill="#58d88a"/>').join('');
- $('twoSeparationChart').innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Khoảng cách giữa hai tâm ảo theo kỳ" style="width:100%;height:auto"><line x1="'+pad+'" y1="'+y(25)+'" x2="'+(width-pad)+'" y2="'+y(25)+'" stroke="#719c83" stroke-dasharray="4 5" opacity=".55"/><polyline points="'+poly+'" fill="none" stroke="#58d88a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'+dots+'<text x="'+pad+'" y="14" fill="#9ab5a2" font-size="11">Khoảng cách hai tâm (0–50)</text><text x="'+pad+'" y="'+(height-5)+'" fill="#9ab5a2" font-size="10">'+escapeHtml(points[0].date)+'</text><text x="'+(width-pad)+'" y="'+(height-5)+'" text-anchor="end" fill="#9ab5a2" font-size="10">'+escapeHtml(points[points.length-1].date)+'</text></svg>';
+ const dots=points.map((p,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p.separation).toFixed(1)+'" r="1.8" fill="#e8c987"/>').join('');
+ $('twoSeparationChart').innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Khoảng cách giữa hai tâm ảo theo kỳ" style="width:100%;height:auto"><line x1="'+pad+'" y1="'+y(25)+'" x2="'+(width-pad)+'" y2="'+y(25)+'" stroke="#5d6b63" stroke-dasharray="4 5" opacity=".55"/><polyline points="'+poly+'" fill="none" stroke="#e8c987" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'+dots+'<text x="'+pad+'" y="14" fill="#93a198" font-size="11">Khoảng cách hai tâm (0–50)</text><text x="'+pad+'" y="'+(height-5)+'" fill="#93a198" font-size="10">'+escapeHtml(points[0].date)+'</text><text x="'+(width-pad)+'" y="'+(height-5)+'" text-anchor="end" fill="#93a198" font-size="10">'+escapeHtml(points[points.length-1].date)+'</text></svg>';
  const recent=fits.slice(-30),converge=recent.filter((p,i)=>i>0&&p.separation<recent[i-1].separation).length,diverge=recent.filter((p,i)=>i>0&&p.separation>recent[i-1].separation).length;
  $('twoTrendTag').textContent=state.toUpperCase();$('twoClusterHistory').textContent='Đã phân tích '+fits.length.toLocaleString('vi-VN')+' kỳ trong toàn bộ lịch sử. Trong 29 chuyển tiếp gần nhất: '+converge+' lần hội tụ, '+diverge+' lần phân kỳ, '+(29-converge-diverge)+' lần không đổi. Biểu đồ chỉ hiển thị 120 điểm gần nhất; mô hình và dự đoán dùng toàn bộ chuỗi.';
 }
@@ -2622,7 +2623,7 @@ function renderConvergence(){
  const x=i=>pad+i*(width-2*pad)/Math.max(1,vals.length-1),y=v=>height-pad-(v-min)*(height-2*pad)/(max-min);
  const poly=vals.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
  const baseline=y(25);
- $('convChart').innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Biểu đồ bán kính hội tụ phân kỳ" style="width:100%;height:auto"><line x1="'+pad+'" y1="'+baseline+'" x2="'+(width-pad)+'" y2="'+baseline+'" stroke="#8fcea5" stroke-dasharray="6 5" opacity=".8"/><polyline points="'+poly+'" fill="none" stroke="#35c978" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="'+pad+'" y="15" fill="#9ab5a2" font-size="11">Bán kính</text><text x="'+(width-pad)+'" y="'+(baseline-6)+'" text-anchor="end" fill="#8fcea5" font-size="10">Mốc 25</text><text x="'+pad+'" y="'+(height-5)+'" fill="#9ab5a2" font-size="10">'+escapeHtml(points[0].date)+'</text><text x="'+(width-pad)+'" y="'+(height-5)+'" text-anchor="end" fill="#9ab5a2" font-size="10">'+escapeHtml(points[points.length-1].date)+'</text></svg>';
+ $('convChart').innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Biểu đồ bán kính hội tụ phân kỳ" style="width:100%;height:auto"><line x1="'+pad+'" y1="'+baseline+'" x2="'+(width-pad)+'" y2="'+baseline+'" stroke="#e8c987" stroke-dasharray="6 5" opacity=".8"/><polyline points="'+poly+'" fill="none" stroke="#d4af6a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="'+pad+'" y="15" fill="#93a198" font-size="11">Bán kính</text><text x="'+(width-pad)+'" y="'+(baseline-6)+'" text-anchor="end" fill="#e8c987" font-size="10">Mốc 25</text><text x="'+pad+'" y="'+(height-5)+'" fill="#93a198" font-size="10">'+escapeHtml(points[0].date)+'</text><text x="'+(width-pad)+'" y="'+(height-5)+'" text-anchor="end" fill="#93a198" font-size="10">'+escapeHtml(points[points.length-1].date)+'</text></svg>';
 }
 
 function buildMonthlyHeatData(){
@@ -2644,8 +2645,8 @@ function buildMonthlyHeatData(){
 }
 function heatColor(z){
  const v=Math.max(-2.5,Math.min(2.5,z));
- if(v<0){const t=(v+2.5)/2.5;return [Math.round(36+75*t),Math.round(76+69*t),Math.round(119+34*t)]}
- const t=v/2.5;return [Math.round(41+160*t),Math.round(55-45*t),Math.round(73-22*t)];
+ if(v<0){const t=(v+2.5)/2.5;return [Math.round(28+56*t),Math.round(74+44*t),Math.round(60+30*t)]}
+ const t=v/2.5;return [Math.round(92+138*t),Math.round(74+68*t),Math.round(42+26*t)];
 }
 let heatData=null;
 function renderHeatmap(){
@@ -2654,15 +2655,15 @@ function renderHeatmap(){
  const {months,stats}=heatData,canvas=$('heatCanvas'),ctx=canvas.getContext('2d');
  const left=34,top=8,cellW=7,cellH=5,axis=28;
  canvas.width=left+months.length*cellW+2;canvas.height=top+100*cellH+axis;
- ctx.fillStyle='#0d1e14';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='#0b1210';ctx.fillRect(0,0,canvas.width,canvas.height);
  for(let n=0;n<100;n++){
   for(let j=0;j<months.length;j++){
    const [r,g,b]=heatColor(months[j].z[n]);ctx.fillStyle='rgb('+r+','+g+','+b+')';
    ctx.fillRect(left+j*cellW,top+n*cellH,cellW-1,cellH-1);
   }
-  if(n%5===0){ctx.fillStyle='#9ac1aa';ctx.font='9px system-ui';ctx.textAlign='right';ctx.fillText(String(n).padStart(2,'0'),left-5,top+n*cellH+4)}
+  if(n%5===0){ctx.fillStyle='#a3b0a8';ctx.font='9px system-ui';ctx.textAlign='right';ctx.fillText(String(n).padStart(2,'0'),left-5,top+n*cellH+4)}
  }
- ctx.fillStyle='#9ac1aa';ctx.font='9px system-ui';ctx.textAlign='center';
+ ctx.fillStyle='#a3b0a8';ctx.font='9px system-ui';ctx.textAlign='center';
  months.forEach((m,j)=>{if(j%12===0||j===months.length-1)ctx.fillText(m.label,left+j*cellW+3,top+100*cellH+12)});
  canvas.dataset.left=left;canvas.dataset.top=top;canvas.dataset.cellW=cellW;canvas.dataset.cellH=cellH;
  const focus=String($('heatFocus').value||'27').padStart(2,'0');renderHeatFocus(focus);
@@ -2682,7 +2683,7 @@ function renderHeatFocus(number){
  const avg=stats[n].mean,meanY=y(avg);
  $('heatFocusTag').textContent='SỐ '+String(n).padStart(2,'0');
  $('heatFocusNote').textContent='Tần suất trên 100 kỳ · trung bình dài hạn '+avg.toFixed(2);
- $('heatFocusChart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Tần suất theo tháng của số '+n+'" style="width:100%;height:auto"><line x1="'+p+'" y1="'+meanY.toFixed(1)+'" x2="'+(w-p)+'" y2="'+meanY.toFixed(1)+'" stroke="#8fcea5" stroke-dasharray="5 4"/><polyline points="'+poly+'" fill="none" stroke="#35c978" stroke-width="2.2" stroke-linejoin="round"/><text x="'+p+'" y="14" fill="#9ab5a2" font-size="11">Lượt xuất hiện / 100 kỳ</text><text x="'+p+'" y="'+(h-5)+'" fill="#9ab5a2" font-size="10">'+months[0].label+'</text><text x="'+(w-p)+'" y="'+(h-5)+'" text-anchor="end" fill="#9ab5a2" font-size="10">'+months[months.length-1].label+'</text></svg>';
+ $('heatFocusChart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Tần suất theo tháng của số '+n+'" style="width:100%;height:auto"><line x1="'+p+'" y1="'+meanY.toFixed(1)+'" x2="'+(w-p)+'" y2="'+meanY.toFixed(1)+'" stroke="#e8c987" stroke-dasharray="5 4"/><polyline points="'+poly+'" fill="none" stroke="#d4af6a" stroke-width="2.2" stroke-linejoin="round"/><text x="'+p+'" y="14" fill="#93a198" font-size="11">Lượt xuất hiện / 100 kỳ</text><text x="'+p+'" y="'+(h-5)+'" fill="#93a198" font-size="10">'+months[0].label+'</text><text x="'+(w-p)+'" y="'+(h-5)+'" text-anchor="end" fill="#93a198" font-size="10">'+months[months.length-1].label+'</text></svg>';
 }
 function heatCanvasHover(e){
  if(!heatData)return;const c=$('heatCanvas'),r=c.getBoundingClientRect(),scaleX=c.width/r.width,scaleY=c.height/r.height;
@@ -2737,10 +2738,10 @@ function renderSingleNumber(){
  $('singleDbGapNote').textContent=lastDb?'Lần gần nhất: '+lastDb:'Chưa xuất hiện trong dữ liệu từ 2025';
  $('singleChartTag').textContent=number+' · '+months.length+' tháng';
  const maxMonth=Math.max(1,...months.flatMap(m=>[m.loto,m.db]));
- $('singleMonthChart').innerHTML=months.length?months.map(m=>'<div class="single-bar" title="'+m.label+' · Lô tô '+m.loto+' lần · ĐB '+m.db+' lần"><b>'+m.loto+(m.db?' / '+m.db:'')+'</b><div style="display:flex;align-items:end;gap:2px;height:100%;width:100%;justify-content:center"><div class="bar" style="height:'+Math.max(2,m.loto/maxMonth*100)+'%;background:linear-gradient(180deg,#35c978,#1a8d83)"></div><div class="bar" style="height:'+Math.max(2,m.db/maxMonth*100)+'%;background:linear-gradient(180deg,#58d88a,#267c49)"></div></div><small>'+m.label+'</small></div>').join(''):'<div class="single-empty">Chưa có dữ liệu theo tháng</div>';
+ $('singleMonthChart').innerHTML=months.length?months.map(m=>'<div class="single-bar" title="'+m.label+' · Lô tô '+m.loto+' lần · ĐB '+m.db+' lần"><b>'+m.loto+(m.db?' / '+m.db:'')+'</b><div style="display:flex;align-items:end;gap:2px;height:100%;width:100%;justify-content:center"><div class="bar" style="height:'+Math.max(2,m.loto/maxMonth*100)+'%;background:linear-gradient(180deg,#d4af6a,#8a6a2e)"></div><div class="bar" style="height:'+Math.max(2,m.db/maxMonth*100)+'%;background:linear-gradient(180deg,#e8c987,#9a7434)"></div></div><small>'+m.label+'</small></div>').join(''):'<div class="single-empty">Chưa có dữ liệu theo tháng</div>';
  const recent=asc.slice(-60),drawVals=recent.map(d=>({loto:nums(d).filter(v=>pad2(v)===number).length,db:dbNum(d)===number?1:0}));
  const drawMax=Math.max(1,...drawVals.flatMap(x=>[x.loto,x.db]));
- $('singleDrawChart').innerHTML=recent.length?recent.map((d,i)=>'<div class="single-bar" title="'+escapeHtml(d.date)+': lô tô '+drawVals[i].loto+' lần, ĐB '+drawVals[i].db+' lần"><b>'+drawVals[i].loto+(drawVals[i].db?' / 1':'')+'</b><div style="display:flex;align-items:end;gap:1px;height:100%;width:100%;justify-content:center"><div class="bar" style="height:'+Math.max(2,drawVals[i].loto/drawMax*100)+'%"></div><div class="bar" style="height:'+Math.max(2,drawVals[i].db/drawMax*100)+'%;background:#58d88a"></div></div><small>'+(i%Math.max(1,Math.ceil(recent.length/8))===0?d.date.slice(0,5):'')+'</small></div>').join(''):'<div class="single-empty">Chưa có dữ liệu</div>';
+ $('singleDrawChart').innerHTML=recent.length?recent.map((d,i)=>'<div class="single-bar" title="'+escapeHtml(d.date)+': lô tô '+drawVals[i].loto+' lần, ĐB '+drawVals[i].db+' lần"><b>'+drawVals[i].loto+(drawVals[i].db?' / 1':'')+'</b><div style="display:flex;align-items:end;gap:1px;height:100%;width:100%;justify-content:center"><div class="bar" style="height:'+Math.max(2,drawVals[i].loto/drawMax*100)+'%"></div><div class="bar" style="height:'+Math.max(2,drawVals[i].db/drawMax*100)+'%;background:#e8c987"></div></div><small>'+(i%Math.max(1,Math.ceil(recent.length/8))===0?d.date.slice(0,5):'')+'</small></div>').join(''):'<div class="single-empty">Chưa có dữ liệu</div>';
  const totalHits=lotoOccurrences.length+dbOccurrences.length;
  $('singleHistoryCount').textContent=totalHits.toLocaleString('vi-VN')+' lượt';
  $('singleHistoryNote').textContent='Các kỳ có số '+number+' · từ 01/01/2025 đến '+latestDate;
@@ -2826,7 +2827,7 @@ async function ensurePageRendered(page){
  else if(page==='single-number'){$('singleMessage').textContent='Nhập số từ 00 đến 99 để bắt đầu thống kê.'}
  initializedPages.add(page);
 }
-function go(page){if(typeof gtag==='function'){const virtualPath='/?page='+encodeURIComponent(page);gtag('event','page_view',{page_title:({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu',about:'Giới thiệu LotoLab'})[page]||page,page_location:window.location.origin+virtualPath,page_path:virtualPath});}const targetPage=$(page);if(!targetPage||!targetPage.classList.contains('page'))return;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));targetPage.classList.add('active');document.querySelector('.app')?.classList.remove('drawer-open');$('menuToggle')?.setAttribute('aria-expanded','false');$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu',about:'Giới thiệu LotoLab'})[page];window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;ensurePageRendered(page).catch(e=>{console.error(e);toast('Chưa thể dựng mục này: '+e.message)})}
+function go(page){if(typeof gtag==='function'){const virtualPath='/?page='+encodeURIComponent(page);gtag('event','page_view',{page_title:({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu',about:'Giới thiệu LotoLab'})[page]||page,page_location:window.location.origin+virtualPath,page_path:virtualPath});}const targetPage=$(page);if(!targetPage||!targetPage.classList.contains('page'))return;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const activeNav=document.querySelector('.nav button.active');if(activeNav&&activeNav.scrollIntoView){try{activeNav.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(e){}}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));targetPage.classList.add('active');document.querySelector('.app')?.classList.remove('drawer-open');$('menuToggle')?.setAttribute('aria-expanded','false');$('pageTitle').textContent=({overview:'Tổng quan XSMB',results:'Sổ kết quả 2 số cuối',frequency:'Tần suất lô tô 00–99',gan:'Thống kê lô gan',prediction:'Dự đoán',special:'Thống kê giải Đặc biệt',convergence:'Tâm động · Hội tụ – Phân kỳ',virtual:'Bản đồ tâm ảo',motion:'Vận động & kiểm định chu kỳ',heatmap:'Bản đồ nhiệt 100 số','single-number':'Thống kê một số',research:'Nhật ký nghiên cứu',about:'Giới thiệu LotoLab'})[page];window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;ensurePageRendered(page).catch(e=>{console.error(e);toast('Chưa thể dựng mục này: '+e.message)})}
 /* One delegated click handler for all left-menu items */
 const appShell=document.querySelector('.app');$('menuToggle')?.addEventListener('click',()=>{const opened=appShell.classList.toggle('drawer-open');$('menuToggle').setAttribute('aria-expanded',String(opened));});
 $('mainNav').addEventListener('click',e=>{const item=e.target.closest('button[data-page]');if(!item)return;e.preventDefault();e.stopPropagation();go(item.dataset.page)});
