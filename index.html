@@ -1786,7 +1786,11 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
 }
 
 </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="/lotolab-luxury.css?v=gold-20261216">
+  <link rel="stylesheet" href="/lotolab-nocturne.css?v=2">
   <script defer src="/site-analytics.js?v=1"></script>
 </head>
 <body id="lotoApp"><div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" aria-label="Đang tải và phân tích dữ liệu">
@@ -1821,7 +1825,7 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
 </aside>
 <main class="main">
  <header class="topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Mở danh mục">☰</button><div><div class="eyebrow">LOTTERY DATA INTELLIGENCE</div><h1 id="pageTitle">Tổng quan XSMB</h1></div><div class="top-actions"><span class="pill"><span class="statusdot" id="statusDot"></span><span id="statusText">Đang kết nối dữ liệu</span></span><button class="btn" id="refreshBtn">↻ Làm mới</button></div></header>
- <div class="notice" id="notice"><span>ⓘ</span><div><b>Chế độ xem trước:</b> số liệu mẫu chỉ để kiểm tra giao diện và chức năng, không phải kết quả xổ số thực tế.</div></div>
+ <div class="notice" id="notice" style="display:none!important"><span>ⓘ</span><div><b>Chế độ xem trước:</b> số liệu mẫu chỉ để kiểm tra giao diện và chức năng, không phải kết quả xổ số thực tế.</div></div>
  <section class="page" id="about" aria-label="Giới thiệu LotoLab">
   <div class="card about-card">
    <button class="about-close" id="closeAbout" type="button" aria-label="Đóng">×</button>
@@ -1878,6 +1882,16 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
    <div id="predictionNumbers" class="prediction-number-grid" aria-label="Các con số dự đoán"></div>
    <p id="predictionMeta" class="muted" style="font-size:11px;line-height:1.5;margin:12px 0 0"></p>
    <p id="predictionMethod" class="muted" style="font-size:11px;line-height:1.6;margin:7px 0 0"></p>
+  </div>
+  <div class="card research-egm-card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Nghiên cứu EGM · thử nghiệm</h2><p>Phương pháp mới: tần suất suy giảm theo thời gian · nhịp ngắn 10 kỳ · áp lực gan · góp 15% vào bộ số dự đoán</p></div><span class="tag">SHADOW 15%</span></div>
+   <div id="egmNumbers" class="research-number-grid" aria-label="Top 10 theo phương pháp EGM"></div>
+   <div class="research-mini">
+    <div><small>EWM bán rã 45 kỳ</small><b id="egmTop10">—</b><span>Top 10 EGM chọn mỗi kỳ</span></div>
+    <div><small>Kiểm định 1.000 kỳ</small><b>2,38</b><span>Lượt trúng/kỳ · mốc đều 2,60</span></div>
+    <div><small>Khoảng tin cậy 95%</small><b>2,30 → 2,46</b><span>Thấp hơn mốc đều, chưa có lợi thế</span></div>
+   </div>
+   <p id="egmNote" class="muted" style="font-size:11px;line-height:1.6;margin:0"></p>
   </div>
   <div class="card" style="margin-bottom:16px">
    <div class="sectionhead"><div><h2>Kiểm định dự đoán · 100 vòng mới</h2><p>Walk-forward 365 kỳ cuối · mỗi lần chỉ dùng dữ liệu có trước ngày dự đoán</p></div></div>
@@ -2265,7 +2279,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function nums(draw){return keys.flatMap(k=>(draw.data?.[k]||[]).map(pad2))}
 function dbNum(draw){return pad2((draw.data?.db||[])[0]??'')}
 function freqFor(list,selector=nums){const f=Array(100).fill(0);list.forEach(d=>selector(d).forEach(n=>f[+n]++));return f}
-function setStatus(msg,live=true){/* Trạng thái nguồn và số kỳ chỉ phục vụ nội bộ, không hiển thị cho người dùng. */$('notice').style.display='none';}
+function setStatus(msg,live=true){/* Trạng thái nguồn và số kỳ chỉ phục vụ nội bộ, không hiển thị cho người dùng. */$('notice').style.setProperty('display','none','important');}
 function parseCsv(csv){
  const lines=csv.trim().split(/\r?\n/),head=lines.shift().split(',');
  const groups={db:['special'],g1:['prize1'],g2:['prize2_1','prize2_2'],g3:Array.from({length:6},(_,i)=>'prize3_'+(i+1)),g4:Array.from({length:4},(_,i)=>'prize4_'+(i+1)),g5:Array.from({length:6},(_,i)=>'prize5_'+(i+1)),g6:Array.from({length:3},(_,i)=>'prize6_'+(i+1)),g7:Array.from({length:4},(_,i)=>'prize7_'+(i+1))};
@@ -2313,7 +2327,7 @@ function renderMotion(){
 
 function render(){
  if(!draws.length)return;
- const f=freqFor(draws),total=nums(draws).length,rank=f.map((v,i)=>({n:String(i).padStart(2,'0'),v})).sort((a,b)=>b.v-a.v),latest=draws[0];
+ const f=freqFor(draws),total=draws.reduce((s,d)=>s+nums(d).length,0),rank=f.map((v,i)=>({n:String(i).padStart(2,'0'),v})).sort((a,b)=>b.v-a.v),latest=draws[0];
  $('drawCount').textContent=draws.length.toLocaleString('vi-VN');$('lotoCount').textContent=total.toLocaleString('vi-VN');$('hotNumber').textContent=rank[0].n;$('hotCount').textContent=rank[0].v+' lần xuất hiện';
  const lastSeen=Array(100).fill(-1);draws.forEach((d,i)=>nums(d).forEach(n=>{if(lastSeen[+n]===-1)lastSeen[+n]=i}));
  const cold=lastSeen.map((v,i)=>({n:String(i).padStart(2,'0'),gap:v===-1?draws.length:v,days:v===-1?null:calendarDayGap(draws[0].date,draws[v].date)})).sort((a,b)=>(b.days??-1)-(a.days??-1)||b.gap-a.gap)[0];
@@ -2477,6 +2491,24 @@ document.querySelectorAll('[data-prob-window]').forEach(button=>button.addEventL
  probabilityWindow=button.dataset.probWindow;renderProbabilityForecast();
 }));
 
+function egmScores(list){
+ if(!list||!list.length)return [];
+ const m=Math.min(365,list.length),DECAY=Math.pow(.5,1/45);
+ const ewm=Array(100).fill(0);let totalWeight=0,w=1;
+ for(let i=0;i<m;i++){const seen=new Set(prizeNums(list[i]));seen.forEach(v=>{if(v>=0&&v<100)ewm[v]+=w});totalWeight+=w;w*=DECAY}
+ const recent=Array(100).fill(0);
+ for(let i=0;i<Math.min(10,m);i++){const seen=new Set(prizeNums(list[i]));seen.forEach(v=>{if(v>=0&&v<100)recent[v]++})}
+ const lastSeen=Array(100).fill(-1);
+ for(let i=0;i<m;i++){const seen=new Set(prizeNums(list[i]));seen.forEach(v=>{if(v>=0&&v<100&&lastSeen[v]===-1)lastSeen[v]=i})}
+ let sumGap=0,seenCount=0;lastSeen.forEach(seen=>{if(seen>=0){sumGap+=seen;seenCount++}});
+ const avgGap=seenCount?Math.max(1,sumGap/seenCount):1;
+ return Array.from({length:100},(_,v)=>{
+  const gap=lastSeen[v]<0?m:lastSeen[v];
+  const score=.6*(totalWeight?ewm[v]/totalWeight:0)+.2*(recent[v]/10)+.2*Math.min(1,gap/(avgGap*3));
+  return {v,score};
+ }).sort((a,b)=>b.score-a.score||a.v-b.v);
+}
+
 async function renderPrediction(){
  if(!draws.length||!$('predictionNumbers'))return;
  const dateParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -2543,11 +2575,21 @@ async function renderPrediction(){
    if(!winner)throw Error('Máy chủ chưa xác nhận bộ dự đoán đã được lưu');
    saved=winner;
   }
-  const ranked=saved.ranked||[],strongCount=Math.max(1,Math.ceil(ranked.length*.2)),midCount=Math.max(strongCount,Math.ceil(ranked.length*.6));
+  const egm=egmScores(draws),egmTop=egm.slice(0,10);
+  const egmGrid=$('egmNumbers');if(egmGrid)egmGrid.innerHTML=egmTop.map((x,i)=>'<div class="research-number-card '+(i<3?'top':'')+'"><strong>'+String(x.v).padStart(2,'0')+'</strong></div>').join('');
+  const egmTopEl=$('egmTop10');if(egmTopEl)egmTopEl.textContent=egmTop.map(x=>String(x.v).padStart(2,'0')).join(' · ');
+  const egmNote=$('egmNote');if(egmNote)egmNote.textContent='Điểm EGM = 60% tần suất suy giảm theo thời gian (bán rã 45 kỳ) + 20% nhịp xuất hiện 10 kỳ gần nhất + 20% áp lực gan so với gan trung bình. Kiểm định walk-forward 1.000 kỳ (14/03/2024–16/12/2026) cho thấy EGM đạt 2,38 lượt trúng Top 10 mỗi kỳ, thấp hơn mốc đều 2,60; vì vậy EGM chỉ góp 15% trọng số thử nghiệm vào bộ số dự đoán và không được coi là lợi thế đã xác nhận.';
+  let ranked=saved.ranked||[];
+  if(ranked.length){
+   const modelMax=Math.max(...ranked.map(x=>Number(x.score)||0),1e-9),egmMax=Math.max(...egm.map(x=>x.score),1e-9);
+   const egmByV=new Map(egm.map(x=>[x.v,x.score/egmMax]));
+   ranked=ranked.map(x=>{const modelNorm=(Number(x.score)||0)/modelMax,egmNorm=egmByV.get(x.v)||0;return {...x,egm:Number(egmNorm.toFixed(4)),blended:Number((.85*modelNorm+.15*egmNorm).toFixed(4))}}).sort((a,b)=>b.blended-a.blended||a.v-b.v);
+  }
+  const strongCount=Math.max(1,Math.ceil(ranked.length*.2)),midCount=Math.max(strongCount,Math.ceil(ranked.length*.6));
   $('predictionNumbers').innerHTML=ranked.map((x,i)=>{const level=i<strongCount?'high':i<midCount?'mid':'low';return '<div class="prediction-number-card '+level+'"><strong>'+String(x.v).padStart(2,'0')+'</strong></div>'}).join('');
   const meta=$('predictionMeta'),method=$('predictionMethod');
   if(meta)meta.textContent='Khóa bộ số ngày '+today+' · dữ liệu kết quả đến '+(saved.dataThrough||draws[0]?.date||'—')+' · '+ranked.length+' số · '+(saved.state||'trạng thái chưa có');
-  if(method)method.textContent='Trọng số đang giữ nguyên: 40% khoảng cách tới hai tâm cụm · 25% tâm ảo có điều chỉnh bằng kiểm định tập trung · 20% nhịp chu kỳ · 15% tần suất 30 kỳ. Điểm xếp hạng không phải xác suất cá nhân của từng số. Nghiên cứu 100 vòng gần nhất chưa xác nhận lợi thế dự báo ổn định.';
+  if(method)method.textContent='Phiên bản mô hình 2.1: 85% điểm xếp hạng gốc (40% khoảng cách tới hai tâm cụm · 25% tâm ảo có điều chỉnh · 20% nhịp chu kỳ · 15% tần suất 30 kỳ) + 15% điểm nghiên cứu EGM (thử nghiệm). Điểm xếp hạng không phải xác suất cá nhân của từng số. Nghiên cứu 100 vòng gần nhất chưa xác nhận lợi thế dự báo ổn định.';
  }catch(e){
   console.error('Prediction daily snapshot error:',e);
   $('predictionNumbers').innerHTML='';
@@ -2906,7 +2948,7 @@ async function updatePageViewCounter(){
 }
 updatePageViewCounter();
 
-$('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu…';$('notice').style.display='none';loadData();
+$('pageTitle').textContent='Tổng quan XSMB';$('latestResults').textContent='Đang tải dữ liệu…';$('notice').style.setProperty('display','none','important');loadData();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
 </script>
 </body></html>

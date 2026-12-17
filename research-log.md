@@ -941,3 +941,20 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Giới hạn: Pearson nominal giả định độc lập; các vị trí trong cùng kỳ có thể phụ thuộc. Đây là kiểm tra phân bố, không phải kiểm tra lợi thế dự báo.
 - Quyết định: không dùng top riêng theo giải/vị trí, không thay đổi trọng số 40/25/20/15 hay logic dự đoán.
 - Báo cáo: `research/session-2026-12-17-stratified-prize-position.md`; script: `research/stratified-prize-position-2026-12-17.js`. Sổ 100 vòng: 84/100; còn 79–88 và 95–100 chưa đủ điều kiện/chưa chạy.
+
+## 2026-12-17 — Phương pháp EGM (EWM–Gap–Momentum) và tích hợp thử nghiệm vào Dự đoán
+
+- Câu hỏi: tổ hợp tần suất suy giảm theo thời gian, nhịp ngắn và áp lực gan có chọn được Top 10 số tốt hơn mốc đều không?
+- Dữ liệu: `khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv`, 7.646 kỳ, 01/10/2005–16/12/2026, 26 vị trí G1–G7 (không gồm giải Đặc biệt).
+- Định nghĩa điểm EGM cho từng số 00–99: 60% tần suất xuất hiện có trọng số suy giảm theo thời gian (EWM, bán rã 45 kỳ, cửa sổ 365 kỳ) + 20% tỉ lệ xuất hiện trong 10 kỳ gần nhất + 20% áp lực gan (số kỳ chưa xuất hiện chia cho 3 lần gan trung bình, giới hạn 0–1).
+- Kiểm định walk-forward 1.000 kỳ (14/03/2024–16/12/2026), mỗi kỳ chỉ dùng dữ liệu có trước ngày dự đoán; mỗi kỳ chọn Top 10 số theo điểm EGM; so sánh với mốc đều 26 × 10 / 100 = 2,60 lượt/kỳ.
+- Kết quả (lượt trúng Top 10 trung bình mỗi kỳ, khoảng tin cậy 95% xấp xỉ):
+  - EWM 100%: 2,318 (2,235–2,401).
+  - Áp lực gan 100%: 2,315 (2,235–2,395).
+  - Nhịp ngắn 100%: 2,328 (2,247–2,409).
+  - EGM 50/25/25: 2,334 (2,255–2,413).
+  - EGM 60/20/20: 2,380 (2,301–2,459) — cấu hình tốt nhất, vẫn thấp hơn mốc đều 2,60.
+- Kết luận: EGM không vượt đối chứng trong kiểm định này. Đây là kết quả âm tính, phù hợp với các nghiên cứu trước rằng chưa có tín hiệu dự báo ổn định.
+- Quyết định mô hình: giữ nguyên bộ số gốc; đưa EGM vào trang Dự đoán ở chế độ shadow/thử nghiệm với trọng số thấp 15% (85% điểm gốc + 15% điểm EGM), hiển thị công khai Top 10 EGM và kết quả kiểm định 2,38 so với mốc 2,60. Phiên bản ghi nhãn 2.1. Không coi điểm EGM là xác suất hay lợi thế đã xác nhận.
+- Mã tái lập: `research/ewm-gap-backtest.js`; chạy `node research/ewm-gap-backtest.js /tmp/xsmb.csv 1000`.
+- Giao diện: thêm tệp `lotolab-nocturne.css` (giao diện Nocturne Aurum) và nạp sau `lotolab-luxury.css`; sửa lỗi hiển thị tổng lượt loto và thẻ cảnh báo mẫu.
