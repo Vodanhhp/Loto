@@ -79,16 +79,16 @@
 | 66 | Bootstrap holdout +2, block 60? | Moving-block bootstrap trên riêng chuỗi ngày holdout; 5.000 lần | CI95% [−17,34; −9,53] đpt. |
 | 67 | Bootstrap holdout +3, block 7/14/30/60? | Moving-block bootstrap trên riêng chuỗi ngày holdout; 5.000 lần/cấu hình | CI95% lần lượt [−11,99; −3,36], [−12,20; −3,36], [−12,35; −3,11], [−12,75; −2,82] đpt. |
 | 68 | Hoán vị trong ngày và kiểm tra xung đột nhãn? | 5.000 lần; xáo nhãn chuyển/ổn định trong từng anchor; kiểm tra số trùng hai cụm | p Monte Carlo hai phía 0,00020 ở +2 và +3; 0 kỳ có xung đột nhãn số trùng. Null chưa giữ phụ thuộc chuỗi theo số; chỉ thăm dò. |
-| 69 | Phân tầng giải/vị trí/thứ 1? | nhiều cửa sổ; cần đếm và kiểm soát đa kiểm định | BỊ CHẶN: chưa chạy bảng phân tầng có cỡ mẫu/kiểm định; không chọn top theo phân tầng. |
-| 70 | Phân tầng giải/vị trí/thứ 2? | nhiều cửa sổ; cần đếm và kiểm soát đa kiểm định | BỊ CHẶN: chưa chạy bảng phân tầng có cỡ mẫu/kiểm định; không chọn top theo phân tầng. |
-| 71 | Phân tầng giải/vị trí/thứ 3? | nhiều cửa sổ; cần đếm và kiểm soát đa kiểm định | BỊ CHẶN: chưa chạy bảng phân tầng có cỡ mẫu/kiểm định; không chọn top theo phân tầng. |
-| 72 | Phân tầng giải/vị trí/thứ 4? | nhiều cửa sổ; cần đếm và kiểm soát đa kiểm định | BỊ CHẶN: chưa chạy bảng phân tầng có cỡ mẫu/kiểm định; không chọn top theo phân tầng. |
-| 73 | Phân tầng giải/vị trí/thứ 5? | nhiều cửa sổ; cần đếm và kiểm soát đa kiểm định | BỊ CHẶN: chưa chạy bảng phân tầng có cỡ mẫu/kiểm định; không chọn top theo phân tầng. |
-| 74 | Phân tầng giải/vị trí/thứ 6? | nhiều cửa sổ; cần đếm và kiểm soát đa kiểm định | BỊ CHẶN: chưa chạy bảng phân tầng có cỡ mẫu/kiểm định; không chọn top theo phân tầng. |
-| 75 | Phân tầng giải/vị trí/thứ 7? | nhiều cửa sổ; cần đếm và kiểm soát đa kiểm định | BỊ CHẶN: chưa chạy bảng phân tầng có cỡ mẫu/kiểm định; không chọn top theo phân tầng. |
-| 76 | Phân tầng giải/vị trí/thứ 8? | nhiều cửa sổ; cần đếm và kiểm soát đa kiểm định | BỊ CHẶN: chưa chạy bảng phân tầng có cỡ mẫu/kiểm định; không chọn top theo phân tầng. |
-| 77 | Phân tầng giải/vị trí/thứ 9? | nhiều cửa sổ; cần đếm và kiểm soát đa kiểm định | BỊ CHẶN: chưa chạy bảng phân tầng có cỡ mẫu/kiểm định; không chọn top theo phân tầng. |
-| 78 | Phân tầng giải/vị trí/thứ 10? | nhiều cửa sổ; cần đếm và kiểm soát đa kiểm định | BỊ CHẶN: chưa chạy bảng phân tầng có cỡ mẫu/kiểm định; không chọn top theo phân tầng. |
+| 69 | Phân bố tần suất nhóm giải G1? | G1, 7.646 quan sát; Pearson χ² df=99 | χ²=86,592; p=0,8088; không khác phân bố đều. |
+| 70 | Phân bố tần suất nhóm giải G2? | G2, 15.292 quan sát gộp 2 vị trí; Pearson χ² df=99 | χ²=67,600; p=0,9933; không khác phân bố đều. |
+| 71 | Phân bố tần suất nhóm giải G3? | G3, 45.876 quan sát gộp 6 vị trí; Pearson χ² df=99 | χ²=77,662; p=0,9444; không khác phân bố đều. |
+| 72 | Phân bố tần suất nhóm giải G4? | G4, 30.584 quan sát gộp 4 vị trí; Pearson χ² df=99 | χ²=143,165; p=0,00247; Holm trên 7 nhóm=0,01729. Có lệch toàn lịch sử, cần kiểm tra ổn định thời gian. |
+| 73 | Phân bố tần suất nhóm giải G5? | G5, 45.876 quan sát gộp 6 vị trí; Pearson χ² df=99 | χ²=125,208; p=0,03869; Holm=0,23216; không còn ý nghĩa sau hiệu chỉnh. |
+| 74 | Phân bố tần suất nhóm giải G6? | G6, 22.938 quan sát gộp 3 vị trí; Pearson χ² df=99 | χ²=117,419; p=0,09987; Holm=0,49933; không khác phân bố đều. |
+| 75 | Phân bố tần suất nhóm giải G7? | G7, 30.584 quan sát gộp 4 vị trí; Pearson χ² df=99 | χ²=99,383; p=0,4703; Holm=1,0000; không khác phân bố đều. |
+| 76 | Phân bố tần suất từng vị trí G1–G7? | 26 vị trí riêng; mỗi vị trí n=7.646; Pearson χ² df=99; Holm 26 kiểm định | Không vị trí nào còn ý nghĩa sau Holm; p nhỏ nhất prize4_4=0,00918 nhưng Holm=0,23868. |
+| 77 | Dấu hiệu G4 có tái lập theo thời gian? | Tách trước 2023 (6.216 kỳ) và 2023+ (1.430 kỳ), cùng χ² df=99 | G4 trước 2023 p=0,00710 (Holm 7 nhóm≈0,04971); 2023+ p=0,5921; 365 kỳ gần nhất p=0,6163. Không tái lập. |
+| 78 | Có tích hợp tần suất phân tầng vào mô hình? | Tổng hợp 7 nhóm giải, 26 vị trí, Holm và temporal holdout | Không. Dấu hiệu G4 không lặp lại ở holdout; vị trí riêng không qua Holm; Pearson còn giả định độc lập. Không đổi mô hình. |
 | 79 | Null/permutation/bootstrap/hiệu chỉnh 1? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
 | 80 | Null/permutation/bootstrap/hiệu chỉnh 2? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
 | 81 | Null/permutation/bootstrap/hiệu chỉnh 3? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
@@ -131,7 +131,7 @@
 
 ## Bổ sung 17/12/2026
 - 30 mục bổ sung 19–38 và 59–68 đã được thực thi; báo cáo chi tiết: `research/session-2026-12-17-research-update.md`.
-- Tạm tính tiến độ hành chính 74/100 theo tally trước đó + 30 mục bổ sung; đây không phải 55 giả thuyết độc lập. Các mục chưa chạy vẫn được giữ trạng thái chưa hoàn thành/bị chặn.
+- Tạm tính tiến độ hành chính 84/100 theo tally trước đó + 30 mục bổ sung; đây không phải 55 giả thuyết độc lập. Các mục chưa chạy vẫn được giữ trạng thái chưa hoàn thành/bị chặn.
 
 
 ## Bổ sung 17/12/2026 — tần suất, hội tụ và null hình thái
@@ -139,3 +139,12 @@
 - Hoàn thành thêm 24 mục: 15–18 và 39–58. Tổng số mục đã thực thi có kết quả trong sổ: **74/100**; còn 26 mục bị chặn/chưa đủ điều kiện (69–88, 95–100). Các mục bị chặn không được tính là hoàn tất.
 - Báo cáo: `research/session-2026-12-17-frequency-shape-followup.md`; script: `research/frequency-shape-null-2026-12-17.js`.
 - Kết luận: top-10 phụ thuộc cửa sổ; các thống kê hai cụm và turnover gần null IID; hội tụ/phân kỳ chủ yếu phù hợp hồi quy về trung bình. Không thay đổi thuật toán dự đoán.
+
+
+## Bổ sung 17/12/2026 — phân tầng giải và vị trí (vòng 69–78)
+
+- Hoàn thành 10 mục 69–78 bằng phân bố tần suất riêng G1–G7 và 26 cột vị trí; Pearson χ² df=99, Holm correction trong từng họ kiểm định.
+- G4 có p danh nghĩa 0,00247 toàn lịch sử, Holm 7 nhóm=0,01729; nhưng trước 2023 p=0,00710, sau 2023 p=0,5921 và 365 kỳ gần nhất p=0,6163. Không tái lập.
+- Không vị trí riêng nào qua Holm 26 kiểm định. Không tích hợp số nóng riêng theo giải/vị trí vào mô hình.
+- Báo cáo: `research/session-2026-12-17-stratified-prize-position.md`; script: `research/stratified-prize-position-2026-12-17.js`.
+- Tiến độ hành chính: 84/100; còn 16 mục 79–88 và 95–100 chưa đủ điều kiện/chưa chạy.
