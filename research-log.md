@@ -930,3 +930,14 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Độ nhạy Q10/Q90 đến Q40/Q60 vẫn cho dấu hồi giãn, nhưng không khắc phục khác biệt S ban đầu/common support.
 - Quyết định: không cập nhật thuật toán hoặc trọng số dự đoán. Các kết quả chỉ được đưa vào trang Nghiên cứu.
 - Tệp: `research/session-2026-12-17-frequency-shape-followup.md`; mã tái lập: `research/frequency-shape-null-2026-12-17.js`; sổ 100 vòng cập nhật tiến độ 74/100.
+
+
+## 2026-12-17 — Phân tầng tần suất theo nhóm giải và vị trí (vòng 69–78)
+
+- Phân tích 7.646 kỳ, 26 vị trí G1–G7, bỏ giải Đặc biệt. Kiểm định Pearson χ² goodness-of-fit với phân bố đều 00–99 (df=99); Holm correction riêng cho 7 nhóm giải và 26 vị trí.
+- G4 toàn lịch sử: χ²=143,165; p=0,00247; Holm 7 nhóm=0,01729. G5 p=0,03869 nhưng Holm=0,23216; các nhóm khác không khác phân bố đều sau hiệu chỉnh.
+- Kiểm tra thời gian: G4 trước 2023 p=0,00710 (Holm≈0,04971), nhưng từ 2023 trở đi p=0,5921 và 365 kỳ gần nhất p=0,6163. Dấu hiệu lịch sử không tái lập.
+- 26 vị trí riêng: không vị trí nào qua Holm; p nhỏ nhất prize4_4=0,00918 nhưng Holm=0,23868.
+- Giới hạn: Pearson nominal giả định độc lập; các vị trí trong cùng kỳ có thể phụ thuộc. Đây là kiểm tra phân bố, không phải kiểm tra lợi thế dự báo.
+- Quyết định: không dùng top riêng theo giải/vị trí, không thay đổi trọng số 40/25/20/15 hay logic dự đoán.
+- Báo cáo: `research/session-2026-12-17-stratified-prize-position.md`; script: `research/stratified-prize-position-2026-12-17.js`. Sổ 100 vòng: 84/100; còn 79–88 và 95–100 chưa đủ điều kiện/chưa chạy.
