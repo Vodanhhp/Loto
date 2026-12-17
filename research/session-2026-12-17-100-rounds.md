@@ -110,6 +110,9 @@
 | 97 | Calibration / baseline nâng cao / prospective +4 / tổng hợp 3? | giao thức đã khóa; cần 200 calibration + 300 confirmation và đánh giá proper score | BỊ CHẶN: không mở outcome confirmation; không có bộ số thử nghiệm đủ điều kiện. |
 | 98 | Calibration / baseline nâng cao / prospective +4 / tổng hợp 4? | giao thức đã khóa; cần 200 calibration + 300 confirmation và đánh giá proper score | BỊ CHẶN: không mở outcome confirmation; không có bộ số thử nghiệm đủ điều kiện. |
 
+| 99 | Kiểm tra phiên bản mã phân tích có chạy nguyên trạng được không? | directed-center-motion.js và temporal-holdout-center-motion.js | Đã đọc mã; môi trường thực thi không cung cấp Node CLI/tệp local, nên chỉ tính toán trực tiếp một phần bằng JavaScript; không tuyên bố script nguyên trạng đã chạy. |
+| 100 | Tổng hợp và quyết định có tạo bộ số thử nghiệm không? | toàn bộ kết quả phiên | Không tạo bộ số: chưa có null/CI/hiệu chuẩn và chưa đủ prospective +4; giữ nguyên mô hình. |
+
 ## Tóm tắt định lượng đã chạy
 - Tâm hai cụm kỳ mới nhất (fit tối thiểu SSE): 92,846 và 35,385.
 - S trung bình 730 kỳ: 45,309; min 32,630; max 50,000.
