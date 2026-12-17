@@ -2078,7 +2078,7 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
 <section class="page" id="research">
   <div class="notice live"><span>▣</span><div><b>Sổ nghiên cứu LotoLab:</b> ghi lại giả thuyết, phương pháp, kết quả kiểm định và quyết định nghiên cứu. Đây là hồ sơ nghiên cứu mô tả, không phải công cụ bảo đảm dự đoán.</div></div>
   <div class="grid stats">
-   <div class="card"><div class="stathead">Phạm vi dữ liệu <span class="staticon">▤</span></div><div class="statnum">7.635</div><div class="statfoot">Kỳ XSMB · 01/10/2005–05/12/2026 theo bản dữ liệu đã kiểm tra</div></div>
+   <div class="card"><div class="stathead">Phạm vi dữ liệu <span class="staticon">▤</span></div><div class="statnum">7.646</div><div class="statfoot">Kỳ XSMB · 01/10/2005–16/12/2026 theo snapshot đã kiểm tra</div></div>
    <div class="card"><div class="stathead">Số quan sát mỗi kỳ <span class="staticon">#</span></div><div class="statnum">26</div><div class="statfoot">G1–G7 · không gồm giải Đặc biệt</div></div>
    <div class="card"><div class="stathead">Miền phân tích <span class="staticon">◎</span></div><div class="statnum">00–99</div><div class="statfoot">Vòng tròn 100 vị trí</div></div>
    <div class="card"><div class="stathead">Trạng thái dự báo <span class="staticon">⚑</span></div><div class="statnum">Chưa xác nhận</div><div class="statfoot">Chưa có lợi thế dự báo ổn định được kiểm chứng</div></div>
@@ -2089,6 +2089,30 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
     <div><b>1. Tách mô tả và dự báo</b><p class="muted">Một hiện tượng nhìn thấy trong dữ liệu quá khứ chưa phải tín hiệu dự báo. Mọi tuyên bố dự báo phải được đánh giá trên kỳ tương lai chưa dùng để xây dựng giả thuyết.</p><b>2. Có đối chứng ngẫu nhiên</b><p class="muted">So sánh với mô phỏng phù hợp, giữ nguyên cấu trúc thời gian khi cần; hiệu chỉnh khi thử nhiều ngưỡng, cửa sổ hoặc thời điểm.</p></div>
     <div><b>3. Chia tập theo thời gian</b><p class="muted">Không xáo trộn train/test ngẫu nhiên. Chốt phương pháp trên giai đoạn cũ, kiểm định độc lập trên giai đoạn mới.</p><b>4. Công khai giới hạn</b><p class="muted">Ghi rõ số mẫu, ngưỡng, cách chọn sự kiện, dữ liệu thiếu và kiểm định chưa hoàn tất. Không biến tương quan thành quan hệ nhân quả.</p></div>
    </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+   <div class="sectionhead"><div><h2>Cập nhật kiểm định nghiên cứu · 17/12/2026</h2><p>30 kiểm tra bổ sung trên snapshot 7.646 kỳ · kết quả chỉ dùng cho nghiên cứu</p></div><span class="tag">55/100 MỤC</span></div>
+   <div class="grid stats">
+    <div class="card"><div class="stathead">Tương quan hai tâm cùng kỳ</div><div class="statnum">0,8574</div><div class="statfoot">Độ trễ +1 đến +10 đều gần 0</div></div>
+    <div class="card"><div class="stathead">Chuyển cụm · +2</div><div class="statnum">−13,51 đpt</div><div class="statfoot">70,37% so với 83,88% · holdout 2017+</div></div>
+    <div class="card"><div class="stathead">Chuyển cụm · +3</div><div class="statnum">−7,72 đpt</div><div class="statfoot">64,57% so với 72,29% · holdout 2017+</div></div>
+    <div class="card"><div class="stathead">Cửa sổ phân cụm</div><div class="statnum">10</div><div class="statfoot">Khoảng cách hai tâm 47,21–49,99</div></div>
+   </div>
+   <div class="tablewrap"><table><thead><tr><th>Độ trễ</th><th>Tương quan dịch chuyển hai tâm</th><th>Diễn giải</th></tr></thead><tbody>
+    <tr><td>Cùng kỳ (0)</td><td>+0,85740</td><td>Đồng chuyển động mạnh</td></tr>
+    <tr><td>+1 kỳ</td><td>+0,03526</td><td>Gần 0</td></tr>
+    <tr><td>+2 kỳ</td><td>−0,01418</td><td>Gần 0</td></tr>
+    <tr><td>+3 kỳ</td><td>+0,01260</td><td>Gần 0</td></tr>
+    <tr><td>+5 kỳ</td><td>−0,00367</td><td>Gần 0</td></tr>
+    <tr><td>+10 kỳ</td><td>−0,01394</td><td>Gần 0</td></tr>
+   </tbody></table></div>
+   <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Chân trời</th><th>Nhóm chuyển cụm giữ nhãn</th><th>Nhóm ổn định giữ nhãn</th><th>Chênh lệch</th></tr></thead><tbody>
+    <tr><td>+2 · holdout 2017+</td><td>70,37% (n=847)</td><td>83,88% (n=3.561)</td><td>−13,51 đpt</td></tr>
+    <tr><td>+3 · holdout 2017+</td><td>64,57% (n=748)</td><td>72,29% (n=3.631)</td><td>−7,72 đpt</td></tr>
+   </tbody></table></div>
+   <p class="muted" style="font-size:11px;margin-top:12px">Bootstrap khối 7/14/30/60 kỳ cho cả hai chân trời đều cho khoảng 95% nằm dưới 0. Hoán vị nhãn trong từng ngày có p Monte Carlo 0,00020; phép hoán vị này chưa bảo toàn đầy đủ phụ thuộc theo từng số. Chỉ tính số tái xuất hiện ở kỳ đánh giá, nên đây là độ bền nhãn cụm có điều kiện, không phải xác suất số xuất hiện.</p>
+   <p class="muted" style="font-size:11px">Kiểm tra hội tụ–phân kỳ cho thấy chênh lệch thô ΔS(+1) là +6,06 sau hội tụ so với phân kỳ, nhưng khi chỉ xét vùng S ban đầu có hai nhóm cùng xuất hiện, chênh lệch gộp còn khoảng +0,23. Chưa chạy null toàn pipeline; không xác nhận lợi thế dự báo.</p>
+   <p class="muted" style="font-size:11px"><b>Quyết định:</b> chỉ tích hợp các kết quả này vào sổ Nghiên cứu; không thay đổi thuật toán, trọng số 40/25/20/15, danh sách số, xác suất hoặc giao diện Dự đoán. Xem <a href="https://github.com/Vodanhhp/Loto/blob/main/research/session-2026-12-17-research-update.md" target="_blank" rel="noopener">báo cáo chi tiết</a>, <a href="https://github.com/Vodanhhp/Loto/blob/main/research/cluster-window-crosslag-2026-12-17.js" target="_blank" rel="noopener">script tái lập</a> và <a href="https://github.com/Vodanhhp/Loto/blob/main/research-log.md" target="_blank" rel="noopener">nhật ký nghiên cứu</a>.</p>
   </div>
   <div class="card" style="margin-bottom:16px">
    <div class="sectionhead"><div><h2>Nhật ký các hướng nghiên cứu đã thực hiện</h2><p>Kết quả được giữ lại để tránh lặp lại thử nghiệm và tránh diễn giải quá mức</p></div><span class="tag">HỒ SƠ</span></div>
@@ -2135,17 +2159,17 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
    <div class="sectionhead"><div><h2>Kiểm định ngoài mẫu theo thời gian: hướng dịch chuyển hai tâm</h2><p>Khóa cách tính và đánh giá riêng giai đoạn 2017–2026</p></div><span class="tag">KIỂM ĐỊNH THỜI GIAN</span></div>
    <div class="grid stats">
     <div class="card"><div class="stathead">Giai đoạn phát triển</div><div class="statnum">2005–2016</div><div class="statfoot">Dữ liệu trước mốc kiểm định</div></div>
-    <div class="card"><div class="stathead">Giai đoạn kiểm định</div><div class="statnum">2017–2026</div><div class="statfoot">3.564 kỳ mục tiêu · đến 03/12/2026</div></div>
-    <div class="card"><div class="stathead">Ngoại suy chuyển động</div><div class="statnum">5,154</div><div class="statfoot">Số vị trí trung bình nằm trong vùng tâm ±5</div></div>
+    <div class="card"><div class="stathead">Giai đoạn kiểm định</div><div class="statnum">2017–2026</div><div class="statfoot">3.575 kỳ mục tiêu · 01/01/2017–16/12/2026</div></div>
+    <div class="card"><div class="stathead">Ngoại suy chuyển động</div><div class="statnum">5,151</div><div class="statfoot">Số vị trí trung bình nằm trong vùng tâm ±5</div></div>
     <div class="card"><div class="stathead">Giữ tâm đứng yên</div><div class="statnum">5,238</div><div class="statfoot">Baseline tốt hơn ngoại suy</div></div>
    </div>
    <div class="tablewrap"><table><thead><tr><th>Phương pháp</th><th>Số vị trí trung bình</th><th>So sánh</th></tr></thead><tbody>
-    <tr><td>Ngoại suy hướng dịch chuyển</td><td>5,154</td><td>Thấp hơn baseline</td></tr>
+    <tr><td>Ngoại suy hướng dịch chuyển</td><td>5,151</td><td>Thấp hơn baseline</td></tr>
     <tr><td>Giữ hai tâm đứng yên</td><td>5,238</td><td>Baseline</td></tr>
     <tr><td>Kỳ vọng đều theo độ phủ vùng tâm</td><td>5,207</td><td>Mốc tham chiếu ngẫu nhiên</td></tr>
    </tbody></table></div>
-   <p class="muted" style="font-size:11px;margin-top:12px">Chênh lệch ngoại suy − baseline: −0,084 vị trí/kỳ; bootstrap khối trượt 30 kỳ, khoảng 95%: −0,185 đến +0,016. Ngoại suy tốt hơn ở 1.460 kỳ, kém hơn ở 1.555 kỳ, hòa 549 kỳ. Không có bằng chứng cải thiện; ước lượng còn nghiêng về baseline đứng yên.</p>
-   <p class="muted" style="font-size:11px">Lưu ý quan trọng: đây là kiểm định hồi cứu theo mốc thời gian, không phải thử nghiệm tiền đăng ký hoàn toàn độc lập, vì ý tưởng và họ phương pháp đã được khảo sát trước khi chốt phép chia này. Không dùng kết quả làm tín hiệu chọn số. Muốn có xác nhận sạch hơn, cần khóa phương pháp hiện tại và chỉ đánh giá trên dữ liệu phát sinh sau 05/12/2026.</p>
+   <p class="muted" style="font-size:11px;margin-top:12px">Chênh lệch ngoại suy − baseline: −0,0867 vị trí/kỳ; bootstrap khối trượt 30 kỳ, 5.000 lần, khoảng 95%: −0,1885 đến +0,0134. Ngoại suy tốt hơn ở 1.463 kỳ, kém hơn ở 1.561 kỳ, hòa 551 kỳ. Không có bằng chứng cải thiện; ước lượng còn nghiêng về baseline đứng yên.</p>
+   <p class="muted" style="font-size:11px">Lưu ý quan trọng: đây là kiểm định hồi cứu theo mốc thời gian, không phải thử nghiệm tiền đăng ký hoàn toàn độc lập, vì ý tưởng và họ phương pháp đã được khảo sát trước khi chốt phép chia này. Không dùng kết quả làm tín hiệu chọn số. Muốn có xác nhận sạch hơn, cần khóa phương pháp hiện tại và chỉ đánh giá trên dữ liệu phát sinh sau 16/12/2026.</p>
    <p class="muted" style="font-size:11px">Mã tái lập: <a href="https://github.com/Vodanhhp/Loto/blob/main/research/temporal-holdout-center-motion.js" target="_blank" rel="noopener">temporal-holdout-center-motion.js</a>. Nhật ký chi tiết: <a href="https://github.com/Vodanhhp/Loto/blob/main/research-log.md" target="_blank" rel="noopener">research-log.md</a>.</p>
   </div>
 
