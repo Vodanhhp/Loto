@@ -918,3 +918,15 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Membership holdout: +2 chênh lệch giữ nhãn −13,51 đpt; +3 −7,72 đpt. Đây là độ bền nhãn có điều kiện số tái xuất hiện, không phải xác suất số xuất hiện; null hoán vị trong ngày chưa bảo toàn phụ thuộc theo số.
 - Hội tụ–phân kỳ: hiệu ứng thô ΔS(+1)=+6,06 sau hội tụ so với phân kỳ, nhưng common-support theo decile S chỉ còn bốn strata và chênh lệch gộp khoảng +0,23; chưa chạy null toàn pipeline. Không xác nhận tín hiệu dự báo.
 - Tiến độ hành chính cập nhật 55/100 (25 trước đó + 30 mục mới); không phải số giả thuyết độc lập. Không thay đổi mô hình, trọng số 40/25/20/15 hoặc bộ số dự đoán.
+
+
+## 2026-12-17 — Bổ sung tần suất, hội tụ–phân kỳ và đối chứng hình thái
+
+- Snapshot CSV: 7.646 kỳ, 01/10/2005–16/12/2026; 26 vị trí G1–G7; blob SHA `5073e2e414fd3199158d8ff865c9dc3c17892d45e`.
+- Tính lại top-10 cho cửa sổ 730, 1.825 và toàn bộ lịch sử. Danh sách top-10 phụ thuộc cửa sổ; giao giữa hai cửa sổ chỉ 0–6 số. Tần suất là thống kê mô tả, không phải xác suất.
+- Đo hình thái hai cụm trên toàn bộ lịch sử: S mean 45,449; bán kính nhỏ/lớn mean 11,213/13,248; chênh bán kính mean 2,035; mất cân bằng cụm mean 0,1355; turnover mean 76,85%.
+- Null IID 4.000 kỳ (26 số/kỳ, đều 00–99, seed 20261217) cho S mean 45,421; chênh bán kính 2,072; mất cân bằng 0,1364; turnover 76,94%. Các đại lượng quan sát gần null. Null này chỉ kiểm tra hình học thuật toán, chưa giữ phân bố theo vị trí hoặc phụ thuộc chuỗi.
+- Hội tụ/phân kỳ với ngưỡng dS3 Q25/Q75 học trước 2023: holdout hội tụ tăng S +4,00 ở +1; phân kỳ giảm −2,07. Khi xét common support theo decile S, chỉ decile 3–6 có cả hai nhóm và chênh lệch gộp theo trọng số min(n) khoảng +0,228; kết quả phù hợp hồi quy về trung bình hơn là tín hiệu dự báo.
+- Độ nhạy Q10/Q90 đến Q40/Q60 vẫn cho dấu hồi giãn, nhưng không khắc phục khác biệt S ban đầu/common support.
+- Quyết định: không cập nhật thuật toán hoặc trọng số dự đoán. Các kết quả chỉ được đưa vào trang Nghiên cứu.
+- Tệp: `research/session-2026-12-17-frequency-shape-followup.md`; mã tái lập: `research/frequency-shape-null-2026-12-17.js`; sổ 100 vòng cập nhật tiến độ 74/100.
