@@ -895,3 +895,16 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Phân biệt rõ phép tính đã chạy với các nhóm chưa chạy: chuyển cụm/giữ cụm/tái xuất hiện; phân tầng giải/vị trí/thứ; IID, circular shift, block permutation/bootstrap, Holm; calibration và prospective +4. Không báo p-value hoặc CI mới.
 - Không thay đổi thuật toán, trọng số 40/25/20/15, giao diện hoặc production; không phát hành bộ số dự đoán vì chưa có bằng chứng xác nhận và điểm tần suất chưa hiệu chuẩn.
 - Báo cáo tái lập: research/session-2026-12-17-100-rounds.md. Repository head khi bắt đầu: f28f08717731c11c59bf3a927c79aeca36e05d17.
+
+
+## 2026-12-17 — Tiếp tục kiểm định hai tâm và holdout dự báo
+
+- Nguồn CSV: 7.646 kỳ, 2005-10-01–2026-12-16; 28 cột, 26 vị trí G1–G7; 0 ngày trùng, 24 khoảng trống lịch. Nguồn commit `3ba2baa9f070fc6f8da2217ab638b8208c540056`; CSV blob SHA `5073e2e414fd3199158dff865c9dc3c17892d45e`; 683.108 byte.
+- Đếm lại baseline tần suất trên 30/60/120/365/730/1.825/toàn bộ kỳ; thứ hạng thay đổi theo cửa sổ. Đây là tần suất thực nghiệm, không phải xác suất dự báo.
+- Fit hai đoạn vòng tròn tối thiểu SSE trên toàn bộ chuỗi; tâm kỳ cuối 92,8462 và 35,3846; S trung bình 730 kỳ 45,3092; ACF ΔS lag1 −0,5032 (tính lại trên snapshot này; khác −0,523 ở báo cáo trước).
+- Tương quan dịch chuyển có dấu hai tâm r=0,85745 trên 7.645 chuyển tiếp; cùng chiều 87,25%. Circular-shift null 2.000 lần (seed 121217): p hai phía Monte Carlo 0,00050. Block permutation block 7/14/30, 500 lần mỗi cấu hình: p xấp xỉ 0,001996. Hai null này cho thấy đồng bộ cùng kỳ khác null dịch pha/thứ tự block; không chứng minh khả năng dự báo số trúng.
+- Temporal holdout dự báo tâm t+2 bằng cách ngoại suy dịch chuyển t→t+1, bán kính 5, 3.575 kỳ đích từ 2017-01-01 đến 2026-12-16: 5,151 hits/kỳ; tâm đứng yên 5,238; mốc đều theo độ phủ 5,207. Chênh lệch chuyển động−đứng yên −0,0867 hits/kỳ; 1.463 ngày tốt hơn, 1.561 ngày kém hơn, 551 hòa. Moving-block bootstrap 30 kỳ, 5.000 lần: CI95% [−0,1885;+0,0134], chứa 0. Không có cải thiện holdout.
+- Preregistration +4: chỉ có 3 anchor đủ outcome sau ranh giới 09/12 (10→14, 11→15, 12→16), chưa đạt 500 anchor (200 calibration + 300 confirmation); không mở kiểm định.
+- Quyết định: giữ nguyên trọng số 40/25/20/15 và logic dự đoán; không cập nhật danh sách ứng viên, không sửa web/production. Tín hiệu đồng chuyển động là mô tả đặc trưng, không vượt cổng dự báo.
+- Tệp tái lập: `research/continuation-audit-2026-12-17.js` (đóng gói để chạy Node cục bộ; các phép tính phiên này đã chạy trực tiếp trong môi trường JavaScript công cụ, không tuyên bố đã chạy Node CLI nguyên trạng).
+- Báo cáo: `research/session-2026-12-17-continuation.md`.
