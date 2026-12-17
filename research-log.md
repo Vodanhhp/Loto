@@ -908,3 +908,13 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Quyết định: giữ nguyên trọng số 40/25/20/15 và logic dự đoán; không cập nhật danh sách ứng viên, không sửa web/production. Tín hiệu đồng chuyển động là mô tả đặc trưng, không vượt cổng dự báo.
 - Tệp tái lập: `research/continuation-audit-2026-12-17.js` (đóng gói để chạy Node cục bộ; các phép tính phiên này đã chạy trực tiếp trong môi trường JavaScript công cụ, không tuyên bố đã chạy Node CLI nguyên trạng).
 - Báo cáo: `research/session-2026-12-17-continuation.md`.
+
+
+## 2026-12-17 — Bổ sung kiểm định các vòng 19–38 và 59–68
+
+- Báo cáo chi tiết: `research/session-2026-12-17-research-update.md`.
+- Thực thi 10 cửa sổ pooled-cluster (7/14/30/60/120/365/730/1.825/3.650/toàn bộ), 10 độ trễ chuyển động hai tâm (+1 đến +10), và 10 kiểm tra membership switch (horizon +2/+3, holdout, block bootstrap 7/14/30/60, hoán vị trong ngày, kiểm tra xung đột nhãn).
+- Tương quan chuyển động cùng kỳ r=0,85740; các lag +1..+10 gần 0, không có bằng chứng dẫn dắt dự báo.
+- Membership holdout: +2 chênh lệch giữ nhãn −13,51 đpt; +3 −7,72 đpt. Đây là độ bền nhãn có điều kiện số tái xuất hiện, không phải xác suất số xuất hiện; null hoán vị trong ngày chưa bảo toàn phụ thuộc theo số.
+- Hội tụ–phân kỳ: hiệu ứng thô ΔS(+1)=+6,06 sau hội tụ so với phân kỳ, nhưng common-support theo decile S chỉ còn bốn strata và chênh lệch gộp khoảng +0,23; chưa chạy null toàn pipeline. Không xác nhận tín hiệu dự báo.
+- Tiến độ hành chính cập nhật 55/100 (25 trước đó + 30 mục mới); không phải số giả thuyết độc lập. Không thay đổi mô hình, trọng số 40/25/20/15 hoặc bộ số dự đoán.
