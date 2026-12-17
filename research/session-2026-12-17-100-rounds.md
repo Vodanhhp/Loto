@@ -25,10 +25,10 @@
 | 12 | Tần suất top 60? | cửa sổ tương ứng; đếm 26 vị trí trên 100 số | 60: 04(27),24(25),32(25),97(25),14(24). Mô tả tần suất, không phải xác suất dự báo. |
 | 13 | Tần suất top 120? | cửa sổ tương ứng; đếm 26 vị trí trên 100 số | 120: 04(46),34(46),24(43),32(42),48(42). Mô tả tần suất, không phải xác suất dự báo. |
 | 14 | Tần suất top 365? | cửa sổ tương ứng; đếm 26 vị trí trên 100 số | 365: 52(126),91(120),14(118),92(118),17(112). Mô tả tần suất, không phải xác suất dự báo. |
-| 15 | Tần suất top 730? | cửa sổ tương ứng; đếm 26 vị trí trên 100 số | 730: chưa trích top trong phiên; chỉ baseline S/cụm. Bị chặn: chưa thực thi phép tính riêng. |
-| 16 | Tần suất top 1825? | cửa sổ tương ứng; đếm 26 vị trí trên 100 số | 1.825: chưa tính. Bị chặn: chưa thực thi phép tính riêng. |
-| 17 | Tần suất top toàn bộ? | cửa sổ tương ứng; đếm 26 vị trí trên 100 số | toàn bộ: chưa tính. Bị chặn: chưa thực thi phép tính riêng. |
-| 18 | Tần suất top ổn định top-10? | cửa sổ tương ứng; đếm 26 vị trí trên 100 số | độ ổn định top-10 qua cửa sổ: chưa tính. Bị chặn: chưa thực thi phép tính riêng. |
+| 15 | Tần suất top-10 cửa sổ 730 kỳ? | Đếm 26 vị trí G1–G7 trong 730 kỳ gần nhất | 91(237), 92(219), 14(215), 75(214), 09(212), 32(211), 94(211), 62(210), 53(209), 19(208). Tần suất mô tả, không phải xác suất. |
+| 16 | Tần suất top-10 cửa sổ 1.825 kỳ? | Đếm 26 vị trí G1–G7 trong 1.825 kỳ gần nhất | 92(546), 32(523), 91(523), 62(518), 10(514), 52(511), 16(506), 66(501), 13(499), 79(498). Tần suất mô tả, không phải xác suất. |
+| 17 | Tần suất top-10 toàn bộ lịch sử? | Đếm 26 vị trí G1–G7 trên 7.646 kỳ | 62(2.123), 52(2.081), 38(2.071), 92(2.063), 59(2.058), 79(2.056), 44(2.052), 64(2.052), 72(2.050), 54(2.048). Tần suất mô tả, không phải xác suất. |
+| 18 | Top-10 có ổn định giữa các cửa sổ? | So giao hai danh sách top-10 ở 7 cửa sổ 30/60/120/365/730/1.825/toàn bộ | Mức trùng giữa hai cửa sổ 0–6/10; 30 kỳ so toàn bộ chỉ trùng 1, 120 kỳ so toàn bộ trùng 0, 365 so 730 trùng 6. Thứ hạng phụ thuộc cửa sổ, không xác nhận tín hiệu. |
 | 19 | Fit hai cung pooled, cửa sổ 7 kỳ? | 26 số G1–G7/kỳ; hai đoạn vòng tròn tối thiểu SSE, mỗi cung ≥2 quan sát | Tâm 90,718 / 37,928; khoảng cách 47,210. Độ tách gần 50 ở hầu hết cửa sổ; nhãn tâm phụ thuộc cửa sổ, không phải tín hiệu dự báo. |
 | 20 | Fit hai cung pooled, cửa sổ 14 kỳ? | 26 số G1–G7/kỳ; hai đoạn vòng tròn tối thiểu SSE, mỗi cung ≥2 quan sát | Tâm 38,074 / 89,086; khoảng cách 48,988. Độ tách gần 50 ở hầu hết cửa sổ; nhãn tâm phụ thuộc cửa sổ, không phải tín hiệu dự báo. |
 | 21 | Fit hai cung pooled, cửa sổ 30 kỳ? | 26 số G1–G7/kỳ; hai đoạn vòng tròn tối thiểu SSE, mỗi cung ≥2 quan sát | Tâm 51,184 / 1,858; khoảng cách 49,326. Độ tách gần 50 ở hầu hết cửa sổ; nhãn tâm phụ thuộc cửa sổ, không phải tín hiệu dự báo. |
@@ -49,26 +49,26 @@
 | 36 | Tương quan chuyển động hai tâm ở độ trễ +8? | 7.645 cặp dịch chuyển; ghép nhãn tâm giữa kỳ bằng khoảng cách vòng tròn nhỏ nhất | r=-0.00181; gần 0. Tương quan cùng kỳ lag 0 là +0,85740; không thấy quan hệ dẫn dắt ở lag +1..+10. |
 | 37 | Tương quan chuyển động hai tâm ở độ trễ +9? | 7.645 cặp dịch chuyển; ghép nhãn tâm giữa kỳ bằng khoảng cách vòng tròn nhỏ nhất | r=-0.02774; gần 0. Tương quan cùng kỳ lag 0 là +0,85740; không thấy quan hệ dẫn dắt ở lag +1..+10. |
 | 38 | Tương quan chuyển động hai tâm ở độ trễ +10? | 7.645 cặp dịch chuyển; ghép nhãn tâm giữa kỳ bằng khoảng cách vòng tròn nhỏ nhất | r=-0.01394; gần 0. Tương quan cùng kỳ lag 0 là +0,85740; không thấy quan hệ dẫn dắt ở lag +1..+10. |
-| 39 | Hội tụ/phân kỳ / ngưỡng 1? | S 730 kỳ; S là khoảng cách tâm | mean 45,309; min 32,630; max 50,000; ACF ΔS lag1 −0,523. Các ngưỡng, matching S và outcome tương lai chưa chạy. |
-| 40 | Hội tụ/phân kỳ / ngưỡng 2? | S 730 kỳ; S là khoảng cách tâm | mean 45,309; min 32,630; max 50,000; ACF ΔS lag1 −0,523. Các ngưỡng, matching S và outcome tương lai chưa chạy. |
-| 41 | Hội tụ/phân kỳ / ngưỡng 3? | S 730 kỳ; S là khoảng cách tâm | mean 45,309; min 32,630; max 50,000; ACF ΔS lag1 −0,523. Các ngưỡng, matching S và outcome tương lai chưa chạy. |
-| 42 | Hội tụ/phân kỳ / ngưỡng 4? | S 730 kỳ; S là khoảng cách tâm | mean 45,309; min 32,630; max 50,000; ACF ΔS lag1 −0,523. Các ngưỡng, matching S và outcome tương lai chưa chạy. |
-| 43 | Hội tụ/phân kỳ / ngưỡng 5? | S 730 kỳ; S là khoảng cách tâm | mean 45,309; min 32,630; max 50,000; ACF ΔS lag1 −0,523. Các ngưỡng, matching S và outcome tương lai chưa chạy. |
-| 44 | Hội tụ/phân kỳ / ngưỡng 6? | S 730 kỳ; S là khoảng cách tâm | mean 45,309; min 32,630; max 50,000; ACF ΔS lag1 −0,523. Các ngưỡng, matching S và outcome tương lai chưa chạy. |
-| 45 | Hội tụ/phân kỳ / ngưỡng 7? | S 730 kỳ; S là khoảng cách tâm | mean 45,309; min 32,630; max 50,000; ACF ΔS lag1 −0,523. Các ngưỡng, matching S và outcome tương lai chưa chạy. |
-| 46 | Hội tụ/phân kỳ / ngưỡng 8? | S 730 kỳ; S là khoảng cách tâm | mean 45,309; min 32,630; max 50,000; ACF ΔS lag1 −0,523. Các ngưỡng, matching S và outcome tương lai chưa chạy. |
-| 47 | Hội tụ/phân kỳ / ngưỡng 9? | S 730 kỳ; S là khoảng cách tâm | mean 45,309; min 32,630; max 50,000; ACF ΔS lag1 −0,523. Các ngưỡng, matching S và outcome tương lai chưa chạy. |
-| 48 | Hội tụ/phân kỳ / ngưỡng 10? | S 730 kỳ; S là khoảng cách tâm | mean 45,309; min 32,630; max 50,000; ACF ΔS lag1 −0,523. Các ngưỡng, matching S và outcome tương lai chưa chạy. |
-| 49 | Bán kính/hình dạng/cân bằng/turnover 1? | 730 kỳ; turnover tập số giữa kỳ | turnover trung bình 77,40% theo mẫu số là số unique kỳ trước. Bán kính, cân bằng và phân rã turnover chưa chạy. |
-| 50 | Bán kính/hình dạng/cân bằng/turnover 2? | 730 kỳ; turnover tập số giữa kỳ | turnover trung bình 77,40% theo mẫu số là số unique kỳ trước. Bán kính, cân bằng và phân rã turnover chưa chạy. |
-| 51 | Bán kính/hình dạng/cân bằng/turnover 3? | 730 kỳ; turnover tập số giữa kỳ | turnover trung bình 77,40% theo mẫu số là số unique kỳ trước. Bán kính, cân bằng và phân rã turnover chưa chạy. |
-| 52 | Bán kính/hình dạng/cân bằng/turnover 4? | 730 kỳ; turnover tập số giữa kỳ | turnover trung bình 77,40% theo mẫu số là số unique kỳ trước. Bán kính, cân bằng và phân rã turnover chưa chạy. |
-| 53 | Bán kính/hình dạng/cân bằng/turnover 5? | 730 kỳ; turnover tập số giữa kỳ | turnover trung bình 77,40% theo mẫu số là số unique kỳ trước. Bán kính, cân bằng và phân rã turnover chưa chạy. |
-| 54 | Bán kính/hình dạng/cân bằng/turnover 6? | 730 kỳ; turnover tập số giữa kỳ | turnover trung bình 77,40% theo mẫu số là số unique kỳ trước. Bán kính, cân bằng và phân rã turnover chưa chạy. |
-| 55 | Bán kính/hình dạng/cân bằng/turnover 7? | 730 kỳ; turnover tập số giữa kỳ | turnover trung bình 77,40% theo mẫu số là số unique kỳ trước. Bán kính, cân bằng và phân rã turnover chưa chạy. |
-| 56 | Bán kính/hình dạng/cân bằng/turnover 8? | 730 kỳ; turnover tập số giữa kỳ | turnover trung bình 77,40% theo mẫu số là số unique kỳ trước. Bán kính, cân bằng và phân rã turnover chưa chạy. |
-| 57 | Bán kính/hình dạng/cân bằng/turnover 9? | 730 kỳ; turnover tập số giữa kỳ | turnover trung bình 77,40% theo mẫu số là số unique kỳ trước. Bán kính, cân bằng và phân rã turnover chưa chạy. |
-| 58 | Bán kính/hình dạng/cân bằng/turnover 10? | 730 kỳ; turnover tập số giữa kỳ | turnover trung bình 77,40% theo mẫu số là số unique kỳ trước. Bán kính, cân bằng và phân rã turnover chưa chạy. |
+| 39 | Phân bố khoảng cách hai tâm S toàn bộ? | Fit hai cung từng kỳ trên 7.646 kỳ; tính S vòng tròn | Mean 45,449; median 46,163; Q05–Q95 38,758–49,630. |
+| 40 | Bán kính hai cụm có cân xứng? | Tính RMS radius riêng từng cung, sắp nhỏ/lớn theo từng kỳ | R nhỏ mean 11,213; R lớn mean 13,248; chênh mean 2,035. |
+| 41 | Ngưỡng hội tụ/phân kỳ có xác định ngoài mẫu? | dS3; train trước 2023, holdout từ 2023; Q25/Q75 | Train n=6.213; Q25=−2,9569; Q75=+2,9494. Ngưỡng khóa trước khi đọc holdout. |
+| 42 | S sau hội tụ ở +1? | Holdout 2023+, nhóm dS3≤Q25 | Q25 cohort n=372 trước điều kiện +5; S ban đầu mean 41,53; ΔS(+1)=+4,00. Có dấu hiệu hồi giãn. |
+| 43 | S sau phân kỳ ở +1? | Holdout 2023+, nhóm dS3≥Q75 | n=364; S ban đầu mean 47,61; ΔS(+1)=−2,07. Có dấu hiệu hồi về giữa. |
+| 44 | S sau hội tụ ở +3? | Holdout 2023+, nhóm dS3≤Q25 | n=371; ΔS(+3)=+4,15. |
+| 45 | S sau phân kỳ ở +3? | Holdout 2023+, nhóm dS3≥Q75 | n=363; ΔS(+3)=−2,24. |
+| 46 | S sau hội tụ/phân kỳ ở +5? | Holdout 2023+, nhóm dS3≤Q25/Q75 | Hội tụ n=370, ΔS(+5)=+3,75; phân kỳ n=362, ΔS(+5)=−2,22. |
+| 47 | Hiệu ứng có bền khi đổi ngưỡng? | Thử hai đuôi Q10/Q90, Q20/Q80, Q25/Q75, Q30/Q70, Q40/Q60 đã học trên train | Dấu hồi giãn giữ nguyên ở cả 5 cấu hình; ΔS(+1) hội tụ +6,40→+2,55; phân kỳ −2,23→−1,98. Đây là độ bền của hồi quy về trung bình, không phải dự báo. |
+| 48 | Có common support giữa nhóm hội tụ và phân kỳ? | Phân tầng theo decile S train; so sánh chỉ tầng có cả hai nhóm | Chỉ decile 3–6 có cả hai nhóm; chênh lệch từng tầng −0,047; +0,406; +0,348; −0,032; gộp trọng số min(n) ≈ +0,228. Common support yếu; không xác nhận hiệu ứng dự báo. |
+| 49 | Turnover trung bình toàn lịch sử? | Tập unique số mỗi kỳ; 1−giao(prev,current)/unique(prev) | 76,85%; median 77,27%; Q05–Q95 63,64–90,00%. |
+| 50 | Mất cân bằng kích thước hai cụm? | |n1−n2|/26 trên từng kỳ | Mean 0,1355; median 0,1538. |
+| 51 | Chênh lệch bán kính hai cụm? | RMS radius, sắp nhỏ/lớn riêng từng kỳ | Mean gap 2,035; median 1,716. |
+| 52 | Chỉ số hình thái có ổn định theo cửa sổ? | Trung bình S, radius, imbalance, turnover trên 30/60/120/365/730/1.825/3.650/all | Mean S lần lượt 44,834/45,329/45,326/45,388/45,309/45,409/45,435/45,449; các chỉ số khác cũng gần nhau. |
+| 53 | Đối chứng IID có tạo ra khoảng cách hai tâm? | 4.000 kỳ giả lập; mỗi kỳ 26 số IID đều 00–99; cùng thuật toán hai cung | Null S mean 45,421; Q05–Q95 38,923–49,630, gần quan sát 45,449. |
+| 54 | Đối chứng IID có tạo ra chênh lệch bán kính? | Cùng null IID 4.000 kỳ; cùng cách tính radius | Null gap mean 2,072; Q05–Q95 0,160–5,094; quan sát 2,035 nằm giữa phân bố. |
+| 55 | Đối chứng IID có tạo ra mất cân bằng cụm? | Cùng null IID; đo |n1−n2|/26 | Null mean 0,1364; Q05–Q95 0–0,3077; quan sát 0,1355 gần như trùng. |
+| 56 | Turnover có vượt null IID? | Chuỗi 4.000 kỳ IID; cùng định nghĩa unique-set turnover | Null mean 76,94%; Q05–Q95 63,64–90,00%; quan sát 76,85%. |
+| 57 | Các trung bình quan sát có cực đoan trong null? | So mean quan sát với 4.000 kỳ IID; percentile mô phỏng | Tỷ lệ null ≥ mean quan sát: S 57,7%, radius gap 43,0%, imbalance 51,1%; null turnover ≤ quan sát 46,8%. Không có dấu hiệu tách khỏi null. |
+| 58 | Có nên dùng hình thái cụm/turnover làm dự báo? | Tổng hợp quan sát, cửa sổ gần đây và null IID | Không. Null chỉ IID đơn giản, chưa giữ cấu trúc theo vị trí/thời gian; hình thái quan sát gần null, không tích hợp mô hình. |
 | 59 | Độ bền nhãn cụm toàn bộ ở +2? | Số xuất hiện tại t, t+1 và t+2; nhãn cụm đã ghép liên tiếp | Chuyển cụm giữ nhãn 70,56% (n=1.773), ổn định 83,76% (n=7.722), chênh −13,20 đpt. Có điều kiện tái xuất hiện; không phải xác suất hit. |
 | 60 | Độ bền nhãn cụm holdout 2017+ ở +2? | Cùng định nghĩa; ngày t+1 từ 01/01/2017 | Chuyển 70,37% (n=847), ổn định 83,88% (n=3.561), chênh −13,51 đpt. |
 | 61 | Độ bền nhãn cụm toàn bộ ở +3? | Số xuất hiện tại t, t+1 và t+3; nhãn cụm đã ghép liên tiếp | Chuyển cụm giữ nhãn 64,25% (n=1.625), ổn định 72,02% (n=7.730), chênh −7,77 đpt. Có điều kiện tái xuất hiện; không phải xác suất hit. |
@@ -131,4 +131,11 @@
 
 ## Bổ sung 17/12/2026
 - 30 mục bổ sung 19–38 và 59–68 đã được thực thi; báo cáo chi tiết: `research/session-2026-12-17-research-update.md`.
-- Tạm tính tiến độ hành chính 55/100 theo tally trước đó + 30 mục bổ sung; đây không phải 55 giả thuyết độc lập. Các mục chưa chạy vẫn được giữ trạng thái chưa hoàn thành/bị chặn.
+- Tạm tính tiến độ hành chính 74/100 theo tally trước đó + 30 mục bổ sung; đây không phải 55 giả thuyết độc lập. Các mục chưa chạy vẫn được giữ trạng thái chưa hoàn thành/bị chặn.
+
+
+## Bổ sung 17/12/2026 — tần suất, hội tụ và null hình thái
+
+- Hoàn thành thêm 24 mục: 15–18 và 39–58. Tổng số mục đã thực thi có kết quả trong sổ: **74/100**; còn 26 mục bị chặn/chưa đủ điều kiện (69–88, 95–100). Các mục bị chặn không được tính là hoàn tất.
+- Báo cáo: `research/session-2026-12-17-frequency-shape-followup.md`; script: `research/frequency-shape-null-2026-12-17.js`.
+- Kết luận: top-10 phụ thuộc cửa sổ; các thống kê hai cụm và turnover gần null IID; hội tụ/phân kỳ chủ yếu phù hợp hồi quy về trung bình. Không thay đổi thuật toán dự đoán.
