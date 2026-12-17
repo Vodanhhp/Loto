@@ -884,3 +884,14 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - 10 vòng 81–90 bị chặn: IID/circular-shift/block permutation và bootstrap cho cụm/turnover, null bảo toàn biên, Holm và kiểm định end-to-end chưa chạy. Không báo p-value.
 - Giao thức prospective +4 khóa 09/12/2026 mới có tối đa 2 anchor đủ outcome +4; chưa đủ 200 calibration + 300 confirmation, vì vậy không mở phân tích.
 - Quyết định: không có bằng chứng holdout xác nhận; giữ nguyên trọng số 40/25/20/15, thuật toán, ngưỡng và số ứng viên. Không sửa web/production. 90 phép thực thi là các diagnostic có phụ thuộc, không phải 90 giả thuyết độc lập.
+
+
+## 2026-12-17 — Phiên kiểm tra tiếp theo (nguồn đến 16/12/2026)
+
+- Đọc lại MODEL_CORE_PRINCIPLES.md, preregistration +4 và động học ΔS, cùng các script directed-center-motion.js, temporal-holdout-center-motion.js, prospective-data-audit.js.
+- Tải trực tiếp CSV nguồn: 7.646 kỳ, 2005-10-01–2026-12-16, 28 cột, 26 vị trí G1–G7; 0 ngày trùng, 24 khoảng trống lịch. Nội dung 683.107 ký tự; lần lấy dữ liệu này không trả blob SHA/ETag, nên không ghi SHA giả.
+- Chạy lại fit hai cụm vòng tròn cho chuỗi dữ liệu và tính: tâm kỳ cuối 92,846/35,385; S trung bình 730 kỳ 45,309 (min 32,630; max 50); ACF ΔS lag1 −0,523; tương quan chuyển động hai tâm 0,848; turnover unique-set trung bình 77,40%.
+- Walk-forward tần suất top-10 trên 365 kỳ cuối, chỉ dùng dữ liệu trước kỳ mục tiêu: cửa sổ 30/60/120/365/730/1.825 đạt 2,614/2,666/2,701/2,732/2,641/2,649 hits/kỳ; mốc đều 2,600. Chưa chạy null/bootstrap/hiệu chỉnh đa kiểm định trong phiên này, nên không kết luận lợi thế.
+- Phân biệt rõ phép tính đã chạy với các nhóm chưa chạy: chuyển cụm/giữ cụm/tái xuất hiện; phân tầng giải/vị trí/thứ; IID, circular shift, block permutation/bootstrap, Holm; calibration và prospective +4. Không báo p-value hoặc CI mới.
+- Không thay đổi thuật toán, trọng số 40/25/20/15, giao diện hoặc production; không phát hành bộ số dự đoán vì chưa có bằng chứng xác nhận và điểm tần suất chưa hiệu chuẩn.
+- Báo cáo tái lập: research/session-2026-12-17-100-rounds.md. Repository head khi bắt đầu: f28f08717731c11c59bf3a927c79aeca36e05d17.
