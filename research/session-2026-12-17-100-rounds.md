@@ -60,12 +60,12 @@
 | 47 | Hiệu ứng có bền khi đổi ngưỡng? | Thử hai đuôi Q10/Q90, Q20/Q80, Q25/Q75, Q30/Q70, Q40/Q60 đã học trên train | Dấu hồi giãn giữ nguyên ở cả 5 cấu hình; ΔS(+1) hội tụ +6,40→+2,55; phân kỳ −2,23→−1,98. Đây là độ bền của hồi quy về trung bình, không phải dự báo. |
 | 48 | Có common support giữa nhóm hội tụ và phân kỳ? | Phân tầng theo decile S train; so sánh chỉ tầng có cả hai nhóm | Chỉ decile 3–6 có cả hai nhóm; chênh lệch từng tầng −0,047; +0,406; +0,348; −0,032; gộp trọng số min(n) ≈ +0,228. Common support yếu; không xác nhận hiệu ứng dự báo. |
 | 49 | Turnover trung bình toàn lịch sử? | Tập unique số mỗi kỳ; 1−giao(prev,current)/unique(prev) | 76,85%; median 77,27%; Q05–Q95 63,64–90,00%. |
-| 50 | Mất cân bằng kích thước hai cụm? | |n1−n2|/26 trên từng kỳ | Mean 0,1355; median 0,1538. |
+| 50 | Mất cân bằng kích thước hai cụm? | \|n1−n2\|/26 trên từng kỳ | Mean 0,1355; median 0,1538. |
 | 51 | Chênh lệch bán kính hai cụm? | RMS radius, sắp nhỏ/lớn riêng từng kỳ | Mean gap 2,035; median 1,716. |
 | 52 | Chỉ số hình thái có ổn định theo cửa sổ? | Trung bình S, radius, imbalance, turnover trên 30/60/120/365/730/1.825/3.650/all | Mean S lần lượt 44,834/45,329/45,326/45,388/45,309/45,409/45,435/45,449; các chỉ số khác cũng gần nhau. |
 | 53 | Đối chứng IID có tạo ra khoảng cách hai tâm? | 4.000 kỳ giả lập; mỗi kỳ 26 số IID đều 00–99; cùng thuật toán hai cung | Null S mean 45,421; Q05–Q95 38,923–49,630, gần quan sát 45,449. |
 | 54 | Đối chứng IID có tạo ra chênh lệch bán kính? | Cùng null IID 4.000 kỳ; cùng cách tính radius | Null gap mean 2,072; Q05–Q95 0,160–5,094; quan sát 2,035 nằm giữa phân bố. |
-| 55 | Đối chứng IID có tạo ra mất cân bằng cụm? | Cùng null IID; đo |n1−n2|/26 | Null mean 0,1364; Q05–Q95 0–0,3077; quan sát 0,1355 gần như trùng. |
+| 55 | Đối chứng IID có tạo ra mất cân bằng cụm? | Cùng null IID; đo \|n1−n2\|/26 | Null mean 0,1364; Q05–Q95 0–0,3077; quan sát 0,1355 gần như trùng. |
 | 56 | Turnover có vượt null IID? | Chuỗi 4.000 kỳ IID; cùng định nghĩa unique-set turnover | Null mean 76,94%; Q05–Q95 63,64–90,00%; quan sát 76,85%. |
 | 57 | Các trung bình quan sát có cực đoan trong null? | So mean quan sát với 4.000 kỳ IID; percentile mô phỏng | Tỷ lệ null ≥ mean quan sát: S 57,7%, radius gap 43,0%, imbalance 51,1%; null turnover ≤ quan sát 46,8%. Không có dấu hiệu tách khỏi null. |
 | 58 | Có nên dùng hình thái cụm/turnover làm dự báo? | Tổng hợp quan sát, cửa sổ gần đây và null IID | Không. Null chỉ IID đơn giản, chưa giữ cấu trúc theo vị trí/thời gian; hình thái quan sát gần null, không tích hợp mô hình. |
