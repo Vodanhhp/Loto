@@ -89,16 +89,16 @@
 | 76 | Phân bố tần suất từng vị trí G1–G7? | 26 vị trí riêng; mỗi vị trí n=7.646; Pearson χ² df=99; Holm 26 kiểm định | Không vị trí nào còn ý nghĩa sau Holm; p nhỏ nhất prize4_4=0,00918 nhưng Holm=0,23868. |
 | 77 | Dấu hiệu G4 có tái lập theo thời gian? | Tách trước 2023 (6.216 kỳ) và 2023+ (1.430 kỳ), cùng χ² df=99 | G4 trước 2023 p=0,00710 (Holm 7 nhóm≈0,04971); 2023+ p=0,5921; 365 kỳ gần nhất p=0,6163. Không tái lập. |
 | 78 | Có tích hợp tần suất phân tầng vào mô hình? | Tổng hợp 7 nhóm giải, 26 vị trí, Holm và temporal holdout | Không. Dấu hiệu G4 không lặp lại ở holdout; vị trí riêng không qua Holm; Pearson còn giả định độc lập. Không đổi mô hình. |
-| 79 | Null/permutation/bootstrap/hiệu chỉnh 1? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
-| 80 | Null/permutation/bootstrap/hiệu chỉnh 2? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
-| 81 | Null/permutation/bootstrap/hiệu chỉnh 3? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
-| 82 | Null/permutation/bootstrap/hiệu chỉnh 4? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
-| 83 | Null/permutation/bootstrap/hiệu chỉnh 5? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
-| 84 | Null/permutation/bootstrap/hiệu chỉnh 6? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
-| 85 | Null/permutation/bootstrap/hiệu chỉnh 7? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
-| 86 | Null/permutation/bootstrap/hiệu chỉnh 8? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
-| 87 | Null/permutation/bootstrap/hiệu chỉnh 9? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
-| 88 | Null/permutation/bootstrap/hiệu chỉnh 10? | theo preregistration; cần mô phỏng lại toàn pipeline | BỊ CHẶN: chưa thực thi IID, circular shift, block permutation/bootstrap và Holm; không có p-value/CI mới. |
+| 79 | Hiệu chỉnh family-wise cho 7 nhóm giải + 26 vị trí? | Snapshot 7.647 kỳ; maxT Monte Carlo 3.000 lần, χ²(99) xấp xỉ, seed 20261218 | G4 max χ²=143,091; null max Q95=145,744; 236/3.000 vượt; pMC=0,07897. Không qua 0,05; xấp xỉ độc lập, không phải row-level permutation. |
+| 80 | Null/permutation/bootstrap bổ sung 1? | Theo preregistration và thống kê phù hợp | BỊ CHẶN: circular shift bất biến với tần suất biên; block bootstrap không tự tạo null uniform; chưa có thống kê temporal/pipeline khóa trước. Không báo p-value/CI. |
+| 81 | Null/permutation/bootstrap bổ sung 2? | Theo preregistration và thống kê phù hợp | BỊ CHẶN: circular shift bất biến với tần suất biên; block bootstrap không tự tạo null uniform; chưa có thống kê temporal/pipeline khóa trước. Không báo p-value/CI. |
+| 82 | Null/permutation/bootstrap bổ sung 3? | Theo preregistration và thống kê phù hợp | BỊ CHẶN: circular shift bất biến với tần suất biên; block bootstrap không tự tạo null uniform; chưa có thống kê temporal/pipeline khóa trước. Không báo p-value/CI. |
+| 83 | Null/permutation/bootstrap bổ sung 4? | Theo preregistration và thống kê phù hợp | BỊ CHẶN: circular shift bất biến với tần suất biên; block bootstrap không tự tạo null uniform; chưa có thống kê temporal/pipeline khóa trước. Không báo p-value/CI. |
+| 84 | Null/permutation/bootstrap bổ sung 5? | Theo preregistration và thống kê phù hợp | BỊ CHẶN: circular shift bất biến với tần suất biên; block bootstrap không tự tạo null uniform; chưa có thống kê temporal/pipeline khóa trước. Không báo p-value/CI. |
+| 85 | Null/permutation/bootstrap bổ sung 6? | Theo preregistration và thống kê phù hợp | BỊ CHẶN: circular shift bất biến với tần suất biên; block bootstrap không tự tạo null uniform; chưa có thống kê temporal/pipeline khóa trước. Không báo p-value/CI. |
+| 86 | Null/permutation/bootstrap bổ sung 7? | Theo preregistration và thống kê phù hợp | BỊ CHẶN: circular shift bất biến với tần suất biên; block bootstrap không tự tạo null uniform; chưa có thống kê temporal/pipeline khóa trước. Không báo p-value/CI. |
+| 87 | Null/permutation/bootstrap bổ sung 8? | Theo preregistration và thống kê phù hợp | BỊ CHẶN: circular shift bất biến với tần suất biên; block bootstrap không tự tạo null uniform; chưa có thống kê temporal/pipeline khóa trước. Không báo p-value/CI. |
+| 88 | Null/permutation/bootstrap bổ sung 9? | Theo preregistration và thống kê phù hợp | BỊ CHẶN: circular shift bất biến với tần suất biên; block bootstrap không tự tạo null uniform; chưa có thống kê temporal/pipeline khóa trước. Không báo p-value/CI. |
 | 89 | Walk-forward top-10 cửa sổ 30? | 365 kỳ cuối, mỗi kỳ dùng lịch sử trước đó; rolling-origin tần suất 26 vị trí, chọn 10 số | 2.6137 hits/kỳ; mốc đều 2,600. Khám phá, chưa có CI/null hiệu chỉnh. |
 | 90 | Walk-forward top-10 cửa sổ 60? | 365 kỳ cuối, mỗi kỳ dùng lịch sử trước đó; rolling-origin tần suất 26 vị trí, chọn 10 số | 2.6658 hits/kỳ; mốc đều 2,600. Khám phá, chưa có CI/null hiệu chỉnh. |
 | 91 | Walk-forward top-10 cửa sổ 120? | 365 kỳ cuối, mỗi kỳ dùng lịch sử trước đó; rolling-origin tần suất 26 vị trí, chọn 10 số | 2.7014 hits/kỳ; mốc đều 2,600. Khám phá, chưa có CI/null hiệu chỉnh. |
@@ -131,7 +131,7 @@
 
 ## Bổ sung 17/12/2026
 - 30 mục bổ sung 19–38 và 59–68 đã được thực thi; báo cáo chi tiết: `research/session-2026-12-17-research-update.md`.
-- Tạm tính tiến độ hành chính 84/100 theo tally trước đó + 30 mục bổ sung; đây không phải 55 giả thuyết độc lập. Các mục chưa chạy vẫn được giữ trạng thái chưa hoàn thành/bị chặn.
+- Tạm tính tiến độ hành chính 85/100 theo tally trước đó + 30 mục bổ sung; đây không phải 55 giả thuyết độc lập. Các mục chưa chạy vẫn được giữ trạng thái chưa hoàn thành/bị chặn.
 
 
 ## Bổ sung 17/12/2026 — tần suất, hội tụ và null hình thái
@@ -147,4 +147,13 @@
 - G4 có p danh nghĩa 0,00247 toàn lịch sử, Holm 7 nhóm=0,01729; nhưng trước 2023 p=0,00710, sau 2023 p=0,5921 và 365 kỳ gần nhất p=0,6163. Không tái lập.
 - Không vị trí riêng nào qua Holm 26 kiểm định. Không tích hợp số nóng riêng theo giải/vị trí vào mô hình.
 - Báo cáo: `research/session-2026-12-17-stratified-prize-position.md`; script: `research/stratified-prize-position-2026-12-17.js`.
-- Tiến độ hành chính: 84/100; còn 16 mục 79–88 và 95–100 chưa đủ điều kiện/chưa chạy.
+- Tiến độ hành chính: 85/100; còn 16 mục 79–88 và 95–100 chưa đủ điều kiện/chưa chạy.
+
+
+## Bổ sung 18/12/2026 — vòng 79 maxT phân tầng
+
+- Nguồn CSV main: 7.647 kỳ, 01/10/2005–17/12/2026, 28 cột; blob SHA `c7b3a4f3046c5465cc56e07b243760e7f7b8c914`.
+- Max-statistic screening 7 nhóm giải + 26 vị trí, 3.000 mô phỏng χ²(99) xấp xỉ, seed 20261218. G4 χ²=143,091; maxT Q95=145,744; 236/3.000 vượt; pMC=0,07897. Không đạt family-wise 0,05.
+- Null maxT mô phỏng độc lập giữa 33 thống kê, không bảo toàn phụ thuộc theo dòng/vị trí; chỉ là screening. Vòng 80–88 bị chặn: circular shift bất biến với tần suất biên; block bootstrap không tự tạo null uniform; chưa khóa thống kê chuỗi/pipeline phù hợp.
+- Báo cáo: `research/session-2026-12-18-maxT-stratified-null.md`; mã: `research/maxT-stratified-null-2026-12-18.js`. Tiến độ thực thi có kết quả: 85/100.
+- Không thay đổi thuật toán/trọng số/giao diện.
