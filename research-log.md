@@ -958,3 +958,12 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Quyết định mô hình: giữ nguyên bộ số gốc; đưa EGM vào trang Dự đoán ở chế độ shadow/thử nghiệm với trọng số thấp 15% (85% điểm gốc + 15% điểm EGM), hiển thị công khai Top 10 EGM và kết quả kiểm định 2,38 so với mốc 2,60. Phiên bản ghi nhãn 2.1. Không coi điểm EGM là xác suất hay lợi thế đã xác nhận.
 - Mã tái lập: `research/ewm-gap-backtest.js`; chạy `node research/ewm-gap-backtest.js /tmp/xsmb.csv 1000`.
 - Giao diện: thêm tệp `lotolab-nocturne.css` (giao diện Nocturne Aurum) và nạp sau `lotolab-luxury.css`; sửa lỗi hiển thị tổng lượt loto và thẻ cảnh báo mẫu.
+
+
+## 2026-12-18 — maxT đa kiểm định phân tầng (vòng 79)
+
+- Snapshot nguồn main: 7.647 kỳ, 2005-10-01–2026-12-17; 28 cột; blob SHA `c7b3a4f3046c5465cc56e07b243760e7f7b8c914`.
+- MaxT 33 thống kê (7 tier + 26 vị trí), 3.000 mô phỏng χ²(99) độc lập, seed 20261218: max quan sát 143,091 (G4); null Q95=145,744; 236 exceed; pMC=0,07897. Không còn family-wise ý nghĩa 0,05.
+- Đây là xấp xỉ asymptotic, không phải row-level permutation và không bảo toàn phụ thuộc giữa các vị trí. Vòng 80–88 chưa chạy hợp lệ; circular shift không đổi tần suất biên, block bootstrap không phải null uniform.
+- Mã/báo cáo: `research/maxT-stratified-null-2026-12-18.js`, `research/session-2026-12-18-maxT-stratified-null.md`. Tiến độ có kết quả 85/100.
+- Giữ nguyên thuật toán, trọng số 40/25/20/15; không cập nhật UI/production; không phát hành bộ số thử nghiệm do chưa có bằng chứng holdout và calibration.
