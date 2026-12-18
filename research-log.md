@@ -967,3 +967,14 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Đây là xấp xỉ asymptotic, không phải row-level permutation và không bảo toàn phụ thuộc giữa các vị trí. Vòng 80–88 chưa chạy hợp lệ; circular shift không đổi tần suất biên, block bootstrap không phải null uniform.
 - Mã/báo cáo: `research/maxT-stratified-null-2026-12-18.js`, `research/session-2026-12-18-maxT-stratified-null.md`. Tiến độ có kết quả 85/100.
 - Giữ nguyên thuật toán, trọng số 40/25/20/15; không cập nhật UI/production; không phát hành bộ số thử nghiệm do chưa có bằng chứng holdout và calibration.
+
+
+## Bổ sung 18/12/2026 — kiểm định holdout và walk-forward tiếp nối
+
+- Nguồn CSV main: 7.647 kỳ, 01/10/2005–17/12/2026; blob SHA `c7b3a4f3046c5465cc56e07b243760e7f7b8c914`.
+- Tái thực thi temporal holdout chuyển động hai tâm từ 2017-01-01: 3.576 kỳ mục tiêu; dự phóng 5,1504 hit/kỳ, tâm đứng yên 5,2385, kỳ vọng đều theo độ phủ 5,2071. Chênh lệch dự phóng − đứng yên = −0,0881; block bootstrap 30 ngày, 10.000 lần, CI95% [−0,1896; +0,0112]. Không xác nhận lợi thế.
+- Walk-forward top-10 trên 365 kỳ cuối, cửa sổ 30/60/120/365/730/1.825: 2,6082 / 2,6630 / 2,6986 / 2,7233 / 2,6411 / 2,6466 hit/kỳ; mọi CI95% block bootstrap đều chứa 0. Hit-count không phải xác suất hiệu chuẩn.
+- Prospective +4: sau mốc 09/12 mới có 8 kỳ; chỉ 4 anchor đủ +4. Chưa đáp ứng 200 calibration + 300 confirmation; không mở outcome confirmation.
+- Tiến độ tally từ 85 lên 86/100 mục có kết quả thực thi; phần còn lại bị chặn/chưa đủ điều kiện, không tính giả là hoàn thành.
+- Không thay đổi thuật toán, trọng số 40/25/20/15, giao diện Dự đoán hoặc production. Không phát hành bộ số mới.
+- Báo cáo: `research/session-2026-12-18-holdout-walkforward-followup.md`; mã tái lập: `research/temporal-holdout-walkforward-followup-2026-12-18.js`.
