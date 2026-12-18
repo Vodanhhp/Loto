@@ -147,7 +147,7 @@
 - G4 có p danh nghĩa 0,00247 toàn lịch sử, Holm 7 nhóm=0,01729; nhưng trước 2023 p=0,00710, sau 2023 p=0,5921 và 365 kỳ gần nhất p=0,6163. Không tái lập.
 - Không vị trí riêng nào qua Holm 26 kiểm định. Không tích hợp số nóng riêng theo giải/vị trí vào mô hình.
 - Báo cáo: `research/session-2026-12-17-stratified-prize-position.md`; script: `research/stratified-prize-position-2026-12-17.js`.
-- Tiến độ hành chính: 85/100; còn 16 mục 79–88 và 95–100 chưa đủ điều kiện/chưa chạy.
+- Tiến độ hành chính: 85/100; còn 15 mục 80–88 và 95–100 chưa đủ điều kiện/chưa chạy.
 
 
 ## Bổ sung 18/12/2026 — vòng 79 maxT phân tầng
