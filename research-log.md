@@ -978,3 +978,15 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Tiến độ tally từ 85 lên 86/100 mục có kết quả thực thi; phần còn lại bị chặn/chưa đủ điều kiện, không tính giả là hoàn thành.
 - Không thay đổi thuật toán, trọng số 40/25/20/15, giao diện Dự đoán hoặc production. Không phát hành bộ số mới.
 - Báo cáo: `research/session-2026-12-18-holdout-walkforward-followup.md`; mã tái lập: `research/temporal-holdout-walkforward-followup-2026-12-18.js`.
+
+
+## 2026-12-19 — Phiên nghiên cứu 100 vòng trên snapshot đến 18/12/2026
+
+- Báo cáo đầy đủ 100 vòng (từng vòng có câu hỏi, cửa sổ/phương pháp, kết quả hoặc lý do bị chặn): `research/session-2026-12-19-100-rounds.md`.
+- Nguồn CSV: `khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb-2-digits.csv`; blob SHA `1f4ad399d91d071a76e6c76f2049725211168642`; 683.284 ký tự; 7.648 kỳ, 2005-10-01–2026-12-18; 28 cột; 26 vị trí G1–G7.
+- Audit dữ liệu: 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống lịch; không nội suy. Snapshot tăng một kỳ so với bản 7.647 kỳ đến 17/12.
+- Thực thi 76/100 vòng; 24 vòng bị chặn/chưa thực thi. Vòng 61–70 thiếu pipeline membership/reappearance trên snapshot mới; 81–90 thiếu null bảo toàn phụ thuộc/khóa family; vòng 98–99 thiếu calibration và prospective sample. Không đánh dấu hoàn tất các vòng bị chặn.
+- Baseline top-10 walk-forward trên 365 kỳ cuối: 2,6110 / 2,6658 / 2,6986 / 2,7233 / 2,6438 / 2,6384 hits/kỳ cho cửa sổ 30/60/120/365/730/1.825; mốc đều 2,60. Chưa có CI mới/hiệu chỉnh đa cửa sổ trong phiên; hit-count không phải xác suất.
+- Tương quan dịch chuyển có dấu hai tâm cùng kỳ r=0,85733; lag +1…+10 gần 0 (−0,028 đến +0,035). S mean 45,4485; ACF ΔS lag1 −0,50322. G4 χ² mô tả 143,218; chưa chạy maxT mới.
+- Không có bằng chứng mới đủ xác nhận cải thiện holdout. Giữ nguyên logic dự đoán, trọng số 40/25/20/15, ngưỡng và số ứng viên; không sửa giao diện/production; không phát hành bộ số kỳ kế tiếp.
+- Các phép tính đã thực thi trong JavaScript tool runtime trên nội dung CSV đã fetch; chưa tuyên bố đã chạy Node CLI. Script tái lập: `research/session-2026-12-19-100-rounds.js`.
