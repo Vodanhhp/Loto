@@ -166,7 +166,7 @@ Mỗi dòng ghi câu hỏi – dữ liệu/cửa sổ – phép đo – kết qu
 
 ## Tổng kết định lượng và quyết định
 
-- Trạng thái vòng trong phiên: **76/100 có phép tính/đánh giá thực tế; 24/100 bị chặn hoặc chưa thực thi**. Không đánh dấu 100/100 hoàn thành.
+- Trạng thái vòng trong phiên: **75/100 có phép tính/đánh giá thực tế; 25/100 bị chặn hoặc chưa thực thi**. Không đánh dấu 100/100 hoàn thành.
 - Baseline Top-10 walk-forward 365 kỳ cuối đạt 2,611–2,723 hits/kỳ tùy cửa sổ, so với mốc đều 2,60. Đây là hit-count, không phải xác suất; chưa chạy CI/block bootstrap và chưa hiệu chỉnh lựa chọn nhiều cửa sổ trong phiên này.
 - Hai tâm có tương quan dịch chuyển cùng kỳ r=0,8573 nhưng các lag +1…+10 gần 0; không có dấu hiệu dẫn dắt theo phép đo này.
 - S trung bình 45,4485; ACF ΔS lag1 −0,5032; hình thái cụm là kết quả của phép tối ưu hai cung nên cần null toàn pipeline trước khi diễn giải.
