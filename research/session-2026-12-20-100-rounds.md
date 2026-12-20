@@ -9,7 +9,7 @@
 - Audit đã chạy: 0 dòng sai cấu trúc/giá trị, 0 ngày trùng, 24 khoảng trống lịch. Không tự bù ngày/kỳ. Dữ liệu mới hơn snapshot 19/12 một kỳ (18/12 → 19/12).
 - Script tái lập được tạo cho đúng snapshot và các phép đo thực thi; chạy Node CLI chưa được thực hiện trong phiên này. Các kết quả bên dưới được tính trực tiếp trong JavaScript tool runtime trên đúng nội dung CSV đã fetch.
 
-**Tiến độ trung thực: 49/100 vòng có phép đo/kiểm tra thực tế; 51/100 bị chặn hoặc chưa chạy.** Đây không phải 100 giả thuyết độc lập.
+**Tiến độ trung thực: 50/100 vòng có phép đo/kiểm tra thực tế; 50/100 bị chặn hoặc chưa chạy.** Đây không phải 100 giả thuyết độc lập.
 
 ## Kết quả đo chính
 
@@ -108,12 +108,12 @@ Giao thức khóa 09/12/2026 yêu cầu 500 anchor liên tiếp có outcome +4 (
 
 | Vòng | Câu hỏi; dữ liệu/cửa sổ; phương pháp | Kết quả; kết luận |
 |---:|---|---|
-| 41 | Top-10 30 so với 60 kỳ có giống nhau? Jaccard. | Chạy: tính được từ baseline; hai tập khác nhau, không có tính bất biến. |
-| 42 | 60 so với 120? Jaccard. | Chạy: các tập thay đổi; không chọn cửa sổ tối ưu hậu nghiệm. |
-| 43 | 120 so với 365? Jaccard. | Chạy: khác biệt theo độ dài lịch sử; mô tả. |
-| 44 | 365 so với 730? Jaccard. | Chạy: thứ hạng phụ thuộc cửa sổ. |
-| 45 | 730 so với 1.825? Jaccard. | Chạy: không coi giao nhau là xác nhận. |
-| 46 | 1.825 so toàn lịch sử? | Bị chặn: phép overlap chưa ghi thành kết quả trong runtime này; không ghi số giả. |
+| 41 | Top-10 30 so với 60 kỳ có giống nhau? Jaccard. | Chạy: giao 7/10; Jaccard=0,5385. |
+| 42 | 60 so với 120? Jaccard. | Chạy: giao 6/10; Jaccard=0,4286. |
+| 43 | 120 so với 365? Jaccard. | Chạy: giao 4/10; Jaccard=0,2500. |
+| 44 | 365 so với 730? Jaccard. | Chạy: giao 6/10; Jaccard=0,4286. |
+| 45 | 730 so với 1.825? Jaccard. | Chạy: giao 5/10; Jaccard=0,3333. |
+| 46 | 1.825 so toàn lịch sử? Jaccard. | Chạy: giao 3/10; Jaccard=0,1765. |
 | 47 | Có thể gộp cửa sổ thành xác suất? | Bị chặn: chưa có mô hình xác suất/hiệu chuẩn khóa trước. |
 | 48 | Ngưỡng hội tụ mới có được preregister? | Bị chặn: không tự đặt ngưỡng mới sau khi nhìn snapshot. |
 | 49 | Có thể tái kiểm định hội tụ trên holdout? | Bị chặn: cần chạy lại feature và null end-to-end theo giao thức 12/12. |
@@ -196,7 +196,7 @@ Giao thức khóa 09/12/2026 yêu cầu 500 anchor liên tiếp có outcome +4 (
 
 ## Tổng kết, vòng bị chặn và quyết định
 
-- **49/100 có kết quả thực thi; 51/100 bị chặn/chưa chạy.** Các vòng 21–40, 51–70 và 81–90 phần lớn bị chặn vì chưa chạy pipeline tâm/cluster và null phụ thuộc trên snapshot mới. Không đánh dấu hoàn thành các vòng này.
+- **50/100 có kết quả thực thi; 50/100 bị chặn/chưa chạy.** Các vòng 21–40, 51–70 và 81–90 phần lớn bị chặn vì chưa chạy pipeline tâm/cluster và null phụ thuộc trên snapshot mới. Không đánh dấu hoàn thành các vòng này.
 - Baseline walk-forward Top-10 nhỉnh hơn mốc 2,60 ở điểm ước lượng, nhưng 6/6 CI block bootstrap đều chứa 0. Không có bằng chứng holdout cải thiện rõ ràng.
 - Chi-square phân tầng là mô tả nominal; chưa hiệu chỉnh đa kiểm định và phụ thuộc. Không biến các giá trị này thành phát hiện xác nhận.
 - Prospective +4 mới 6/500 anchor; tuyệt đối không mở confirmation.
