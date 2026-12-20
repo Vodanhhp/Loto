@@ -21,7 +21,7 @@ const windows=[30,60,120,365,730,1825,rows.length].map(w=>{const c=freq(vals.sli
 const weekdays=Array.from({length:7},()=>Array(100).fill(0)),tiers=Array.from({length:7},()=>Array(100).fill(0));
 for(let i=0;i<rows.length;i++){const day=new Date(dates[i]+"T00:00:00Z").getUTCDay();for(let j=0;j<26;j++){weekdays[day][vals[i][j]]++;const t=j===0?0:j<=2?1:j<=8?2:j<=12?3:j<=18?4:j<=21?5:6;tiers[t][vals[i][j]]++;}}
 const chi2=a=>{const n=a.reduce((x,y)=>x+y,0),e=n/100;return a.reduce((s,x)=>s+(x-e)**2/e,0);};
-const tierStats=tiers.map((a,i)=>({tier:i+1,n:a.reduce((x,y)=>x+y,0),chi2:chi2(a)}));
+const tierStats=tiers.map((a,i)=>({tier:i+1,n:a.reduce((x,y)=>x+y,0),chi2:chi2(a)}));\nconst ranked=windows.map(x=>new Set(x.top10.map(Number)));\nconst top10Overlap=ranked.slice(0,-1).map((set,i)=>{const next=ranked[i+1],intersection=[...set].filter(x=>next.has(x)).length;return {windows:[windows[i].window,windows[i+1].window],intersection,jaccard:intersection/(20-intersection)};});
 const weekdayStats=weekdays.map((a,i)=>({weekdayUTC0Sunday:i,n:a.reduce((x,y)=>x+y,0),chi2:chi2(a)}));
 let seed=20261220;const rnd=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
 const wf=[];
@@ -34,5 +34,5 @@ for(const w of [30,60,120,365,730,1825]){
  wf.push({window:w,n:dif.length,meanHits:2.6+mean(dif),excess:mean(dif),ci95:[boot[249],boot[9749]],positive:dif.filter(x=>x>0).length,negative:dif.filter(x=>x<0).length});
 }
 const cutoff="2026-12-09";let plus4=0;for(let i=0;i<dates.length;i++)if(dates[i]>cutoff&&i+4<dates.length)plus4++;
-const out={source:{sha256:crypto.createHash("sha256").update(raw).digest("hex"),rows:rows.length,columns:header.length,first:dates[0],last:dates.at(-1),invalidRows:bad.length,duplicateDates,calendarGaps:gaps.length,gapExamples:gaps.slice(0,8)},baseline:windows,tierStats,weekdayStats,walkForward365:{targetStart:dates[rows.length-365],targetEnd:dates.at(-1),baselineExpectedHits:2.6,blockLength:30,bootstrapReplicates:10000,seed:20261220,results:wf},prospectivePlus4:{cutoffExclusive:cutoff,postCutoffDraws:dates.filter(d=>d>cutoff).length,eligibleAnchorsWithFourFutureDraws:plus4,required:500,confirmationOpened:false}};
+const out={source:{sha256:crypto.createHash("sha256").update(raw).digest("hex"),rows:rows.length,columns:header.length,first:dates[0],last:dates.at(-1),invalidRows:bad.length,duplicateDates,calendarGaps:gaps.length,gapExamples:gaps.slice(0,8)},baseline:windows,top10Overlap,tierStats,weekdayStats,walkForward365:{targetStart:dates[rows.length-365],targetEnd:dates.at(-1),baselineExpectedHits:2.6,blockLength:30,bootstrapReplicates:10000,seed:20261220,results:wf},prospectivePlus4:{cutoffExclusive:cutoff,postCutoffDraws:dates.filter(d=>d>cutoff).length,eligibleAnchorsWithFourFutureDraws:plus4,required:500,confirmationOpened:false}};
 console.log(JSON.stringify(out,null,2));
