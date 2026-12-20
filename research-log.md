@@ -990,3 +990,15 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Tương quan dịch chuyển có dấu hai tâm cùng kỳ r=0,85733; lag +1…+10 gần 0 (−0,028 đến +0,035). S mean 45,4485; ACF ΔS lag1 −0,50322. G4 χ² mô tả 143,218; chưa chạy maxT mới.
 - Không có bằng chứng mới đủ xác nhận cải thiện holdout. Giữ nguyên logic dự đoán, trọng số 40/25/20/15, ngưỡng và số ứng viên; không sửa giao diện/production; không phát hành bộ số kỳ kế tiếp.
 - Các phép tính đã thực thi trong JavaScript tool runtime trên nội dung CSV đã fetch; chưa tuyên bố đã chạy Node CLI. Script tái lập: `research/session-2026-12-19-100-rounds.js`.
+
+
+## 2026-12-20 — Phiên nghiên cứu 100 vòng trên snapshot đến 19/12/2026
+
+- Báo cáo từng vòng: `research/session-2026-12-20-100-rounds.md`; script tái lập: `research/session-2026-12-20-100-rounds.js`.
+- Đã đọc `MODEL_CORE_PRINCIPLES.md` và hai giao thức khóa trước: `research/cluster-dispersion-plus4-preregistered.md` (09/12) và `research/convergence-divergence-dynamics-preregistered.md` (12/12). Không thay đổi định nghĩa, ngưỡng hay split.
+- Nguồn CSV main: 7.649 kỳ, 2005-10-01–2026-12-19, 28 cột, 26 vị trí G1–G7; blob SHA `6c8ce3430e5cad28a9596446a9ca3b8055efbebe`; 683.373 byte. Audit: 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống lịch.
+- Thực thi 49/100 vòng; 51 vòng bị chặn/chưa chạy. Các nhóm bị chặn chủ yếu là fit/ghép tâm, chuyển động, hình thái cụm, membership và null bảo toàn phụ thuộc; không ghi kết quả từ snapshot cũ như kết quả mới.
+- Baseline top-10 walk-forward trên 365 kỳ cuối: 2,61096 / 2,67123 / 2,69589 / 2,72329 / 2,64110 / 2,64110 hits/kỳ cho cửa sổ 30/60/120/365/730/1.825; mốc đều 2,60. Moving-block bootstrap 30 kỳ, 10.000 lần, seed 20261220: CI95% phần vượt mốc lần lượt [-0,1753;+0,1973], [-0,0767;+0,2192], [-0,0630;+0,2630], [-0,0575;+0,3123], [-0,1123;+0,2082], [-0,1315;+0,2027]; tất cả chứa 0.
+- χ² mô tả G1–G7 lần lượt 87,397; 67,355; 78,397; 143,783; 125,379; 118,355; 99,228. Theo thứ trong tuần 74,922; 116,016; 124,199; 100,932; 96,951; 84,709; 104,548. Chưa chạy Holm/maxT mới; không kết luận khác biệt có ý nghĩa.
+- Preregistration +4: 10 kỳ sau cutoff 09/12, 6 anchor có đủ bốn kết quả tiếp theo; còn thiếu 494/500. Confirmation không mở, outcome không kiểm định.
+- Quyết định: không có bằng chứng holdout cải thiện rõ. Giữ nguyên thuật toán, trọng số 40/25/20/15, ngưỡng, số ứng viên và giao diện; không triển khai production; không phát hành bộ số dự đoán. Hit-count không phải xác suất hiệu chuẩn.
