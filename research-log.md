@@ -1002,3 +1002,5 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - χ² mô tả G1–G7 lần lượt 87,397; 67,355; 78,397; 143,783; 125,379; 118,355; 99,228. Theo thứ trong tuần 74,922; 116,016; 124,199; 100,932; 96,951; 84,709; 104,548. Chưa chạy Holm/maxT mới; không kết luận khác biệt có ý nghĩa.
 - Preregistration +4: 10 kỳ sau cutoff 09/12, 6 anchor có đủ bốn kết quả tiếp theo; còn thiếu 494/500. Confirmation không mở, outcome không kiểm định.
 - Quyết định: không có bằng chứng holdout cải thiện rõ. Giữ nguyên thuật toán, trọng số 40/25/20/15, ngưỡng, số ứng viên và giao diện; không triển khai production; không phát hành bộ số dự đoán. Hit-count không phải xác suất hiệu chuẩn.
+
+- Đính chính sau khi chạy bổ sung overlap Top-10 liên tiếp giữa các cửa sổ: 30/60 giao 7 (Jaccard 0,5385); 60/120 giao 6 (0,4286); 120/365 giao 4 (0,2500); 365/730 giao 6 (0,4286); 730/1.825 giao 5 (0,3333); 1.825/toàn lịch sử giao 3 (0,1765). Vòng 46 được chuyển từ bị chặn sang đã chạy; tally phiên là 50/100, 50/100 bị chặn/chưa chạy.
