@@ -28,7 +28,7 @@ for (let i = 1; i < valid.length; i++) {
 const unique = r => [...new Set(r.values)];
 function topFrequency(history, window) {
   const c = Array(100).fill(0);
-  for (const r of history.slice(-window)) for (const v of unique(r)) c[v]++;
+  for (const r of history.slice(-window)) for (const v of r.values) c[v]++;
   return c.map((n, v) => ({ v, n })).sort((a, b) => b.n - a.n || a.v - b.v).slice(0, 10).map(x => x.v);
 }
 function egmTop(history) {
@@ -62,7 +62,7 @@ const weekdays = Array.from({ length: 7 }, () => ({ draws: 0, counts: Array(100)
 for (const r of valid) {
   const d = new Date(r.date + "T00:00:00Z").getUTCDay();
   weekdays[d].draws++;
-  for (const v of unique(r)) weekdays[d].counts[v]++;
+  for (const v of r.values) weekdays[d].counts[v]++;
 }
 const weekdayTop = weekdays.map((x, day) => ({
   day, draws: x.draws,
