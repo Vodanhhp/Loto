@@ -1048,3 +1048,13 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Preregistration +4: 7 anchor sau cutoff (10/12–16/12) có +4 outcome; còn 493/500. Không mở confirmation hoặc xem outcome confirmation.
 - Báo cáo: `research/session-2026-12-21-two-center-followup.md`; script tái lập: `research/session-2026-12-21-two-center-followup.js`. Phép tính phiên này chạy trong JS tool runtime; chưa tuyên bố đã chạy Node CLI.
 - Quyết định: không có bằng chứng holdout dự báo mới. Giữ nguyên thuật toán, trọng số 40/25/20/15 và EGM shadow 15%; không sửa UI/production, không ghi đè Supabase, không phát hành số shadow thành dự đoán chính thức.
+
+
+## 2026-12-21 — bổ sung circular-shift null membership và phân tầng (snapshot 20/12)
+
+- Nguồn CSV SHA `dc60231bb2013286a0758001ce34fe5d59ffcfcb`, 7.650 kỳ 2005-10-01–2026-12-20; schema 28 cột.
+- Holdout membership 2017-01-01–2026-12-20: 3.579 kỳ, 19.031 sự kiện số hiện diện tại t và t+1. Circular-shift null dịch chuỗi outcome/membership tương lai theo offset >=30 kỳ, giữ cấu trúc chéo trong ngày và trật tự thời gian; 1.000 lần, seed 20261223. Chênh switched-return trừ stable-stay tại +2/+3/+4/+5/+7/+10 lần lượt −0,4280/−0,4692/−0,4384/−0,4617/−0,4840/−0,4611; null median khoảng −0,47; p lower-tail 0,325–0,907; Holm-adjusted đều 1,000. Không có khác biệt vượt null.
+- Phân tầng mới: Pearson χ² G4=143,706 p=0,00225, Holm family 33 tests p_adj=0,07418; G5 p=0,03699 không qua Holm. Vị trí nhỏ nhất prize4_4 χ²=135,778 p=0,00838, Holm=0,26805. Theo thứ, thứ Ba p danh nghĩa=0,04414; Holm trong 7 thứ xấp xỉ 0,309; không còn ý nghĩa.
+- Tally từ 75 lên **81/100 đã chạy; 19/100 bị chặn/chưa chạy**. Vòng mới: 68,69,78,79,88,90. Vòng 89 vẫn bị chặn do chưa chạy block permutation bảo toàn vector kỳ end-to-end; còn 24–25,27–30,47–50,57,67,70,80,89,98–100.
+- Báo cáo: `research/session-2026-12-21-null-stratified-followup.md`; mã tái lập: `research/session-2026-12-21-null-stratified-followup.js`. Phép tính chạy trong JS tool runtime; chưa tuyên bố Node CLI.
+- Không thay đổi thuật toán/trọng số 40/25/20/15, EGM shadow 15%, UI hay production; không ghi đè Supabase, không phát hành dự đoán shadow.
