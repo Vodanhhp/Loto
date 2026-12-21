@@ -36,6 +36,7 @@ function fit(values) {
         best = {
           cost,
           centers: [sum[cut] / cut % 100, (sum[26] - sum[cut]) / (26 - cut) % 100],
+          counts: [cut, 26 - cut],
           radii: [Math.sqrt(Math.max(0, e0 / cut)), Math.sqrt(Math.max(0, e1 / (26 - cut)))],
           membership
         };
@@ -45,7 +46,7 @@ function fit(values) {
   return best;
 }
 const fits = draws.map(d => fit(d.values));
-const centers = [fits[0].centers], labels = [fits[0].membership], radii = [fits[0].radii];
+const centers = [fits[0].centers], labels = [fits[0].membership], radii = [fits[0].radii], counts = [fits[0].counts];
 for (let t = 1; t < fits.length; t++) {
   const p = centers[t - 1], n = fits[t].centers;
   const flip = cd(p[0], n[1]) + cd(p[1], n[0]) < cd(p[0], n[0]) + cd(p[1], n[1]);
@@ -54,6 +55,7 @@ for (let t = 1; t < fits.length; t++) {
   if (flip) for (const [number, label] of membership) membership.set(number, 1 - label);
   labels.push(membership);
   radii.push(flip ? [fits[t].radii[1], fits[t].radii[0]] : fits[t].radii);
+  counts.push(flip ? [fits[t].counts[1], fits[t].counts[0]] : fits[t].counts);
 }
 const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
 const sd = a => Math.sqrt(mean(a.map(x => (x - mean(a)) ** 2)));
@@ -169,7 +171,7 @@ const result = {
     meanNarrowRadius: mean(radii.map(x => Math.min(...x))),
     meanWideRadius: mean(radii.map(x => Math.max(...x))),
     meanRadiusDifference: mean(radii.map(x => Math.abs(x[0] - x[1]))),
-    meanImbalance: mean(labels.map(m => Math.abs([...m.values()].filter(x => x === 0).length - [...m.values()].filter(x => x === 1).length) / 26)),
+    meanImbalance: mean(counts.map(x => Math.abs(x[0] - x[1]) / 26)),
     meanTurnover: mean(turnover), meanDeltaS: mean(dS), sdDeltaS: sd(dS),
     acfDeltaSLag1: corr(dS.slice(1), dS.slice(0, -1))
   },
