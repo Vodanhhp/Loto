@@ -1028,7 +1028,7 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 
 - Báo cáo bổ sung: `research/session-2026-12-21-100-rounds-refresh.md`.
 - Đọc lại nguyên tắc lõi, nhật ký, preregistration +4 ngày 09/12 và hội tụ–phân kỳ ngày 12/12; giữ nguyên giao thức.
-- Fetch lại CSV nguồn; xác minh blob SHA `dc60231bb2013286a0758001ce34fe5d59ffcfcb`, 683.458 byte, 7.650 kỳ, 2005-10-01–2026-12-20, 28 cột/26 vị trí G1–G7. Audit chạy thực tế: 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống, 101 ngày lịch khuyết.
+- Fetch lại CSV nguồn; xác minh blob SHA `dc60231bb2013286a0758001ce34fe5d59ffcfcb`, 683.459 byte, 7.650 kỳ, 2005-10-01–2026-12-20, 28 cột/26 vị trí G1–G7. Audit chạy thực tế: 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống, 101 ngày lịch khuyết.
 - Đọc mã `research/session-2026-12-21-100-rounds.js` (blob SHA `fd020d29de3e5153d78726a478dbc8c5b0f75cec`) và tái thực thi logic baseline/EGM trong JavaScript tool runtime. Không tuyên bố đã chạy Node CLI.
 - Xác nhận tally **47/100 đã chạy, 53/100 bị chặn/chưa chạy**; các vòng bị chặn vẫn là 21–40, 47–50, 51–80, 88–90, 98–100. Sổ từng vòng gốc được giữ nguyên, báo cáo bổ sung nêu trạng thái và kết quả tái kiểm tra.
 - Walk-forward 1.000 kỳ 2024-03-18–2026-12-20, Top-10 đếm đủ 26 vị trí, baseline 2,60 hits/kỳ; block bootstrap 10.000, block 30, seed 20261221. Cửa sổ 30/60/120/365/730/1.825 đạt 2,637/2,696/2,655/2,689/2,628/2,595; CI95% excess lần lượt [-0,070;+0,145], [-0,011;+0,209], [-0,049;+0,162], [-0,014;+0,195], [-0,064;+0,119], [-0,100;+0,088]. EGM 2,687; CI [-0,015;+0,192]. Tất cả chứa 0.
@@ -1067,3 +1067,14 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Vòng 89 chuyển từ bị chặn sang đã chạy. Tally **82/100 đã chạy; 18/100 bị chặn/chưa chạy**. Còn 24–25,27–30,47–50,57,62 (bỏ qua vì +1 là tautology),67,70,80,98–100.
 - Báo cáo: `research/session-2026-12-21-block-permutation-followup.md`; script: `research/session-2026-12-21-block-permutation-followup.js`. Thực thi trong JS tool runtime, chưa tuyên bố Node CLI.
 - Không thay đổi mô hình, trọng số 40/25/20/15, EGM shadow 15%, UI/production hoặc dữ liệu Supabase.
+
+
+## 2026-12-21 — turnover theo vị trí và membership điều chỉnh tần suất (vòng 57, 67, 70)
+
+- CSV nguồn fetch trực tiếp lại: blob SHA `dc60231bb2013286a0758001ce34fe5d59ffcfcb`; 7.650 kỳ 2005-10-01–2026-12-20, 28 cột; nội dung UTF-8 683.459 byte. SHA không đổi so snapshot trước.
+- Vòng 57: theo dõi nhãn cụm ở cùng một trong 26 cột giải giữa hai kỳ liên tiếp; đếm cả duplicate slots, không deduplicate. 7.649 transitions × 26 = 198.874 slot observations; 99.169 đổi nhãn, turnover 49,8652%; từng cột có 7.649 cặp hợp lệ, tỷ lệ vị trí 48,0455%–51,0001%.
+- Vòng 67: holdout 2023-01-01–2026-12-20, 1.434 kỳ, 7.484 events (số có mặt tại t và t+1). Frequency 365 kỳ trước anchor, decile cuts đóng băng từ training pre-2023. Chênh switched-return trừ stable-stay sau decile standardization: +2 −12,5523 điểm %, +3 −8,9243, +4 −4,8705, +5 −2,6561, +7 −2,0674, +10 −1,5915. Block bootstrap circular 30 kỳ, 5.000 lần, seed 20261225; CI95% lần lượt [−14,4157;−10,6576], [−10,6120;−7,2248], [−6,6381;−3,0813], [−4,4071;−0,9385], [−3,8884;−0,2266], [−3,4711;+0,2992] điểm %. Bootstrap tail sau Holm: 0,0024;0,0024;0,0024;0,0072;0,0520;0,0960. Đây là persistence của membership, không phải hit-rate dự báo; không dùng làm feature.
+- Vòng 70: đánh giá tổng hợp theo nguyên tắc lõi; holdout/null hiện có không chứng minh cải thiện dự báo, do đó giữ nguyên thuật toán và trọng số. Đây là review quyết định, không phải phép thử thống kê độc lập.
+- Tally được chuẩn hóa: **85/100 vòng có kiểm tra/đánh giá thực tế; 14 vòng bị chặn; vòng 62 không áp dụng** vì +1 là tautology theo định nghĩa switched/stable. Còn chặn: 24–25,27–30,47–50,80,98–100.
+- Báo cáo: `research/session-2026-12-21-turnover-frequency-adjustment.md`; script tái lập: `research/session-2026-12-21-turnover-frequency-adjustment.js`. Phép tính đã thực thi trong JavaScript tool runtime; chưa tuyên bố đã chạy Node CLI.
+- Master ledger đã đối chiếu và cập nhật: `research/session-2026-12-21-100-rounds.md`. Không thay đổi mô hình, trọng số 40/25/20/15, EGM shadow 15%, UI, production hay Supabase.
