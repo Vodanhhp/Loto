@@ -1058,3 +1058,12 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Tally từ 75 lên **81/100 đã chạy; 19/100 bị chặn/chưa chạy**. Vòng mới: 68,69,78,79,88,90. Vòng 89 vẫn bị chặn do chưa chạy block permutation bảo toàn vector kỳ end-to-end; còn 24–25,27–30,47–50,57,62 (bỏ qua vì +1 là tautology),67,70,80,89,98–100.
 - Báo cáo: `research/session-2026-12-21-null-stratified-followup.md`; mã tái lập: `research/session-2026-12-21-null-stratified-followup.js`. Phép tính chạy trong JS tool runtime; chưa tuyên bố Node CLI.
 - Không thay đổi thuật toán/trọng số 40/25/20/15, EGM shadow 15%, UI hay production; không ghi đè Supabase, không phát hành dự đoán shadow.
+
+
+## 2026-12-21 — block permutation membership null, vector ngày (vòng 89)
+
+- Holdout 2017-01-01–2026-12-20: 3.579 kỳ, 19.031 predictor events; fit hai cụm SSE và ghép nhãn tối thiểu. Null hoán vị các block 30 ngày của vector membership/presence tương lai, giữ nguyên cấu trúc chéo trong ngày và trật tự nội block; 500 lần, seed 20261224.
+- Chênh switched-return trừ stable-stay tại +2/+3/+4/+5/+7/+10: −0,4280/−0,4692/−0,4384/−0,4617/−0,4840/−0,4611; null median −0,4698/−0,4681/−0,4713/−0,4699/−0,4688/−0,4762. p lower-tail 0,305–0,906; Holm p đều 1,000. Không chân trời nào vượt null.
+- Vòng 89 chuyển từ bị chặn sang đã chạy. Tally **82/100 đã chạy; 18/100 bị chặn/chưa chạy**. Còn 24–25,27–30,47–50,57,62 (bỏ qua vì +1 là tautology),67,70,80,98–100.
+- Báo cáo: `research/session-2026-12-21-block-permutation-followup.md`; script: `research/session-2026-12-21-block-permutation-followup.js`. Thực thi trong JS tool runtime, chưa tuyên bố Node CLI.
+- Không thay đổi mô hình, trọng số 40/25/20/15, EGM shadow 15%, UI/production hoặc dữ liệu Supabase.
