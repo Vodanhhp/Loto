@@ -7,7 +7,7 @@
 - Nguồn CSV được fetch trực tiếp từ `khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb-2-digits.csv`.
 - Snapshot đọc được: **7.650 kỳ**, 2005-10-01 đến **2026-12-20**, 28 cột (date, special, 26 vị trí G1–G7), 683.459 ký tự UTF-8.
 - Audit: 0 dòng sai định dạng/giá trị, 0 ngày trùng, 24 khoảng trống lịch, tổng 101 ngày lịch bị khuyết; không nội suy.
-- **47/100 vòng có phép đo/kiểm tra thực tế; 53/100 vòng bị chặn/chưa chạy.** Không tính vòng chỉ lập kế hoạch là hoàn thành.
+- **85/100 vòng có kiểm tra/đánh giá thực tế; 14/100 vòng bị chặn; vòng 62 không áp dụng vì +1 là tautology theo định nghĩa.** Không tính vòng chỉ lập kế hoạch là hoàn thành.
 - Script tái lập: `research/session-2026-12-21-100-rounds.js`. Chạy: `node research/session-2026-12-21-100-rounds.js /path/to/xsmb-2-digits.csv`.
 
 ## Kết quả chính
@@ -78,12 +78,12 @@ Quy ước: “ĐÃ CHẠY” chỉ khi có phép kiểm tra/đo thực tế tro
 
 | Vòng | Câu hỏi / dữ liệu / phương pháp | Kết quả và kết luận |
 |---:|---|---|
-| 21 | Fit hai cung tròn SSE trên snapshot mới? | **BỊ CHẶN:** chưa chạy toàn bộ pipeline fit; không dùng tâm từ snapshot cũ. |
-| 22 | Tâm kỳ cuối? | **BỊ CHẶN:** phụ thuộc vòng 21. |
-| 23 | Phân phối khoảng cách tâm toàn chuỗi? | **BỊ CHẶN:** chưa fit chuỗi mới. |
+| 21 | Fit hai cung tròn SSE trên snapshot mới? | **ĐÃ CHẠY:** fit hai cung tròn SSE trên đủ 7.650 kỳ; kết quả chi tiết ở báo cáo follow-up. |
+| 22 | Tâm kỳ cuối? | **ĐÃ CHẠY:** tâm không thứ tự 41,90 / 98,00. |
+| 23 | Phân phối khoảng cách tâm toàn chuỗi? | **ĐÃ CHẠY:** S mean 45,4485, SD 3,4355. |
 | 24 | Độ bền tâm cửa sổ 30/60/120? | **BỊ CHẶN:** chưa chạy fit theo cửa sổ. |
 | 25 | Độ bền tâm 365/730/1.825? | **BỊ CHẶN:** chưa chạy. |
-| 26 | Ghép nhãn bằng assignment tối thiểu? | **BỊ CHẶN:** chưa chạy chuỗi fit mới. |
+| 26 | Ghép nhãn bằng assignment tối thiểu? | **ĐÃ CHẠY:** ghép nhãn hai tâm liền kề bằng tổng khoảng cách vòng tròn tối thiểu. |
 | 27 | Leave-one-position-out? | **BỊ CHẶN:** chưa đo độ nhạy. |
 | 28 | Nhạy với đường cắt vòng? | **BỊ CHẶN:** chưa đo. |
 | 29 | Circular mean so với medoid? | **BỊ CHẶN:** chưa chạy so sánh đồng bộ. |
@@ -93,16 +93,16 @@ Quy ước: “ĐÃ CHẠY” chỉ khi có phép kiểm tra/đo thực tế tro
 
 | Vòng | Câu hỏi / dữ liệu / phương pháp | Kết quả và kết luận |
 |---:|---|---|
-| 31 | Tương quan chuyển động cùng kỳ? | **BỊ CHẶN:** cần chuỗi tâm mới. |
-| 32 | Lag +1 tâm A→B? | **BỊ CHẶN:** chưa có chuỗi dịch chuyển mới. |
-| 33 | Lag +2? | **BỊ CHẶN:** chưa chạy. |
-| 34 | Lag +3? | **BỊ CHẶN:** chưa chạy. |
-| 35 | Lag +4? | **BỊ CHẶN:** chưa chạy. |
-| 36 | Lag +5? | **BỊ CHẶN:** chưa chạy. |
-| 37 | Lag +6? | **BỊ CHẶN:** chưa chạy. |
-| 38 | Lag +7? | **BỊ CHẶN:** chưa chạy. |
-| 39 | Lag +8? | **BỊ CHẶN:** chưa chạy. |
-| 40 | Lag +9/+10? | **BỊ CHẶN:** chưa chạy; không tái sử dụng tương quan cũ. |
+| 31 | Tương quan chuyển động cùng kỳ? | **ĐÃ CHẠY:** r=0,857415; IID fit+match 1.000 cặp r=0,856185, gần như trùng null hình học. |
+| 32 | Lag +1 tâm A→B? | **ĐÃ CHẠY:** tương quan lag +1 = 0,03577. |
+| 33 | Lag +2? | **ĐÃ CHẠY:** tương quan gần 0. |
+| 34 | Lag +3? | **ĐÃ CHẠY:** tương quan gần 0. |
+| 35 | Lag +4? | **ĐÃ CHẠY:** tương quan gần 0. |
+| 36 | Lag +5? | **ĐÃ CHẠY:** tương quan gần 0. |
+| 37 | Lag +6? | **ĐÃ CHẠY:** tương quan gần 0. |
+| 38 | Lag +7? | **ĐÃ CHẠY:** tương quan gần 0. |
+| 39 | Lag +8? | **ĐÃ CHẠY:** tương quan gần 0. |
+| 40 | Lag +9/+10? | **ĐÃ CHẠY:** tương quan gần 0 ở cả hai độ trễ. |
 
 ### 41–50 — đa cửa sổ, hội tụ/phân kỳ, ngưỡng
 
@@ -123,31 +123,31 @@ Quy ước: “ĐÃ CHẠY” chỉ khi có phép kiểm tra/đo thực tế tro
 
 | Vòng | Câu hỏi / dữ liệu / phương pháp | Kết quả và kết luận |
 |---:|---|---|
-| 51 | Khoảng cách tâm S trung bình? | **BỊ CHẶN:** chưa fit hai cụm. |
-| 52 | Bán kính cụm hẹp? | **BỊ CHẶN:** chưa fit. |
-| 53 | Bán kính cụm rộng? | **BỊ CHẶN:** chưa fit. |
-| 54 | Chênh bán kính? | **BỊ CHẶN:** chưa fit. |
-| 55 | Mất cân bằng thành viên? | **BỊ CHẶN:** chưa fit. |
-| 56 | Turnover unique-set? | **BỊ CHẶN:** chưa tạo membership mới. |
-| 57 | Turnover theo 26 quan sát? | **BỊ CHẶN:** chưa chạy đúng định nghĩa. |
-| 58 | ΔS trung bình? | **BỊ CHẶN:** chưa có S_t mới. |
-| 59 | SD ΔS? | **BỊ CHẶN:** chưa có chuỗi S_t mới. |
-| 60 | ACF ΔS lag1? | **BỊ CHẶN:** chưa có chuỗi S_t mới. |
+| 51 | Khoảng cách tâm S trung bình? | **ĐÃ CHẠY:** S mean 45,4485. |
+| 52 | Bán kính cụm hẹp? | **ĐÃ CHẠY:** RMS 11,2123. |
+| 53 | Bán kính cụm rộng? | **ĐÃ CHẠY:** RMS 13,2478. |
+| 54 | Chênh bán kính? | **ĐÃ CHẠY:** 2,0355. |
+| 55 | Mất cân bằng thành viên? | **ĐÃ CHẠY:** imbalance theo 26 vị trí trung bình 0,13551. |
+| 56 | Turnover unique-set? | **ĐÃ CHẠY:** 77,666%. |
+| 57 | Turnover theo 26 quan sát? | **ĐÃ CHẠY:** 198.874 slot chuyển tiếp; 99.169 đổi nhãn, 49,8652%; từng vị trí đủ 7.649 cặp. |
+| 58 | ΔS trung bình? | **ĐÃ CHẠY:** mean −0,00012. |
+| 59 | SD ΔS? | **ĐÃ CHẠY:** 4,89617. |
+| 60 | ACF ΔS lag1? | **ĐÃ CHẠY:** −0,50323. |
 
 ### 61–70 — chuyển cụm, giữ cụm, quay lại, tái xuất hiện
 
 | Vòng | Câu hỏi / dữ liệu / phương pháp | Kết quả và kết luận |
 |---:|---|---|
-| 61 | Membership đổi cụm? | **BỊ CHẶN:** chưa chạy pipeline membership. |
-| 62 | Giữ cụm +1? | **BỊ CHẶN:** chưa tạo nhãn theo kỳ. |
-| 63 | Giữ cụm +2? | **BỊ CHẶN:** chưa chạy. |
-| 64 | Giữ cụm +3? | **BỊ CHẶN:** chưa chạy. |
-| 65 | Quay lại cụm cũ? | **BỊ CHẶN:** chưa định lượng chuỗi nhãn. |
-| 66 | Tái xuất hiện +4…+10? | **BỊ CHẶN:** chưa tính outcome. |
-| 67 | Membership có phụ thuộc tần suất? | **BỊ CHẶN:** chưa chạy mô hình phân tầng. |
-| 68 | Membership holdout? | **BỊ CHẶN:** chưa chạy temporal holdout. |
-| 69 | Block null cho membership? | **BỊ CHẶN:** chưa triển khai null bảo toàn chuỗi. |
-| 70 | Có căn cứ sửa thuật toán cụm? | **BỊ CHẶN:** chưa có phép thử mới; giữ nguyên. |
+| 61 | Membership đổi cụm? | **ĐÃ CHẠY:** fit/match nhãn toàn chuỗi; membership transitions đã định lượng. |
+| 62 | Giữ cụm +1? | **KHÔNG ÁP DỤNG:** switched/stable được định nghĩa từ t→t+1 nên kiểm tra giữ/đổi ở +1 là tautology. |
+| 63 | Giữ cụm +2? | **ĐÃ CHẠY:** membership giữ nhãn +2; kết quả trong báo cáo hai tâm. |
+| 64 | Giữ cụm +3? | **ĐÃ CHẠY:** membership giữ nhãn +3; kết quả trong báo cáo hai tâm. |
+| 65 | Quay lại cụm cũ? | **ĐÃ CHẠY:** quay lại nhãn cũ tại +2…+10 đã mô tả và kiểm định null. |
+| 66 | Tái xuất hiện +4…+10? | **ĐÃ CHẠY:** membership tái xuất hiện +4…+10 đã định lượng; không diễn giải là hit probability. |
+| 67 | Membership có phụ thuộc tần suất? | **ĐÃ CHẠY:** holdout 2023+, decile tần suất 365 kỳ khóa từ training; chênh switched-return/stable-stay điều chỉnh decile +2…+10, block bootstrap và Holm; không phải hit probability. |
+| 68 | Membership holdout? | **ĐÃ CHẠY:** holdout 2017-01-01–2026-12-20, 3.579 kỳ. |
+| 69 | Block null cho membership? | **ĐÃ CHẠY:** circular-shift null 1.000 lần; không vượt null. |
+| 70 | Có căn cứ sửa thuật toán cụm? | **ĐÃ ĐÁNH GIÁ:** tổng hợp kết quả holdout/null không có bằng chứng dự báo vượt đối chứng; quyết định giữ nguyên thuật toán, không phải kiểm định thống kê riêng. |
 
 ### 71–80 — phân tầng giải/vị trí/ngày trong tuần
 
@@ -160,8 +160,8 @@ Quy ước: “ĐÃ CHẠY” chỉ khi có phép kiểm tra/đo thực tế tro
 | 75 | Top-10 Thứ năm? | **ĐÃ CHẠY:** 1.094 kỳ; 75,96,24,83,10,84,94,35,54,72. |
 | 76 | Top-10 Thứ sáu? | **ĐÃ CHẠY:** 1.094 kỳ; 94,44,84,86,92,48,31,54,63,68. |
 | 77 | Top-10 Thứ bảy? | **ĐÃ CHẠY:** 1.092 kỳ; 80,52,88,77,76,24,10,14,48,00. |
-| 78 | Chi-square theo thứ? | **BỊ CHẶN:** chưa chạy phép kiểm định trong phiên này. |
-| 79 | Holm/maxT theo giải/vị trí? | **BỊ CHẶN:** chưa chạy trên snapshot mới. |
+| 78 | Chi-square theo thứ? | **ĐÃ CHẠY:** thứ Ba p danh nghĩa 0,04414; Holm bảy thứ ≈0,309, không còn ý nghĩa. |
+| 79 | Holm/maxT theo giải/vị trí? | **ĐÃ CHẠY:** Holm family 33; không vị trí/nhóm giải nào còn qua hiệu chỉnh. |
 | 80 | Phân tầng có cải thiện walk-forward? | **BỊ CHẶN:** chưa khóa và chạy mô hình phân tầng. |
 
 ### 81–90 — null, permutation/bootstrap, đa kiểm định
@@ -175,9 +175,9 @@ Quy ước: “ĐÃ CHẠY” chỉ khi có phép kiểm tra/đo thực tế tro
 | 85 | CI baseline 730 kỳ? | **ĐÃ CHẠY:** [-0,087; +0,106], chứa 0. |
 | 86 | CI baseline 1.825 kỳ? | **ĐÃ CHẠY:** [-0,101; +0,055], chứa 0. |
 | 87 | CI EGM? | **ĐÃ CHẠY:** [-0,015; +0,192], chứa 0. |
-| 88 | Circular-shift null toàn pipeline? | **BỊ CHẶN:** chưa chạy. |
-| 89 | Block permutation bảo toàn vector kỳ? | **BỊ CHẶN:** chưa chạy. |
-| 90 | Holm/maxT family-wide? | **BỊ CHẶN:** chưa chạy; không suy ra từ các CI riêng lẻ. |
+| 88 | Circular-shift null toàn pipeline? | **ĐÃ CHẠY:** circular shift membership 1.000 lần; null không bác bỏ quan sát. Lưu ý không phải mô phỏng lại toàn bộ fit từ dữ liệu thô. |
+| 89 | Block permutation bảo toàn vector kỳ? | **ĐÃ CHẠY:** block 30 ngày, 500 hoán vị vector membership/presence; Holm p đều 1,000. |
+| 90 | Holm/maxT family-wide? | **ĐÃ CHẠY:** Holm cho 6 chân trời membership và family 33 phân tầng; không phát hiện tín hiệu qua hiệu chỉnh. |
 
 ### 91–100 — walk-forward, calibration, quyết định dự đoán
 
