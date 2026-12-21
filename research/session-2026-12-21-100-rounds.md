@@ -18,9 +18,9 @@ Cửa sổ huấn luyện chỉ lấy các kỳ đứng trước kỳ mục tiê
 
 | Cửa sổ | Hits/kỳ | Chênh so 2,60 | CI95% circular moving-block bootstrap (30 kỳ) |
 |---:|---:|---:|---:|
-| 30 | 2,655 | +0,037 | [-0,070; +0,145] |
+| 30 | 2,637 | +0,037 | [-0,070; +0,145] |
 | 60 | 2,696 | +0,096 | [-0,011; +0,209] |
-| 120 | 2,689 | +0,055 | [-0,048; +0,162] |
+| 120 | 2,655 | +0,055 | [-0,048; +0,162] |
 | 365 | 2,689 | +0,089 | [-0,014; +0,195] |
 | 730 | 2,628 | +0,028 | [-0,063; +0,119] |
 | 1.825 | 2,595 | -0,005 | [-0,100; +0,088] |
@@ -183,10 +183,10 @@ Quy ước: “ĐÃ CHẠY” chỉ khi có phép kiểm tra/đo thực tế tro
 
 | Vòng | Câu hỏi / dữ liệu / phương pháp | Kết quả và kết luận |
 |---:|---|---|
-| 91 | Walk-forward Top-10 cửa sổ 30? | **ĐÃ CHẠY:** 1.000 kỳ, 2,655 hits/kỳ; CI excess [-0,037; +0,146]. |
+| 91 | Walk-forward Top-10 cửa sổ 30? | **ĐÃ CHẠY:** 1.000 kỳ, 2,637 hits/kỳ; CI excess [-0,070; +0,145]. |
 | 92 | Cửa sổ 60? | **ĐÃ CHẠY:** 2,696; CI [-0,011; +0,209]. |
-| 93 | Cửa sổ 120? | **ĐÃ CHẠY:** 2,637; CI [-0,048; +0,162]. |
-| 94 | Cửa sổ 365? | **ĐÃ CHẠY:** 2,637; CI [-0,014; +0,195]. |
+| 93 | Cửa sổ 120? | **ĐÃ CHẠY:** 2,655; CI [-0,048; +0,162]. |
+| 94 | Cửa sổ 365? | **ĐÃ CHẠY:** 2,689; CI [-0,014; +0,195]. |
 | 95 | Cửa sổ 730? | **ĐÃ CHẠY:** 2,628; CI [-0,063; +0,119]. |
 | 96 | Cửa sổ 1.825? | **ĐÃ CHẠY:** 2,595; CI [-0,100; +0,088]. |
 | 97 | EGM đúng cửa sổ gần nhất? | **ĐÃ CHẠY:** 2,687 hits/kỳ; CI excess [-0,015; +0,192], chứa 0. |
@@ -199,6 +199,6 @@ Quy ước: “ĐÃ CHẠY” chỉ khi có phép kiểm tra/đo thực tế tro
 - EGM Top-10 mới: **53 · 31 · 99 · 61 · 97 · 12 · 26 · 68 · 52 · 70** — chỉ là danh sách xếp hạng nghiên cứu.
 - Walk-forward 1.000 kỳ EGM đạt 2,687 lượt/kỳ so với baseline 2,60, nhưng CI block-bootstrap vẫn chứa 0; chưa đủ bằng chứng để tăng trọng số hoặc gọi là lợi thế.
 - Phát hiện lỗi script backtest cũ làm sai cửa sổ EGM; cần dùng script phiên này cho các kiểm tra tiếp theo.
-- **Không cập nhật bộ số chính thức đã khóa trên Supabase** vì không đọc/ghi xác minh được bản ghi dự đoán ngày hiện tại. Không sửa thuật toán, không thay trọng số 40/25/20/15 hoặc shadow 15%, không sửa UI/production.
+- **Chưa tạo bản ghi dự đoán thủ công trên Supabase**: truy vấn `public.lotolab_daily_predictions` cho ngày 2026-12-21 trả về 0 dòng. Khi mở trang Dự đoán, mã hiện hành sẽ tự tính và lưu bộ tổng hợp nếu chưa có bản ghi hôm nay; không thay thế pipeline đó bằng riêng EGM. Không sửa thuật toán, không thay trọng số 40/25/20/15 hoặc shadow 15%, không sửa UI/production.
 
 Kết luận: có một danh sách EGM thử nghiệm mới và một lỗi trong script backtest cũ đã được xác định. Chưa có bằng chứng holdout đủ mạnh để thay đổi dự đoán chính thức.
