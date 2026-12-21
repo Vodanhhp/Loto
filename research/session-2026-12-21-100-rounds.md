@@ -202,3 +202,10 @@ Quy ước: “ĐÃ CHẠY” chỉ khi có phép kiểm tra/đo thực tế tro
 - **Chưa tạo bản ghi dự đoán thủ công trên Supabase**: truy vấn `public.lotolab_daily_predictions` cho ngày 2026-12-21 trả về 0 dòng. Khi mở trang Dự đoán, mã hiện hành sẽ tự tính và lưu bộ tổng hợp nếu chưa có bản ghi hôm nay; không thay thế pipeline đó bằng riêng EGM. Không sửa thuật toán, không thay trọng số 40/25/20/15 hoặc shadow 15%, không sửa UI/production.
 
 Kết luận: có một danh sách EGM thử nghiệm mới và một lỗi trong script backtest cũ đã được xác định. Chưa có bằng chứng holdout đủ mạnh để thay đổi dự đoán chính thức.
+
+
+## Follow-up 21/12 — bổ sung vòng 57, 67 và đánh giá vòng 70
+
+Chi tiết và mã tái lập: `research/session-2026-12-21-turnover-frequency-adjustment.md` và `.js`. Kết quả: turnover theo vị trí 49,8652% trên 198.874 slot; membership persistence đã điều chỉnh decile tần suất 365 kỳ trong holdout 2023+, không chuyển thành xác suất trúng. Vòng 70 là review quyết định, không phải kiểm định độc lập.
+
+**Tally sau đối chiếu:** 85/100 đã kiểm tra hoặc đánh giá; 14 bị chặn (24–25, 27–30, 47–50, 80, 98–100); vòng 62 không áp dụng vì tautology +1. Nguồn snapshot xác minh SHA `dc60231bb2013286a0758001ce34fe5d59ffcfcb`, 683.459 byte. Giữ nguyên mô hình và production.
