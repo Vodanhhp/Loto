@@ -1022,3 +1022,15 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 
 
 - Đính chính phương pháp baseline trong báo cáo phiên 21/12: mã ứng dụng `freqFor()` đếm từng vị trí kết quả, bao gồm trường hợp một số lặp lại trong cùng kỳ; EGM hiện hành lại dùng Set/unique mỗi kỳ. Script nghiên cứu phiên 21/12 ban đầu đã deduplicate baseline sai khác với ứng dụng; đã sửa script và báo cáo để baseline đếm đủ 26 vị trí/kỳ, giữ EGM unique đúng như UI. Kết quả baseline walk-forward 1.000 kỳ sau sửa: 30/60/120/365/730/1.825 = 2,637 / 2,696 / 2,655 / 2,689 / 2,628 / 2,595 hits/kỳ. CI95% circular moving-block bootstrap 30 kỳ, 10.000 lần, seed 20261221 lần lượt [-0,070;+0,145], [-0,011;+0,209], [-0,048;+0,162], [-0,014;+0,195], [-0,063;+0,119], [-0,100;+0,088]; tất cả chứa 0. Top-10 và overlap cửa sổ trong báo cáo đã được thay bằng kết quả đếm theo đúng 26 vị trí. EGM 2,687 và CI [-0,015;+0,192] không đổi.
+
+
+## 2026-12-21 — tái kiểm tra nghiên cứu 100 vòng (snapshot xác minh SHA)
+
+- Báo cáo bổ sung: `research/session-2026-12-21-100-rounds-refresh.md`.
+- Đọc lại nguyên tắc lõi, nhật ký, preregistration +4 ngày 09/12 và hội tụ–phân kỳ ngày 12/12; giữ nguyên giao thức.
+- Fetch lại CSV nguồn; xác minh blob SHA `dc60231bb2013286a0758001ce34fe5d59ffcfcb`, 683.458 byte, 7.650 kỳ, 2005-10-01–2026-12-20, 28 cột/26 vị trí G1–G7. Audit chạy thực tế: 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống, 101 ngày lịch khuyết.
+- Đọc mã `research/session-2026-12-21-100-rounds.js` (blob SHA `fd020d29de3e5153d78726a478dbc8c5b0f75cec`) và tái thực thi logic baseline/EGM trong JavaScript tool runtime. Không tuyên bố đã chạy Node CLI.
+- Xác nhận tally **47/100 đã chạy, 53/100 bị chặn/chưa chạy**; các vòng bị chặn vẫn là 21–40, 47–50, 51–80, 88–90, 98–100. Sổ từng vòng gốc được giữ nguyên, báo cáo bổ sung nêu trạng thái và kết quả tái kiểm tra.
+- Walk-forward 1.000 kỳ 2024-03-18–2026-12-20, Top-10 đếm đủ 26 vị trí, baseline 2,60 hits/kỳ; block bootstrap 10.000, block 30, seed 20261221. Cửa sổ 30/60/120/365/730/1.825 đạt 2,637/2,696/2,655/2,689/2,628/2,595; CI95% excess lần lượt [-0,070;+0,145], [-0,011;+0,209], [-0,049;+0,162], [-0,014;+0,195], [-0,064;+0,119], [-0,100;+0,088]. EGM 2,687; CI [-0,015;+0,192]. Tất cả chứa 0.
+- Top-10 EGM tính lại: **53, 31, 99, 61, 97, 12, 26, 68, 52, 70**; chỉ là thứ hạng shadow, không phải xác suất.
+- Kết luận: không có bằng chứng holdout/calibration mới đủ mạnh. Không phát hành bộ số kế tiếp, không sửa thuật toán, trọng số, UI hoặc production, không ghi bản dự đoán thủ công vào Supabase.
