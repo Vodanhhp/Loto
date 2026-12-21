@@ -12,7 +12,7 @@
 
 ## Kết quả chính
 
-### Baseline Top-10 trên 365 kỳ walk-forward cuối
+### Baseline Top-10 — walk-forward 1.000 kỳ cuối
 
 Cửa sổ huấn luyện chỉ lấy các kỳ đứng trước kỳ mục tiêu. Mỗi kỳ đếm số lần các ứng viên Top-10 xuất hiện trong 26 vị trí; baseline đều là 2,60 lượt/kỳ.
 
