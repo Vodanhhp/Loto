@@ -34,7 +34,7 @@ Circular-shift null có median chênh lệch khoảng −46,8 đến −47,2 đi
 
 ## Cập nhật tiến độ 100 vòng
 
-Tally tăng từ 75 lên **81/100 đã chạy**, **19/100 bị chặn/chưa chạy**. Các vòng mới hoàn thành: **68, 69, 78, 79, 88, 90**. Vòng 89 vẫn bị chặn vì chưa chạy block permutation bảo toàn vector kỳ end-to-end. Các vòng khác còn bị chặn: 24–25, 27–30, 47–50, 57, 67, 70, 80, 89, 98–100.
+Tally tăng từ 75 lên **81/100 đã chạy**, **19/100 bị chặn/chưa chạy**. Các vòng mới hoàn thành: **68, 69, 78, 79, 88, 90**. Vòng 62 không tính vì +1 là tautology theo định nghĩa; vòng 89 vẫn bị chặn vì chưa chạy block permutation bảo toàn vector kỳ end-to-end. Các vòng khác còn bị chặn: 24–25, 27–30, 47–50, 57, 67, 70, 80, 89, 98–100.
 
 Mã tái lập: `research/session-2026-12-21-null-stratified-followup.js`. Phép tính thực tế chạy trong JavaScript tool runtime; chưa tuyên bố đã chạy Node CLI.
 
