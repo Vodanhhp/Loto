@@ -147,10 +147,12 @@ const moveObserved = {
   }))
 };
 // Independent-uniform algorithmic control: same fit and label-matching code.
+let nullSeed = 20261221;
+const nullRandom = () => { nullSeed = (1664525 * nullSeed + 1013904223) >>> 0; return nullSeed / 4294967296; };
 const null1 = [], null2 = [];
 for (let i = 0; i < 1000; i++) {
-  const a = Array.from({ length: 26 }, () => Math.floor(random() * 100));
-  const b = Array.from({ length: 26 }, () => Math.floor(random() * 100));
+  const a = Array.from({ length: 26 }, () => Math.floor(nullRandom() * 100));
+  const b = Array.from({ length: 26 }, () => Math.floor(nullRandom() * 100));
   const ca = fit(a).centers, cb0 = fit(b).centers;
   const flip = cd(ca[0], cb0[1]) + cd(ca[1], cb0[0]) < cd(ca[0], cb0[0]) + cd(ca[1], cb0[1]);
   const cb = flip ? [cb0[1], cb0[0]] : cb0;
