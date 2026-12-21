@@ -51,7 +51,7 @@ Trước bổ sung: 47/100 đã chạy. Bổ sung này thực thi thêm **28 ph�
 - **51–56, 58–60:** S, bán kính, chênh bán kính, mất cân bằng, turnover unique-set, ΔS, SD và ACF lag-1.
 - **61, 63–66:** chuyển cụm và giữ/quay lại/tái xuất hiện ở +2, +3, +4, +5, +10.
 
-Các vòng vẫn bị chặn/chưa chạy: **24–25, 27–30, 47–50, 57, 67–70, 78–80, 88–90, 98–100**. Lý do chính: phân tích ổn định tâm theo nhiều cửa sổ, leave-one-position-out/độ nhạy đường cắt/medoid, turnover theo 26 vị trí, điều chỉnh frequency model, temporal holdout riêng cho membership, phân tầng kiểm định mới, circular-shift/block permutation bảo toàn phụ thuộc end-to-end, Holm/maxT family-wide và calibration/prospective confirmation chưa hoàn tất. Không xem các vòng bị chặn là kết quả âm tính.
+Các vòng vẫn bị chặn/chưa chạy: **24–25, 27–30, 47–50, 57, 67–70, 78–80, 88–90, 98–100**. Lý do chính: phân tích ổn định tâm theo nhiều cửa sổ, leave-one-position-out/độ nhạy đường cắt/medoid, vòng 62 (+1 là tautology theo định nghĩa nên không tính là phép thử), turnover theo 26 vị trí, điều chỉnh frequency model, temporal holdout riêng cho membership, phân tầng kiểm định mới, circular-shift/block permutation bảo toàn phụ thuộc end-to-end, Holm/maxT family-wide và calibration/prospective confirmation chưa hoàn tất. Không xem các vòng bị chặn là kết quả âm tính.
 
 ## Quyết định
 
