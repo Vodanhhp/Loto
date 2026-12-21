@@ -16,7 +16,7 @@
 - S trung bình toàn chuỗi **45,4485**, SD **3,4355**.
 - Dịch chuyển có dấu hai tâm cùng kỳ: r=**0,857415**, cùng chiều **87,593%**; tương quan độ trễ +1 **0,03577**, các lag +2…+10 nằm gần 0 (−0,0283 đến +0,0128).
 - Đối chứng thuật toán IID: 1.000 cặp độc lập, mỗi kỳ 26 số đều 00–99 có hoàn lại, seed 20261221; chạy lại cùng fit và ghép nhãn. Null cho r=**0,856185**, cùng chiều **88,30%**. Mức quan sát gần như trùng null hình học; tương quan cùng kỳ không phải bằng chứng phối hợp thời gian hay lợi thế dự báo.
-- Bán kính RMS trung bình cụm hẹp/rộng **11,2123 / 13,2478**; chênh bán kính **2,0355**; mất cân bằng thành viên trung bình **0,11527**; turnover unique-set trung bình **77,666%**.
+- Bán kính RMS trung bình cụm hẹp/rộng **11,2123 / 13,2478**; chênh bán kính **2,0355**; mất cân bằng kích thước hai đoạn (26 vị trí, có tính lặp) trung bình **0,13551**; turnover unique-set trung bình **77,666%**.
 - ΔS trung bình **−0,00012**, SD **4,89617**, ACF lag-1 **−0,50323**. ACF âm mạnh phù hợp dao động/hồi quy do hình học phân cụm; không tự thân là tín hiệu dự báo.
 
 ### Hội tụ–phân kỳ (giao thức khóa trước 12/12)
