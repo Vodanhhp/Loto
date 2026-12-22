@@ -1104,3 +1104,11 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Walk-forward Top-10 tần suất tách hai nửa 500 kỳ: cửa sổ 30 kỳ nửa đầu +0,131 số/kỳ (CI [+0,018; +0,245]), nửa cuối +0,053 (CI [−0,050; +0,157]); toàn bộ và 365 kỳ gần mốc ngẫu nhiên ở cả hai nửa. Chênh lệch dương nhẹ của cửa sổ 30 không ổn định ngoài mẫu.
 - Theo nhóm thứ hạng (17 kỳ): hạng 1–5 trúng 21,2%, hạng 6–10 trúng 23,5%, hạng 11 trở đi trúng 16,0% (mốc ngẫu nhiên 23,8%). Không thấy thứ hạng cao trúng nhiều hơn; mẫu nhỏ, chưa kết luận.
 - Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện dự đoán hay Supabase. Mã tái lập: `research/prediction-accuracy-followup-2026-12-22.js`; báo cáo: `research/session-2026-12-22-prediction-accuracy-followup.md`.
+
+## 2026-12-22 — Tìm mô hình xếp hạng 10 số chính xác hơn (train/holdout theo thời gian)
+
+- Theo yêu cầu cải thiện độ chính xác dự đoán: so sánh 22 mô hình xếp hạng 10 số (tần suất cửa sổ 10/20/30/60/90/120/180/365/730/1825/toàn bộ, đối nghịch 30/365, EWM bán rã 10/20/45/90/180 trên cửa sổ 365, tần suất 365 cộng áp lực gan λ 0,02/0,05/0,1, EGM 60/20/20) trên CSV 7.652 kỳ đến 2026-12-22.
+- Chia thời gian: train 2017-01-01–2022-12-31 (2.145 kỳ), holdout 2023-01-01–2026-12-22 (1.436 kỳ); chỉ dùng kỳ trước kỳ mục tiêu. Outcome 27 kết quả, mốc ngẫu nhiên 2,377 số/kỳ.
+- Tốt nhất trên train: freq_180 +0,048 số/kỳ (CI95% [-0,008; 0,103]); trên holdout chỉ +0,007 ([-0,061; 0,075]). Không mô hình nào có CI95% nằm hoàn toàn trên 0 ở holdout. freq_730 −0,063, freq_1825 −0,070 ở holdout (CI trên dưới 0, tức kém mốc ngẫu nhiên nhẹ). EGM hiện hành +0,018 ở holdout ([-0,050; 0,086]).
+- Kết quả phù hợp với kỳ quay gần như ngẫu nhiên đều; không có bằng chứng để đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Giới hạn: chưa walk-forward mô hình tổng hợp đầy đủ vì chi phí fit lại hai cụm mỗi ngày.
+- Mã tái lập: `research/accuracy-search-2026-12-22.js`; báo cáo: `research/session-2026-12-22-accuracy-model-search.md`.
