@@ -1122,3 +1122,27 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Kết luận: mô hình tổng hợp đang hiển thị có độ chính xác ngang chọn ngẫu nhiên cùng số lượng số; không có bằng chứng lợi thế. Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase.
 - Tái lập: ngày 2026-12-23 trùng tâm cụm, số lượng 15, điểm 52 và tập số với bản ghi máy chủ (chỉ khác thứ tự); các ngày 12–14/12 trùng tâm cụm và tập số. Một số ngày khác lệch tâm cụm, có thể do ứng dụng gộp dữ liệu API trực tiếp (API hiện lỗi 502).
 - Mã: `research/model-walkforward-2026-12-22.js` (khoảng 20 giây); báo cáo: `research/session-2026-12-22-model-walkforward.md`.
+
+## 2026-12-22 — Kiểm tra học máy và tính đều dữ liệu nguồn
+
+- Theo yêu cầu tìm cách dự đoán chính xác hơn: chạy hồi quy logistic 16 đặc trưng (tần suất 10/30/90/365 kỳ, độ gan, EWM bán rã 45, xuất hiện kỳ trước, thứ trong tuần, bậc hai) dự đoán từng số 00–99 xuất hiện trong 27 kết quả kỳ sau; train 2017–2022 (2.145 kỳ), holdout 2023–2026 (1.436 kỳ).
+- Holdout: Brier 0,181387 so với hằng số 0,181346 (kém hơn 0,000041); log loss 0,548853 so với hằng số 0,549127; Top 10 trúng 2,365 số/kỳ so với mốc ngẫu nhiên 2,377, chênh −0,012 (CI95% [-0,079; 0,055]). Train tương tự: Top 10 chênh +0,010 ([-0,046; 0,066]).
+- Kiểm tra tính đều nguồn: χ² tổng lượt xuất hiện 108,2 (df 99), thấp nhất 1.935, cao nhất 2.206 trên kỳ vọng 2.066,04; χ² số ngày có xuất hiện 76,9 (df 99). Phù hợp phân bố đều.
+- Kết luận: không có cách nào trong các hướng đã thử (tần suất, đối nghịch, EWM, áp lực gan, EGM, mô hình tổng hợp hai tâm, hồi quy logistic) dự đoán tốt hơn ngẫu nhiên ổn định. Giữ nguyên thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện và Supabase; khuyến nghị không hứa hẹn độ chính xác cao hơn.
+- Mã: `research/ml-predictability-2026-12-22.js` (khoảng 9 giây); báo cáo: `research/session-2026-12-22-ml-predictability.md`.
+
+## 2026-12-22 — Hướng nghiên cứu khác: quan hệ số đi kèm và mẫu liền kề
+
+- Theo yêu cầu thử hướng khác: kiểm tra 7 mô hình dựa trên kỳ ngay trước (CSV 7.652 kỳ đến 2026-12-22); học ma trận chuyển tiếp trên 2005–2016, kiểm tra 2017–2022, holdout 2023–2026 (1.436 kỳ). Outcome 27 kết quả, mốc ngẫu nhiên 2,377 số/kỳ.
+- Holdout: transition_sum 2,373 (−0,004; CI [-0,071; 0,063]); transition_max 2,373 (−0,003; CI [-0,071; 0,064]); position_transition 2,313 (−0,063; CI [-0,128; 0,001]); neighbor_pm1 2,336 (−0,041); same_last_digit 2,330 (−0,047); repeat_prev 2,334 (−0,042); đối chứng 00–09 cố định 2,322 (−0,054). Giai đoạn kiểm tra 2017–2022 cũng không mô hình nào có CI vượt 0; transition_max +0,035 ở kiểm tra nhưng mất ở holdout.
+- Kết luận: quan hệ số đi kèm, số kề, cùng hàng đơn vị, lặp lại và chuyển tiếp theo vị trí giải không có thông tin dự báo; phù hợp kỳ quay độc lập giữa các kỳ. Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase.
+- Mã: `research/companion-pattern-2026-12-22.js`; báo cáo: `research/session-2026-12-22-companion-pattern.md`.
+
+## 2026-12-22 — Nghiên cứu sâu hội tụ–phân kỳ và kiểm tra độ bền tín hiệu
+
+- Theo yêu cầu đi sâu hội tụ–phân kỳ: fit hai cụm SSE toàn bộ 7.652 kỳ; ΔS3 = S(i)−S(i−3); ngưỡng khóa từ trước 2017: q25=−3, q75=+3; đo vùng ±5 quanh hai tâm ở +1/+2/+3 kỳ và Top 10 số gần hai tâm nhất.
+- Vùng ±5: không khác mốc ngẫu nhiên (phần vượt +0,027; 95% ±0,040); hiệu hội tụ − phân kỳ ở +1/+2/+3 kỳ lần lượt −0,086 (p 0,073), −0,016 (p 0,786), −0,030 (p 0,573); vùng ±8 ở +1: −0,045 (p 0,453).
+- Top 10 gần hai tâm: hội tụ 2,378 (n=2.350) so với phân kỳ 2,494 (n=2.322); chênh +0,117, CI95% block bootstrap khối 30 [0,047; 0,182], p hai phía 0,0027; hoán vị xoay vòng trạng thái 1.000 lần p một phía 0,001.
+- Kiểm tra độ bền: cùng dấu ở 6/6 cửa sổ ΔS (1–10 kỳ), cùng dấu ở 3 giai đoạn (+0,072 học; +0,209 kiểm tra; +0,099 holdout); nhưng holdout riêng lẻ không đạt ý nghĩa (CI95% xấp xỉ [−0,07; +0,27]); chênh dương ở 14/22 năm, âm/gần 0 ở 8 năm; hiệu ứng mức S không ổn định (S cao − S thấp 2017+ +0,038, p hoán vị 0,188; holdout −0,016); tín hiệu tập trung ở ΔS3–ΔS5.
+- Kết luận: tín hiệu danh nghĩa nhưng chưa đủ chuẩn xác nhận sau đa kiểm định và kiểm tra độ bền; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Đề nghị xác nhận tiến cứu khóa trước: ΔS3 ≥ +3 → Top 10 gần hai tâm, tối thiểu 300 kỳ sau 22/12/2026, so với mốc 2,377.
+- Mã: `research/convergence-predictive-deep-2026-12-22.js`, `research/convergence-robustness-2026-12-22.js`; báo cáo: `research/session-2026-12-22-convergence-deep.md`.
