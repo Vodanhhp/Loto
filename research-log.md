@@ -1096,3 +1096,11 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Tally 100 vòng giữ nguyên 85 đã chạy/đánh giá, 14 bị chặn, vòng 62 không áp dụng. Không phát sinh kết quả dự báo mới.
 - Báo cáo và mã audit tái lập: `research/session-2026-12-22-source-and-prospective-progress.md`, `.js`. Không thay đổi thuật toán, trọng số 40/25/20/15, EGM shadow 15%, UI, Supabase hoặc production.
 >>>>>>> a31896fd6308e4fb3e6519519b272fae830a4441
+
+## 2026-12-22 — Tiếp nối độ chính xác dự đoán và ghi chú preview
+
+- Ghi nhớ giao diện: màu chuẩn là nền tối Nocturne Aurum, vàng champagne và tím, từ `/lotolab-luxury.css` + `/lotolab-nocturne.css`. Preview cục bộ phải chạy máy chủ tĩnh từ thư mục dự án (đã dùng http://127.0.0.1:53999/index.html); chỉ nạp riêng `index.html` làm CSS 404 và hiện màu xanh mặc định.
+- Đối chứng ngẫu nhiên cho 17 bộ số đã khóa (mô phỏng 10.000 lần, seed 20261222): quan sát 50 số trúng/245 số dự đoán; trung bình ngẫu nhiên 57,93; khoảng 95% ngẫu nhiên 46–70; p một phía tốt hơn ngẫu nhiên 0,914; p hai phía 0,228. Chưa có bằng chứng tốt hơn hay kém hơn chọn ngẫu nhiên.
+- Walk-forward Top-10 tần suất tách hai nửa 500 kỳ: cửa sổ 30 kỳ nửa đầu +0,131 số/kỳ (CI [+0,018; +0,245]), nửa cuối +0,053 (CI [−0,050; +0,157]); toàn bộ và 365 kỳ gần mốc ngẫu nhiên ở cả hai nửa. Chênh lệch dương nhẹ của cửa sổ 30 không ổn định ngoài mẫu.
+- Theo nhóm thứ hạng (17 kỳ): hạng 1–5 trúng 21,2%, hạng 6–10 trúng 23,5%, hạng 11 trở đi trúng 16,0% (mốc ngẫu nhiên 23,8%). Không thấy thứ hạng cao trúng nhiều hơn; mẫu nhỏ, chưa kết luận.
+- Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện dự đoán hay Supabase. Mã tái lập: `research/prediction-accuracy-followup-2026-12-22.js`; báo cáo: `research/session-2026-12-22-prediction-accuracy-followup.md`.
