@@ -1078,3 +1078,11 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Tally được chuẩn hóa: **85/100 vòng có kiểm tra/đánh giá thực tế; 14 vòng bị chặn; vòng 62 không áp dụng** vì +1 là tautology theo định nghĩa switched/stable. Còn chặn: 24–25,27–30,47–50,80,98–100.
 - Báo cáo: `research/session-2026-12-21-turnover-frequency-adjustment.md`; script tái lập: `research/session-2026-12-21-turnover-frequency-adjustment.js`. Phép tính đã thực thi trong JavaScript tool runtime; chưa tuyên bố đã chạy Node CLI.
 - Master ledger đã đối chiếu và cập nhật: `research/session-2026-12-21-100-rounds.md`. Không thay đổi mô hình, trọng số 40/25/20/15, EGM shadow 15%, UI, production hay Supabase.
+
+
+## 2026-12-22 — audit nguồn mới và tiến độ prospective +4
+
+- Fetch trực tiếp CSV nguồn: 7.651 kỳ, 2005-10-01–2026-12-21, 28 cột, 683.548 ký tự UTF-8; modified timestamp 2026-12-21T20:24:58Z. Audit: 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống, 101 ngày lịch không có bản ghi. Phản hồi không cung cấp blob SHA nên không ghi SHA suy đoán.
+- Protocol +4 đã khóa 09/12: hiện có 8/500 anchor đủ outcome +4 (10/12→14/12 đến 17/12→21/12); calibration 8/200, confirmation 0/300. Chỉ đếm tiến độ; chưa mở outcome, chưa fit hoặc kiểm định.
+- Tally 100 vòng giữ nguyên 85 đã chạy/đánh giá, 14 bị chặn, vòng 62 không áp dụng. Không phát sinh kết quả dự báo mới.
+- Báo cáo và mã audit tái lập: `research/session-2026-12-22-source-and-prospective-progress.md`, `.js`. Không thay đổi thuật toán, trọng số 40/25/20/15, EGM shadow 15%, UI, Supabase hoặc production.
