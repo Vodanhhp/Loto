@@ -1,0 +1,15 @@
+{
+  "lockedRule": {
+    "cutoff": "2026-12-22",
+    "condition": "dS3 >= +3",
+    "q25": -3,
+    "q75": 3,
+    "selection": "10 số gần một trong hai tâm nhất",
+    "metric": "số khác nhau trúng trong 27 kết quả (ĐB + G1–G7) của kỳ kế tiếp",
+    "chancePerDraw": 2.3766,
+    "targetDraws": 300,
+    "source": "khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv"
+  },
+  "records": [],
+  "summary": null
+}

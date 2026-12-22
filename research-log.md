@@ -1146,3 +1146,11 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Kiểm tra độ bền: cùng dấu ở 6/6 cửa sổ ΔS (1–10 kỳ), cùng dấu ở 3 giai đoạn (+0,072 học; +0,209 kiểm tra; +0,099 holdout); nhưng holdout riêng lẻ không đạt ý nghĩa (CI95% xấp xỉ [−0,07; +0,27]); chênh dương ở 14/22 năm, âm/gần 0 ở 8 năm; hiệu ứng mức S không ổn định (S cao − S thấp 2017+ +0,038, p hoán vị 0,188; holdout −0,016); tín hiệu tập trung ở ΔS3–ΔS5.
 - Kết luận: tín hiệu danh nghĩa nhưng chưa đủ chuẩn xác nhận sau đa kiểm định và kiểm tra độ bền; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Đề nghị xác nhận tiến cứu khóa trước: ΔS3 ≥ +3 → Top 10 gần hai tâm, tối thiểu 300 kỳ sau 22/12/2026, so với mốc 2,377.
 - Mã: `research/convergence-predictive-deep-2026-12-22.js`, `research/convergence-robustness-2026-12-22.js`; báo cáo: `research/session-2026-12-22-convergence-deep.md`.
+
+## 2026-12-22 — Cơ chế tín hiệu phân kỳ và sổ theo dõi tiến cứu (khóa trước)
+
+- Phân tích cơ chế tín hiệu Top 10 gần hai tâm sau phân kỳ trên CSV 7.652 kỳ đến 2026-12-22; ngưỡng ΔS3 ≤ −3 hội tụ, ≥ +3 phân kỳ (khóa từ trước 2017).
+- Phần vượt theo bán kính: chênh phân kỳ − hội tụ dương ở mọi r = 1..8, đỉnh tại r = 3 (+0,143; 2017+ +0,189; holdout 2023+ +0,150); tại r = 5–6 holdout hơi âm (−0,037; −0,001). Theo cụm tại r = 3: cụm hẹp +0,090 (2017+ +0,150), cụm rộng +0,053 (2017+ +0,040).
+- Ngưỡng phân vị liên tục (tránh hiệu ứng biên): hội tụ 2,381 so với phân kỳ 2,494; chênh +0,113, block bootstrap khối 30 CI95% [0,037; 0,187]. Trong nhóm phân kỳ: S ≤ 46 đạt 2,448; S > 46 đạt 2,514; lệch bán kính nhỏ 2,483; lớn 2,506. Cả hai trạng thái đều chọn đủ 10 số trong ±2 quanh một tâm.
+- Đã tạo sổ tiến cứu khóa trước: `research/convergence-prospective-ledger.json` và mã cập nhật `research/convergence-prospective-tracker.js`. Quy tắc: ΔS3 ≥ +3 → 10 số gần một trong hai tâm nhất; đo số khác nhau trúng trong 27 kết quả kỳ kế tiếp; mốc 2,3766; mục tiêu ≥ 300 kỳ phân kỳ sau 22/12/2026; chấp nhận khi CI95% phần chênh nằm trên 0. Hiện 0 bản ghi vì chưa có kỳ sau 22/12/2026.
+- Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Báo cáo: `research/session-2026-12-22-convergence-mechanism.md`.
