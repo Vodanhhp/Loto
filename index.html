@@ -1968,6 +1968,13 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
    <div class="card"><div class="muted">Số có độ lệch thấp nhất tháng gần nhất</div><div class="statnum" id="heatCold">—</div><div class="statfoot" id="heatColdNote">So với trung bình riêng</div></div>
    <div class="card"><div class="muted">Số tháng được phân tích</div><div class="statnum" id="heatMonthCount">—</div><div class="statfoot">Mỗi tháng được chuẩn hóa theo số kỳ</div></div>
   </div>
+  <div class="card" style="margin-top:16px">
+   <div class="sectionhead"><div><h2>NHT · Chuyển trạng thái nóng mới</h2><p>Shadow research · không tham gia điểm dự đoán chính</p></div><span class="tag">THỬ NGHIỆM</span></div>
+   <div class="motion-note">Ứng viên NHT là số có Z hiện tại ≥ +1 và tháng trước ở trạng thái trung tính (−1 &lt; Z &lt; +1). Z mỗi tháng chỉ dùng 12 tháng đứng trước tháng đó; không dùng dữ liệu tương lai. Xếp hạng theo Z hiện tại.</div>
+   <div id="nhtSummary" class="muted" style="font-size:12px;margin:12px 0">Đang tính danh sách NHT…</div>
+   <div id="nhtCandidates" class="tablewrap"></div>
+   <p class="muted" style="font-size:11px;margin:10px 0 0">Danh sách nghiên cứu, không phải khuyến nghị đặt cược. Tháng hiện tại có thể chưa đủ kỳ nên tín hiệu dễ nhiễu; số ứng viên có thể ít hơn 10.</p>
+  </div>
  </section>
 
  <section class="page" id="virtual">
@@ -2806,6 +2813,36 @@ function buildMonthlyHeatData(){
  months.forEach(m=>{m.z=m.rates.map((v,n)=>(v-stats[n].mean)/stats[n].sd)});
  return {months,stats};
 }
+function buildNhtCandidates(months){
+ const t=months.length-1;
+ if(t<13)return {candidates:[],eligible:false,reason:'Cần tối thiểu 14 tháng dữ liệu để so sánh trạng thái hiện tại và tháng trước bằng cửa sổ 12 tháng.'};
+ const candidates=[];
+ const zAt=(index,n)=>{
+  const base=months.slice(index-12,index).map(m=>m.rates[n]);
+  const mean=average(base),sd=Math.sqrt(average(base.map(v=>(v-mean)**2)));
+  return (months[index].rates[n]-mean)/(sd||1e-9);
+ };
+ for(let n=0;n<100;n++){
+  const currentZ=zAt(t,n),previousZ=zAt(t-1,n);
+  if(currentZ>=1&&previousZ>-1&&previousZ<1){
+   candidates.push({n,z:currentZ,previousZ,rate:months[t].rates[n],count:months[t].counts[n]});
+  }
+ }
+ candidates.sort((a,b)=>b.z-a.z||a.n-b.n);
+ return {candidates,eligible:true,month:months[t],previousMonth:months[t-1]};
+}
+function renderNhtShadow(months){
+ const box=$('nhtSummary'),table=$('nhtCandidates');
+ if(!box||!table)return;
+ const result=buildNhtCandidates(months);
+ if(!result.eligible){box.textContent=result.reason;table.innerHTML='';return}
+ const {candidates,month,previousMonth}=result;
+ box.textContent='Tháng '+month.label+' so với '+previousMonth.label+' · '+candidates.length+' ứng viên mới nóng · ngưỡng Z hiện tại ≥ +1, tháng trước trung tính.';
+ if(!candidates.length){table.innerHTML='<div class="empty">Chưa có số thỏa điều kiện NHT trong tháng này.</div>';return}
+ table.innerHTML='<table><thead><tr><th>Hạng</th><th>Số</th><th>Z hiện tại</th><th>Z tháng trước</th><th>Lượt / 100 kỳ</th><th>Lượt thực tế</th></tr></thead><tbody>'+
+  candidates.map((x,i)=>'<tr><td>'+(i+1)+'</td><td class="dbtext">'+String(x.n).padStart(2,'0')+'</td><td>+'+x.z.toFixed(2)+'</td><td>'+x.previousZ.toFixed(2)+'</td><td>'+x.rate.toFixed(2)+'</td><td>'+x.count+'</td></tr>').join('')+
+  '</tbody></table>';
+}
 function heatColor(z){
  const v=Math.max(-2.5,Math.min(2.5,z));
  if(v<0){const t=(v+2.5)/2.5;return [Math.round(28+56*t),Math.round(74+44*t),Math.round(60+30*t)]}
@@ -2835,6 +2872,7 @@ function renderHeatmap(){
  $('heatHot').textContent=String(rank[0].n).padStart(2,'0');$('heatHotNote').textContent='Z = '+rank[0].z.toFixed(2)+' · '+rank[0].count+' lượt trong tháng';
  $('heatCold').textContent=String(rank[rank.length-1].n).padStart(2,'0');$('heatColdNote').textContent='Z = '+rank[rank.length-1].z.toFixed(2)+' · '+rank[rank.length-1].count+' lượt trong tháng';
  $('heatMonthCount').textContent=months.length.toLocaleString('vi-VN');
+ renderNhtShadow(months);
  const groups=Array.from({length:10},(_,g)=>{const ns=Array.from({length:10},(_,i)=>g*10+i);return {name:String(g*10).padStart(2,'0')+'–'+String(g*10+9).padStart(2,'0'),rate:average(ns.map(n=>latest.rates[n]))}}).sort((a,b)=>b.rate-a.rate);
  $('heatGroups').innerHTML='<table><thead><tr><th>Nhóm</th><th>Lượt/100 kỳ</th></tr></thead><tbody>'+groups.map(g=>'<tr><td>'+g.name+'</td><td>'+g.rate.toFixed(2)+'</td></tr>').join('')+'</tbody></table>';
 }
