@@ -1078,3 +1078,11 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Tally được chuẩn hóa: **85/100 vòng có kiểm tra/đánh giá thực tế; 14 vòng bị chặn; vòng 62 không áp dụng** vì +1 là tautology theo định nghĩa switched/stable. Còn chặn: 24–25,27–30,47–50,80,98–100.
 - Báo cáo: `research/session-2026-12-21-turnover-frequency-adjustment.md`; script tái lập: `research/session-2026-12-21-turnover-frequency-adjustment.js`. Phép tính đã thực thi trong JavaScript tool runtime; chưa tuyên bố đã chạy Node CLI.
 - Master ledger đã đối chiếu và cập nhật: `research/session-2026-12-21-100-rounds.md`. Không thay đổi mô hình, trọng số 40/25/20/15, EGM shadow 15%, UI, production hay Supabase.
+
+## 2026-12-22 — Độ chính xác thực tế của bộ số dự đoán đã khóa
+
+- Theo yêu cầu bổ sung độ chính xác dự đoán vào mục Dự đoán: đối chiếu các bộ số đã khóa trong bảng `lotolab_daily_predictions` (chỉ đọc) với 27 kết quả (ĐB + G1–G7) của kỳ cùng ngày từ CSV nguồn (7.652 kỳ, 2005-10-01–2026-12-22).
+- Kết quả 17 kỳ đã đối chiếu (2026-12-05 → 2026-12-22): trung bình 14,41 số dự đoán/kỳ; trúng trung bình 2,94 số/kỳ; kỳ vọng ngẫu nhiên 3,43 số/kỳ (mỗi số 23,8% xuất hiện trong 27 kết quả); chênh lệch −0,48 số/kỳ, CI 95% xấp xỉ [−1,46; +0,49]; tỷ lệ số dự đoán trúng 20,4%; 16/17 kỳ có ít nhất 1 số trúng. Mẫu ngắn, dao động lớn (0–8 số trúng/kỳ), chưa kết luận tốt hơn hay kém hơn ngẫu nhiên.
+- Walk-forward Top 10 tần suất trên 1.000 kỳ gần nhất (2024-03-20–2026-12-22, chỉ dùng kỳ trước kỳ mục tiêu): toàn bộ 2,327 số trúng/kỳ (CI chênh so ngẫu nhiên [−0,131; +0,032]); cửa sổ 365 kỳ 2,407 ([−0,046; +0,107]); cửa sổ 30 kỳ 2,469 ([+0,016; +0,169]). Cửa sổ 30 có chênh dương nhẹ trong giai đoạn này nhưng là so sánh nhiều cửa sổ, hiệu ứng nhỏ; không dùng để đổi thuật toán.
+- Giao diện: thêm thẻ “Độ chính xác dự đoán” trong mục Dự đoán, tự đối chiếu phía trình duyệt (4 chỉ số, bảng 10 kỳ gần nhất, dòng đối chiếu Top 10 tần suất cửa sổ 365 kỳ), kèm ghi rõ giới hạn. Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, dữ liệu Supabase hay bộ số hôm nay.
+- Mã tái lập: `research/prediction-accuracy-2026-12-22.js`; báo cáo: `research/session-2026-12-22-prediction-accuracy.md`.
