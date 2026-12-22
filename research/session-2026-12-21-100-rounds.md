@@ -209,3 +209,10 @@ Kết luận: có một danh sách EGM thử nghiệm mới và một lỗi tron
 Chi tiết và mã tái lập: `research/session-2026-12-21-turnover-frequency-adjustment.md` và `.js`. Kết quả: turnover theo vị trí 49,8652% trên 198.874 slot; membership persistence đã điều chỉnh decile tần suất 365 kỳ trong holdout 2023+, không chuyển thành xác suất trúng. Vòng 70 là review quyết định, không phải kiểm định độc lập.
 
 **Tally sau đối chiếu:** 85/100 đã kiểm tra hoặc đánh giá; 14 bị chặn (24–25, 27–30, 47–50, 80, 98–100); vòng 62 không áp dụng vì tautology +1. Nguồn snapshot xác minh SHA `dc60231bb2013286a0758001ce34fe5d59ffcfcb`, 683.459 byte. Giữ nguyên mô hình và production.
+
+
+## Cập nhật nguồn 22/12/2026 (không tăng tally)
+
+Nguồn CSV hiện có 7.651 kỳ đến 2026-12-21; 28 cột; 683.548 ký tự UTF-8; audit mới: 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống và 101 ngày lịch khuyết. Vòng 10 được refresh về snapshot nguồn; không chạy lại các phép thử lịch sử nên tally vẫn 85/100 đã chạy/đánh giá, 14 bị chặn, vòng 62 không áp dụng. Protocol prospective +4 có 8/500 anchor đủ target (calibration 8/200, confirmation 0/300); chưa mở outcome.
+
+Chi tiết và mã: `research/session-2026-12-22-source-and-prospective-progress.md` và `.js`.

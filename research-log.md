@@ -1079,6 +1079,7 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Báo cáo: `research/session-2026-12-21-turnover-frequency-adjustment.md`; script tái lập: `research/session-2026-12-21-turnover-frequency-adjustment.js`. Phép tính đã thực thi trong JavaScript tool runtime; chưa tuyên bố đã chạy Node CLI.
 - Master ledger đã đối chiếu và cập nhật: `research/session-2026-12-21-100-rounds.md`. Không thay đổi mô hình, trọng số 40/25/20/15, EGM shadow 15%, UI, production hay Supabase.
 
+<<<<<<< HEAD
 ## 2026-12-22 — Độ chính xác thực tế của bộ số dự đoán đã khóa
 
 - Theo yêu cầu bổ sung độ chính xác dự đoán vào mục Dự đoán: đối chiếu các bộ số đã khóa trong bảng `lotolab_daily_predictions` (chỉ đọc) với 27 kết quả (ĐB + G1–G7) của kỳ cùng ngày từ CSV nguồn (7.652 kỳ, 2005-10-01–2026-12-22).
@@ -1086,3 +1087,12 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Walk-forward Top 10 tần suất trên 1.000 kỳ gần nhất (2024-03-20–2026-12-22, chỉ dùng kỳ trước kỳ mục tiêu): toàn bộ 2,327 số trúng/kỳ (CI chênh so ngẫu nhiên [−0,131; +0,032]); cửa sổ 365 kỳ 2,407 ([−0,046; +0,107]); cửa sổ 30 kỳ 2,469 ([+0,016; +0,169]). Cửa sổ 30 có chênh dương nhẹ trong giai đoạn này nhưng là so sánh nhiều cửa sổ, hiệu ứng nhỏ; không dùng để đổi thuật toán.
 - Giao diện: thêm thẻ “Độ chính xác dự đoán” trong mục Dự đoán, tự đối chiếu phía trình duyệt (4 chỉ số, bảng 10 kỳ gần nhất, dòng đối chiếu Top 10 tần suất cửa sổ 365 kỳ), kèm ghi rõ giới hạn. Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, dữ liệu Supabase hay bộ số hôm nay.
 - Mã tái lập: `research/prediction-accuracy-2026-12-22.js`; báo cáo: `research/session-2026-12-22-prediction-accuracy.md`.
+=======
+
+## 2026-12-22 — audit nguồn mới và tiến độ prospective +4
+
+- Fetch trực tiếp CSV nguồn: 7.651 kỳ, 2005-10-01–2026-12-21, 28 cột, 683.548 ký tự UTF-8; modified timestamp 2026-12-21T20:24:58Z. Audit: 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống, 101 ngày lịch không có bản ghi. Phản hồi không cung cấp blob SHA nên không ghi SHA suy đoán.
+- Protocol +4 đã khóa 09/12: hiện có 8/500 anchor đủ outcome +4 (10/12→14/12 đến 17/12→21/12); calibration 8/200, confirmation 0/300. Chỉ đếm tiến độ; chưa mở outcome, chưa fit hoặc kiểm định.
+- Tally 100 vòng giữ nguyên 85 đã chạy/đánh giá, 14 bị chặn, vòng 62 không áp dụng. Không phát sinh kết quả dự báo mới.
+- Báo cáo và mã audit tái lập: `research/session-2026-12-22-source-and-prospective-progress.md`, `.js`. Không thay đổi thuật toán, trọng số 40/25/20/15, EGM shadow 15%, UI, Supabase hoặc production.
+>>>>>>> a31896fd6308e4fb3e6519519b272fae830a4441
