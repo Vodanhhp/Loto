@@ -1112,3 +1112,13 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Tốt nhất trên train: freq_180 +0,048 số/kỳ (CI95% [-0,008; 0,103]); trên holdout chỉ +0,007 ([-0,061; 0,075]). Không mô hình nào có CI95% nằm hoàn toàn trên 0 ở holdout. freq_730 −0,063, freq_1825 −0,070 ở holdout (CI trên dưới 0, tức kém mốc ngẫu nhiên nhẹ). EGM hiện hành +0,018 ở holdout ([-0,050; 0,086]).
 - Kết quả phù hợp với kỳ quay gần như ngẫu nhiên đều; không có bằng chứng để đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Giới hạn: chưa walk-forward mô hình tổng hợp đầy đủ vì chi phí fit lại hai cụm mỗi ngày.
 - Mã tái lập: `research/accuracy-search-2026-12-22.js`; báo cáo: `research/session-2026-12-22-accuracy-model-search.md`.
+
+## 2026-12-22 — Walk-forward mô hình tổng hợp phiên bản 2.1
+
+- Theo yêu cầu tiếp tục nghiên cứu: mô phỏng lại đúng logic mục Dự đoán (hai cụm SSE + tâm ảo + nhịp chu kỳ + tần suất 30 kỳ, trộn 85/15 với EGM, số lượng theo điểm tổng hợp) và chạy walk-forward trên CSV 7.652 kỳ đến 2026-12-22; mỗi ngày chỉ dùng dữ liệu trước ngày đó.
+- Train 2017–2022 (2.145 kỳ): 14,72 số dự đoán/kỳ, trúng 3,502 số/kỳ; mốc ngẫu nhiên 3,498; chênh +0,004 (CI95% [-0,062; 0,070]).
+- Holdout 2023–2026 (1.436 kỳ): 14,72 số/kỳ, trúng 3,555 số/kỳ; mốc 3,499; chênh +0,056 (CI95% [-0,025; 0,136]); tỷ lệ trúng 24,1%; 98,7% kỳ có ít nhất 1 số trúng; dao động 0–9 số trúng/kỳ.
+- 365 kỳ gần nhất: trúng 3,485 so với mốc 3,501; chênh -0,016 (CI95% [-0,175; 0,142]).
+- Kết luận: mô hình tổng hợp đang hiển thị có độ chính xác ngang chọn ngẫu nhiên cùng số lượng số; không có bằng chứng lợi thế. Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase.
+- Tái lập: ngày 2026-12-23 trùng tâm cụm, số lượng 15, điểm 52 và tập số với bản ghi máy chủ (chỉ khác thứ tự); các ngày 12–14/12 trùng tâm cụm và tập số. Một số ngày khác lệch tâm cụm, có thể do ứng dụng gộp dữ liệu API trực tiếp (API hiện lỗi 502).
+- Mã: `research/model-walkforward-2026-12-22.js` (khoảng 20 giây); báo cáo: `research/session-2026-12-22-model-walkforward.md`.
