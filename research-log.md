@@ -1154,3 +1154,13 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Ngưỡng phân vị liên tục (tránh hiệu ứng biên): hội tụ 2,381 so với phân kỳ 2,494; chênh +0,113, block bootstrap khối 30 CI95% [0,037; 0,187]. Trong nhóm phân kỳ: S ≤ 46 đạt 2,448; S > 46 đạt 2,514; lệch bán kính nhỏ 2,483; lớn 2,506. Cả hai trạng thái đều chọn đủ 10 số trong ±2 quanh một tâm.
 - Đã tạo sổ tiến cứu khóa trước: `research/convergence-prospective-ledger.json` và mã cập nhật `research/convergence-prospective-tracker.js`. Quy tắc: ΔS3 ≥ +3 → 10 số gần một trong hai tâm nhất; đo số khác nhau trúng trong 27 kết quả kỳ kế tiếp; mốc 2,3766; mục tiêu ≥ 300 kỳ phân kỳ sau 22/12/2026; chấp nhận khi CI95% phần chênh nằm trên 0. Hiện 0 bản ghi vì chưa có kỳ sau 22/12/2026.
 - Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Báo cáo: `research/session-2026-12-22-convergence-mechanism.md`.
+
+## 2026-12-23 — Dự báo bậc hai, cặp số cùng kỳ và cấu trúc chữ số
+
+- Tiếp tục nghiên cứu hướng mới: trạng thái xuất hiện 2 kỳ liên tiếp, chuyển tiếp theo cặp số cùng xuất hiện trong kỳ trước, và cấu trúc chữ số. CSV 7.652 kỳ đến 2026-12-22; học 2005–2016, kiểm tra 2017–2022 (2.145 kỳ), holdout 2023–2026 (1.436 kỳ); mốc ngẫu nhiên 2,377 số/kỳ.
+- Cấu trúc chữ số: hàng đơn vị χ²=16,84 (df 9; p≈0,05), hàng chục χ²=5,92; giải ĐB đơn vị χ²=4,52, hàng chục χ²=9,68: đều phù hợp phân bố đều. Tự tương quan bậc 1 của số lượt mỗi chữ số: đơn vị +0,0058, hàng chục +0,0107 (SE 0,0114).
+- Mô hình: order2_state holdout 2,376 (−0,001; CI [-0,066; 0,065]); pair_transition_sum 2,361 (−0,016; CI [-0,082; 0,050]); pair_transition_max 2,378 (+0,002; CI [-0,065; 0,068]); đối chứng 00–09 2,322 (−0,054). Giai đoạn kiểm tra cũng không mô hình nào có CI vượt 0.
+- Xác suất trúng kỳ sau theo 4 trạng thái 2 kỳ liên tiếp gần như trùng nhau (0,2408; 0,2391; 0,2383; 0,2384 so với nền 0,2377).
+- Nguồn trực tiếp hôm 23/12 vẫn dừng ở 2026-12-22 (683.638 ký tự); sổ tiến cứu hội tụ–phân kỳ giữ 0 bản ghi.
+- Kết luận: không hướng nào vượt ngẫu nhiên; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase.
+- Mã: `research/second-order-and-digit-2026-12-23.js`; báo cáo: `research/session-2026-12-23-second-order-digit.md`.
