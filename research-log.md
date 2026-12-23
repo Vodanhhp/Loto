@@ -1235,3 +1235,18 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Prospective +4 giữ 9 anchor đủ target (10/12→14/12 đến 18/12→22/12); không mở outcome. Sổ convergence và lag10 vẫn 0 bản ghi.
 - Master ledger: 33 vòng chạy lại trong phiên; 52 vòng lịch sử giữ nguyên nhưng không tái chạy; 14 bị chặn; 1 không áp dụng. Tally lịch sử 85/100 không tăng.
 - Báo cáo: `research/session-2026-12-23-walkforward-refresh.md`; mã tái lập: `research/session-2026-12-23-walkforward-refresh.js`. Giữ nguyên logic/trọng số 40/25/20/15, EGM shadow 15%, UI, Supabase và production.
+
+## 2026-12-24 — Chọn thích nghi theo cửa sổ trượt và đối chiếu nội dung CSV (đều null về dự báo; audit dữ liệu có phát hiện nhỏ)
+
+- Hướng 1 — thích nghi theo cửa sổ trượt (`research/adaptive-window-2026-12-24.js`):
+  - Dữ liệu XSMB 7.652 kỳ đến 2026-12-22; học 2005–2016, kiểm tra 2017–2022, holdout 2023–2026. Tại mỗi kỳ, chọn trong 10 phương pháp (8 cầu dân gian + hot10_30 + gap10) phương pháp có hiệu số (trúng − kích thước × 0,237657) trung bình cao nhất trong cửa sổ W kỳ trước (W = 60/120/250; chấm raw hoặc tstat), áp dụng cho kỳ kế tiếp. Đối chứng: chọn thấp nhất (anti), chọn ngẫu nhiên (random), 00–09 cố định.
+  - Không ô nào trong 54 so sánh (3 cửa sổ × 2 cách chấm × 3 chiến lược × 3 giai đoạn) có CI 95% không chứa 0; p nhỏ nhất 0,068 (W250 tstat anti, kiểm tra); Bonferroni 54 → 1,00. Follow holdout: W60 raw +0,041 (p 0,30), W120 raw +0,029 (p 0,48), W250 raw +0,014 (p 0,72); W60 tstat +0,018, W120 tstat −0,026, W250 tstat −0,023. Follow không hơn random một cách nhất quán.
+  - Tương quan giữa hiệu số cửa sổ và hiệu số kỳ kế tiếp gần 0 (|r| ≤ 0,015; holdout p ≥ 0,13); không có bằng chứng "đang ăn" dự báo được kỳ sau.
+  - Đơn lẻ: hot10_30 dương nhẹ cả ba giai đoạn (học +0,035; kiểm tra +0,038; holdout +0,061, p 0,064, CI [−0,004; +0,126]) nhưng chưa có ý nghĩa thống kê; các phương pháp khác null/âm ở holdout. Không đủ chuẩn đổi mô hình.
+- Hướng 2 — đối chiếu nội dung CSV (`research/csv-content-audit-2026-12-24.js`; thu thập: `research/scrape-xosovnm-xsmb-2026-12-24.js`, `research/scrape-xskt-sample-2026-12-24.js`):
+  - Đối chiếu 7.652 kỳ CSV với API xosovnm (7.754 ngày thu, 7.656 ngày có kết quả, 98 ngày nghỉ Tết/COVID, 0 lỗi): 7.639/7.652 kỳ (99,83%) khớp hoàn toàn cả 27 ô; 79/206.604 ô lệch (0,038%), tất cả ở giai đoạn học. Kiểm tra 2.145/2.145 và holdout 1.436/1.436 khớp tuyệt đối.
+  - 13 kỳ lệch: 11 kỳ chỉ khác thứ tự trong cùng giải (cùng tập 27 số, không ảnh hưởng phân tích theo tập; xskt.net khớp CSV 6/7 kỳ đối chiếu được); 2 kỳ khác cả 27 ô ở giai đoạn học: 2006-09-21 CSV ghi trùng ngày 2006-09-25 (API, Minh Ngọc và bảng năm xsmb.me cho ĐB 62197 → 97; xoso.com.vn cũng trùng như CSV) — nhiều khả năng CSV sai 1 kỳ (0,013%); 2006-06-17 CSV khớp xoso.com.vn (ĐB 79081 → 81) còn API, Minh Ngọc và xsmb.me lại trùng kết quả 2009-02-13 (ĐB 10978 → 78) — xung đột nguồn chưa phân xử.
+  - CSV thiếu 3 kỳ quay thật có trong API và được Minh Ngọc xác nhận: 2009-06-09, 2011-04-26, 2011-04-27. API có thêm kỳ 2026-12-23 (ĐB 85622, G1 82876, …) sau kỳ cuối CSV, xác nhận CSV chậm 1 kỳ.
+  - Kiểm tra phụ xskt.net: 109 ngày lấy được, 101/108 ngày đủ ba nguồn khớp tuyệt đối; 7 ngày lệch chỉ khác thứ tự ghi chép, không có khác biệt giá trị mới.
+- Kết luận: cả hai hướng không cho tín hiệu dự báo vượt ngẫu nhiên ổn định; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Sai lệch CSV chỉ ở quá khứ xa, không ảnh hưởng kiểm tra/holdout; chưa tự sửa dữ liệu nguồn.
+- Báo cáo: `research/session-2026-12-24-adaptive-window.md`; `research/session-2026-12-24-csv-content-audit.md`.
