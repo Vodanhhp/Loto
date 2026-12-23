@@ -1172,3 +1172,12 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Nguồn CSV vẫn dừng ở 2026-12-22; sổ tiến cứu hội tụ–phân kỳ giữ 0 bản ghi.
 - Kết luận: không có bằng chứng mới đủ chuẩn để thay đổi dự đoán; giữ nguyên thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện và Supabase.
 - Mã: `research/special-state-knn-2026-12-23.js` (khoảng 7 giây); báo cáo: `research/session-2026-12-23-special-state-knn.md`.
+## 2026-12-23 — Cây tăng cường độ dốc, chuyển tiếp từ giải ĐB và trạng thái "nháy"
+
+- Tiếp tục hướng mới: (1) cây tăng cường độ dốc (60 cây, sâu 2, học suất 0,1, tối thiểu 500 dòng/lá, L2 = 1, 16 mức phân vị) trên 15 đặc trưng quá khứ; (2) chuyển tiếp thực nghiệm từ giải ĐB kỳ trước sang từng số kỳ sau, làm trơn 50; (3) trạng thái "nháy" (số xuất hiện 0/1/≥2 lần ở kỳ trước), làm trơn 200. CSV 7.652 kỳ đến 2026-12-22; học 2005–2016 (3.706 kỳ), kiểm tra 2017–2022 (2.145 kỳ), chốt 2023–2026 (1.436 kỳ); mốc ngẫu nhiên 2,377 số/kỳ.
+- Chốt: gbm_trees 2,339 (−0,037; CI [-0,103; +0,028]; p 0,26); special_transition 2,330 (−0,047; CI [-0,115; +0,022]; p 0,19); multiplicity 2,376 (−0,001; CI [-0,067; +0,066]; p 0,99); đối chứng 00–09 2,322 (−0,054). Kiểm tra: gbm −0,006; special_transition +0,012; multiplicity +0,032, đều có CI chứa 0.
+- Brier của cây ở giai đoạn chốt 0,181362 so với hằng số 0,181649 (nhỉnh hơn 0,000287) nhưng Top 10 vẫn thấp hơn mốc ngẫu nhiên: mô hình chỉ làm mịn xác suất quanh nền, không xếp hạng tốt hơn.
+- Tỷ lệ trúng kỳ sau ở giai đoạn học theo số lần xuất hiện kỳ trước: 0 lần 23,84%; 1 lần 23,91%; ≥ 2 lần 24,24% (mốc 23,77%).
+- Nguồn CSV vẫn dừng ở 2026-12-22; sổ tiến cứu hội tụ–phân kỳ giữ 0 bản ghi.
+- Kết luận: không hướng nào vượt ngẫu nhiên ổn định; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase.
+- Mã: `research/nonlinear-special-2026-12-23.js` (khoảng 18 giây); báo cáo: `research/session-2026-12-23-nonlinear-special.md`.
