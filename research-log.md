@@ -1224,3 +1224,14 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
   - Holdout p nhỏ nhất 0,020; Bonferroni 30 so sánh = 0,59. Không có tín hiệu ổn định.
 - Kết luận: cả hai hướng null; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Nguồn XSMB CSV vẫn dừng ở 2026-12-22.
 - Báo cáo: `research/session-2026-12-24-cross-region-mnmt.md`; `research/session-2026-12-24-internal-structure.md`.
+
+
+## 2026-12-23 — Tái kiểm tra 100 vòng, baseline 27 kết quả và walk-forward
+
+- Tải trực tiếp CSV upstream; Git blob SHA-1 `8caacec51022ba26fdfc48f9cdb28f25b734df41`, 683.638 bytes, 7.652 kỳ (2005-10-01–2026-12-22), 28 cột. Audit: 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống, 101 ngày lịch thiếu. Chưa có kỳ 23/12 trong CSV.
+- Chạy lại 33 vòng: 01–20, 41–46, 91–97. Các phép tính baseline và walk-forward đếm số khác nhau trong 27 kết quả (ĐB + 26 vị trí), đúng mốc preregistered 2,3766 số/kỳ.
+- Walk-forward 1.000 kỳ 2024-03-20–2026-12-22: Top-10 cửa sổ 30 = 2,469 (+0,0924; circular moving-block bootstrap khối 30, 10.000 lần, CI95% [+0,0164;+0,1704]); cửa sổ 60 = 2,413 (+0,0364; CI [−0,0496;+0,1204]); 120 = 2,449 (+0,0724; CI [−0,0136;+0,1634]); 365 = 2,407 (+0,0304; CI [−0,0596;+0,1174]); 730 = 2,355 (−0,0216; CI [−0,0996;+0,0574]); 1.825 = 2,314 (−0,0626; CI [−0,1346;+0,0104]); toàn lịch sử = 2,327 (−0,0496; CI [−0,1376;+0,0424]).
+- Cửa sổ 30 có tín hiệu dương khám phá; do nhiều cửa sổ đã được khảo sát và chưa có xác nhận prospectively độc lập/hiệu chỉnh family-wise, không nâng trọng số hoặc coi là lợi thế đã xác nhận.
+- Prospective +4 giữ 9 anchor đủ target (10/12→14/12 đến 18/12→22/12); không mở outcome. Sổ convergence và lag10 vẫn 0 bản ghi.
+- Master ledger: 33 vòng chạy lại trong phiên; 52 vòng lịch sử giữ nguyên nhưng không tái chạy; 14 bị chặn; 1 không áp dụng. Tally lịch sử 85/100 không tăng.
+- Báo cáo: `research/session-2026-12-23-walkforward-refresh.md`; mã tái lập: `research/session-2026-12-23-walkforward-refresh.js`. Giữ nguyên logic/trọng số 40/25/20/15, EGM shadow 15%, UI, Supabase và production.
