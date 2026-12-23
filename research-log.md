@@ -1189,3 +1189,16 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Âm lịch: lunar_group kiểm tra −0,030, chốt +0,002; lunar_day kiểm tra −0,006, chốt +0,021 (CI chứa 0). Trong mẫu học lunar_day đạt 3,070 và lunar_group 2,568 do khớp quá mức trong mẫu, không phải tín hiệu. Mô tả toàn bộ: mùng 1 23,851; rằm 23,874; ngày khác 23,841; z = 0,11.
 - Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Nguồn CSV vẫn dừng ở 2026-12-22.
 - Mã: `research/lag-lunar-2026-12-24.js` (khoảng 1 giây); báo cáo: `research/session-2026-12-24-lag-lunar.md`.
+
+## 2026-12-24 — Thiên lệch vị trí giải × chữ số và họ "cầu" dân gian (đều null)
+
+- Dữ liệu: CSV `khiemdoan/vietnam-lottery-xsmb-analysis`; 7.652 kỳ, 2005-10-01 → 2026-12-22; 27 kết quả/kỳ. Chia học 2005–2016, kiểm tra 2017–2022, holdout 2023–2026.
+- Hướng 1 — thiên lệch vị trí giải × chữ số (`research/position-digit-bias-2026-12-24.js`):
+  - 54 chuỗi (27 vị trí × hàng chục/hàng đơn vị), chi bình phương df 9: tổng chi2 = 491,73 (df 486, p = 0,419); 0/54 chuỗi vượt Bonferroni (0,00093). Không có thiên lệch chữ số theo cơ cấu quay.
+  - Độ bền 540 ô: nửa đầu vs nửa sau r = −0,0035 (p = 0,94); học vs holdout r = −0,0075 (p = 0,86). Độ lệch không lặp lại.
+  - Mô hình `pos_digit_top10`: kiểm tra +0,0090 (CI [−0,0464; +0,0643], p = 0,75); holdout +0,0294 (CI [−0,0352; +0,0940], p = 0,37); đối chứng 00–09 holdout −0,0541 (p = 0,12).
+- Hướng 2 — họ "cầu" dân gian khóa trước (`research/folk-cau-2026-12-24.js`): 8 quy tắc từ giải ĐB/G1 kỳ trước (đề–lộn, bộ số đề, bóng âm, bộ tổng đề, chạm đề, đầu–đuôi đề, tổng ĐB+G1, Pascal rút gọn) cộng đối chứng 00–09; mốc |S| × 0,237657.
+  - Kiểm tra: `de_bo` +0,0531 (p = 0,0024), `de_dao` +0,0265 (p = 0,040), `de_tong_bo` +0,0631 (p = 0,022) — nhưng tất cả suy giảm ở holdout (lần lượt +0,0267 p = 0,21; +0,0035 p = 0,82; −0,0284 p = 0,40).
+  - Holdout: không quy tắc nào có CI 95% không chứa 0. Bonferroni 24 so sánh: p nhỏ nhất ở kiểm tra 0,058; holdout không có kết quả đáng kể.
+- Kết luận: cả hai hướng đều null; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Nguồn CSV vẫn dừng ở 2026-12-22.
+- Báo cáo: `research/session-2026-12-24-position-digit-bias.md`; `research/session-2026-12-24-folk-cau.md`.
