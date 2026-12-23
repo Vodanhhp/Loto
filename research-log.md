@@ -1202,3 +1202,12 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
   - Holdout: không quy tắc nào có CI 95% không chứa 0. Bonferroni 24 so sánh: p nhỏ nhất ở kiểm tra 0,058; holdout không có kết quả đáng kể.
 - Kết luận: cả hai hướng đều null; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Nguồn CSV vẫn dừng ở 2026-12-22.
 - Báo cáo: `research/session-2026-12-24-position-digit-bias.md`; `research/session-2026-12-24-folk-cau.md`.
+
+
+## 2026-12-23 — Audit freshness nguồn và prospective +4
+
+- Tải lại CSV upstream: 7.652 kỳ đến 22/12/2026, chưa có kỳ 23/12.
+- Kết quả công khai ngày 23/12 đã xuất hiện ở nhiều nguồn; chỉ dùng để đối chiếu freshness, không nhập vào kho lịch sử tham chiếu.
+- Audit: 28 cột, 0 dòng lỗi, 0 ngày trùng; các khoảng trống lịch không được nội suy. Chi tiết tại `research/session-2026-12-23-source-audit.md`.
+- Protocol +4: 9 anchor đủ target +4 (10/12→14/12 đến 18/12→22/12); chưa xem outcome.
+- Tally 100 vòng giữ nguyên: 85 đã chạy/đánh giá, 14 bị chặn, vòng 62 không áp dụng. Giữ nguyên mô hình/UI.
