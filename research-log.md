@@ -1164,3 +1164,11 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Nguồn trực tiếp hôm 23/12 vẫn dừng ở 2026-12-22 (683.638 ký tự); sổ tiến cứu hội tụ–phân kỳ giữ 0 bản ghi.
 - Kết luận: không hướng nào vượt ngẫu nhiên; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase.
 - Mã: `research/second-order-and-digit-2026-12-23.js`; báo cáo: `research/session-2026-12-23-second-order-digit.md`.
+## 2026-12-23 — Quy tắc từ giải ĐB kỳ trước, tần suất theo thứ × từng số và kNN trạng thái
+
+- Tiếp tục nghiên cứu hướng mới: (1) quy tắc dân gian từ số đề kỳ trước (đề, đảo, bóng số); (2) tần suất từng số theo từng thứ, học 2005–2016; (3) kNN trạng thái: 100 kỳ quá khứ giống kỳ trước nhất theo Jaccard tập 27 số, lấy tần suất kỳ kế tiếp của các láng giềng; (4) kiểm tra số kép. CSV 7.652 kỳ đến 2026-12-22; kiểm tra 2017–2022 (2.145 kỳ), holdout 2023–2026 (1.436 kỳ); mốc ngẫu nhiên 2,377 số/kỳ; mỗi kỳ chỉ dùng dữ liệu trước kỳ mục tiêu.
+- Holdout: special_rule10 2,371 (−0,006; CI [-0,072; 0,059]); weekday_number 2,416 (+0,040; CI [-0,027; 0,106]; p 0,24); knn_state 2,370 (−0,007; CI [-0,073; 0,060]); đối chứng 00–09 2,322 (−0,054). Giai đoạn kiểm tra: special_rule10 +0,046 (p 0,10) nhưng đổi dấu ở holdout; các mô hình còn lại gần 0. Không mô hình nào có CI vượt 0 ở cả hai giai đoạn.
+- Số kép: tỷ lệ mỗi số kép 23,95% so với số thường 23,83% (z = 0,25); kỳ trước có kép thì kỳ sau có kép 94,22% so với mốc 94,26%. Số kỳ theo thứ chia đều (χ² = 0,00, df 6).
+- Nguồn CSV vẫn dừng ở 2026-12-22; sổ tiến cứu hội tụ–phân kỳ giữ 0 bản ghi.
+- Kết luận: không có bằng chứng mới đủ chuẩn để thay đổi dự đoán; giữ nguyên thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện và Supabase.
+- Mã: `research/special-state-knn-2026-12-23.js` (khoảng 7 giây); báo cáo: `research/session-2026-12-23-special-state-knn.md`.
