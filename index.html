@@ -2528,7 +2528,7 @@ async function renderPredictionAccuracy(){
  const headers={'apikey':'sb_publishable_iDAzLmHQC4wOVBFWoelfwA_ERQgGjrJ','Authorization':'Bearer sb_publishable_iDAzLmHQC4wOVBFWoelfwA_ERQgGjrJ'};
  const pAppear=1-Math.pow(.99,27),fmt=v=>String(v).padStart(2,'0');
  try{
-  const r=await fetch(supa+'?select=prediction_date,payload&order=prediction_date.desc&limit=60',{headers,cache:'no-store'});
+  const r=await fetch(supa+'?select=prediction_date,payload&order=prediction_date.desc&limit=1000',{headers,cache:'no-store'});
   if(!r.ok)throw Error('HTTP '+r.status);
   const snapshots=await r.json(),byDate=new Map(draws.map(d=>[d.date,d])),checked=[];let pending=0;
   snapshots.forEach(row=>{
@@ -2555,7 +2555,8 @@ async function renderPredictionAccuracy(){
    +'<div class="card"><div class="stathead">Tỷ lệ số dự đoán trúng</div><div class="statnum">'+(hitRate*100).toFixed(1)+'%</div><div class="statfoot">Mốc ngẫu nhiên '+(pAppear*100).toFixed(1)+'% mỗi số</div></div>'
    +'<div class="card"><div class="stathead">Kỳ có ít nhất 1 số trúng</div><div class="statnum">'+(anyRate*100).toFixed(0)+'%</div><div class="statfoot">'+checked.filter(x=>x.hits>0).length+'/'+n+' kỳ đã đối chiếu</div></div>'
    +'<div class="card"><div class="stathead">Chênh so mốc ngẫu nhiên</div><div class="statnum" style="font-size:20px">'+sign(diff)+' số/kỳ</div><div class="statfoot">CI 95%: '+sign(diff-half)+' → '+sign(diff+half)+'</div></div>';
-  rowsEl.innerHTML=checked.slice(0,10).map(x=>'<tr><td>'+escapeHtml(x.date)+'</td><td>'+x.count+' số</td><td><b>'+x.hits+'</b></td><td>'+(x.hitNumbers.length?x.hitNumbers.map(v=>'<span class="number small">'+fmt(v)+'</span>').join(' '):'—')+'</td></tr>').join('');
+  const rowsWrap=rowsEl.closest('.tablewrap');if(rowsWrap){rowsWrap.style.maxHeight='560px';rowsWrap.style.overflowY='auto'}
+  rowsEl.innerHTML=checked.map(x=>'<tr><td>'+escapeHtml(x.date)+'</td><td>'+x.count+' số</td><td><b>'+x.hits+'</b></td><td>'+(x.hitNumbers.length?x.hitNumbers.map(v=>'<span class="number small">'+fmt(v)+'</span>').join(' '):'—')+'</td></tr>').join('');
   const oldest=checked[n-1].date,latest=checked[0].date;
   metaEl.textContent='Đã đối chiếu '+n+' kỳ · '+oldest+' → '+latest+(pending?' · '+pending+' bộ dự đoán chưa có kết quả kỳ tương ứng':'');
   noteEl.textContent='Cách tính: mỗi bộ số dự đoán đã khóa theo ngày được so với 27 kết quả (ĐB + G1–G7) của kỳ cùng ngày; một số được tính trúng nếu xuất hiện ít nhất một lần. Mốc ngẫu nhiên là kỳ vọng khi chọn số ngẫu nhiên (mỗi số có '+(pAppear*100).toFixed(1)+'% xuất hiện trong 27 kết quả). Mẫu còn ngắn ('+n+' kỳ), khoảng tin cậy còn chứa 0 nên chưa chứng minh lợi thế dự báo; đây là thống kê đối chiếu, không phải bảo đảm cho kỳ sau.'+wfText;
