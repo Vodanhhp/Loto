@@ -1181,3 +1181,11 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Nguồn CSV vẫn dừng ở 2026-12-22; sổ tiến cứu hội tụ–phân kỳ giữ 0 bản ghi.
 - Kết luận: không hướng nào vượt ngẫu nhiên ổn định; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase.
 - Mã: `research/nonlinear-special-2026-12-23.js` (khoảng 18 giây); báo cáo: `research/session-2026-12-23-nonlinear-special.md`.
+## 2026-12-24 — Số rơi theo mốc kỳ cố định (lag k) và yếu tố âm lịch
+
+- Hướng mới: (A) Top 10 gồm các số khác nhau đã xuất hiện đúng k kỳ trước với k = 2, 3, 4, 5, 7, 10, 14, 30, 60, 365; (B) âm lịch (thuật toán Hồ Ngọc Đức, múi giờ +7; kiểm chứng Tết 2022–2026 đều đúng mùng 1 tháng Giêng): lunar_group (mùng 1 / rằm / ngày khác) và lunar_day (30 ngày), học trên 2005–2016. CSV 7.652 kỳ đến 2026-12-22; học 2005–2016 (3.706 kỳ), kiểm tra 2017–2022 (2.145 kỳ), chốt 2023–2026 (1.436 kỳ); mốc ngẫu nhiên 2,377 số/kỳ; bỏ 365 kỳ đầu.
+- Kết quả các mốc k (kiểm tra / chốt): lag_2 +0,049 / −0,015; lag_3 +0,001 / +0,009; lag_4 +0,036 / +0,036; lag_5 +0,039 / +0,005; lag_7 +0,002 / +0,013; lag_10 −0,021 / +0,080; lag_14 +0,016 / −0,012; lag_30 +0,021 / −0,021; lag_60 +0,032 / −0,004; lag_365 +0,014 / −0,005. Chọn k tốt nhất trên mẫu học (lag_30, +0,050) không giữ được ngoài mẫu.
+- Tín hiệu danh nghĩa duy nhất: lag_10 ở giai đoạn chốt 2,456 so với 2,377 (chênh +0,080; CI [0,013; 0,146]; z 2,35; p 0,019; block bootstrap khối 30 CI [+0,020; +0,135]). Không ổn định: giai đoạn kiểm tra 2,356 (p 0,44), 4/6 năm 2017–2022 dưới mốc; chốt cả 4 năm trên mốc; thử 12 so sánh nên p Bonferroni = 0,224. Chưa đủ chuẩn cập nhật dự đoán; đã mở sổ tiến cứu khóa trước `research/lag10-prospective-ledger.json` với mã `research/lag10-prospective-tracker.js` (≥ 300 kỳ sau 2026-12-22, chấp nhận khi CI95% > 0). Hiện 0 bản ghi.
+- Âm lịch: lunar_group kiểm tra −0,030, chốt +0,002; lunar_day kiểm tra −0,006, chốt +0,021 (CI chứa 0). Trong mẫu học lunar_day đạt 3,070 và lunar_group 2,568 do khớp quá mức trong mẫu, không phải tín hiệu. Mô tả toàn bộ: mùng 1 23,851; rằm 23,874; ngày khác 23,841; z = 0,11.
+- Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Nguồn CSV vẫn dừng ở 2026-12-22.
+- Mã: `research/lag-lunar-2026-12-24.js` (khoảng 1 giây); báo cáo: `research/session-2026-12-24-lag-lunar.md`.

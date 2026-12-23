@@ -1,0 +1,15 @@
+{
+  "lockedRule": {
+    "cutoff": "2026-12-22",
+    "lag": 10,
+    "condition": "Top 10 số khác nhau đã xuất hiện ở kỳ t−10",
+    "selection": "10 số khác nhau của kỳ t−10; thiếu thì bù từ 00 tăng dần",
+    "metric": "số khác nhau trúng trong 27 kết quả (ĐB + G1–G7) của kỳ mục tiêu",
+    "chancePerDraw": 2.3766,
+    "targetDraws": 300,
+    "source": "khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv",
+    "note": "Tín hiệu danh nghĩa ở holdout 2023–2026 (2,456 so với 2,377; p 0,019; Bonferroni 12 so sánh p 0,224) nhưng âm ở kiểm tra 2017–2022; sổ này để xác nhận hoặc bác bỏ trước dữ liệu mới."
+  },
+  "records": [],
+  "summary": null
+}
