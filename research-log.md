@@ -1079,7 +1079,6 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Báo cáo: `research/session-2026-12-21-turnover-frequency-adjustment.md`; script tái lập: `research/session-2026-12-21-turnover-frequency-adjustment.js`. Phép tính đã thực thi trong JavaScript tool runtime; chưa tuyên bố đã chạy Node CLI.
 - Master ledger đã đối chiếu và cập nhật: `research/session-2026-12-21-100-rounds.md`. Không thay đổi mô hình, trọng số 40/25/20/15, EGM shadow 15%, UI, production hay Supabase.
 
-<<<<<<< HEAD
 ## 2026-12-22 — Độ chính xác thực tế của bộ số dự đoán đã khóa
 
 - Theo yêu cầu bổ sung độ chính xác dự đoán vào mục Dự đoán: đối chiếu các bộ số đã khóa trong bảng `lotolab_daily_predictions` (chỉ đọc) với 27 kết quả (ĐB + G1–G7) của kỳ cùng ngày từ CSV nguồn (7.652 kỳ, 2005-10-01–2026-12-22).
@@ -1087,7 +1086,6 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Walk-forward Top 10 tần suất trên 1.000 kỳ gần nhất (2024-03-20–2026-12-22, chỉ dùng kỳ trước kỳ mục tiêu): toàn bộ 2,327 số trúng/kỳ (CI chênh so ngẫu nhiên [−0,131; +0,032]); cửa sổ 365 kỳ 2,407 ([−0,046; +0,107]); cửa sổ 30 kỳ 2,469 ([+0,016; +0,169]). Cửa sổ 30 có chênh dương nhẹ trong giai đoạn này nhưng là so sánh nhiều cửa sổ, hiệu ứng nhỏ; không dùng để đổi thuật toán.
 - Giao diện: thêm thẻ “Độ chính xác dự đoán” trong mục Dự đoán, tự đối chiếu phía trình duyệt (4 chỉ số, bảng 10 kỳ gần nhất, dòng đối chiếu Top 10 tần suất cửa sổ 365 kỳ), kèm ghi rõ giới hạn. Không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, dữ liệu Supabase hay bộ số hôm nay.
 - Mã tái lập: `research/prediction-accuracy-2026-12-22.js`; báo cáo: `research/session-2026-12-22-prediction-accuracy.md`.
-=======
 
 ## 2026-12-22 — audit nguồn mới và tiến độ prospective +4
 
@@ -1095,7 +1093,6 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Protocol +4 đã khóa 09/12: hiện có 8/500 anchor đủ outcome +4 (10/12→14/12 đến 17/12→21/12); calibration 8/200, confirmation 0/300. Chỉ đếm tiến độ; chưa mở outcome, chưa fit hoặc kiểm định.
 - Tally 100 vòng giữ nguyên 85 đã chạy/đánh giá, 14 bị chặn, vòng 62 không áp dụng. Không phát sinh kết quả dự báo mới.
 - Báo cáo và mã audit tái lập: `research/session-2026-12-22-source-and-prospective-progress.md`, `.js`. Không thay đổi thuật toán, trọng số 40/25/20/15, EGM shadow 15%, UI, Supabase hoặc production.
->>>>>>> a31896fd6308e4fb3e6519519b272fae830a4441
 
 ## 2026-12-22 — Tiếp nối độ chính xác dự đoán và ghi chú preview
 
@@ -1211,3 +1208,19 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Audit: 28 cột, 0 dòng lỗi, 0 ngày trùng; các khoảng trống lịch không được nội suy. Chi tiết tại `research/session-2026-12-23-source-audit.md`.
 - Protocol +4: 9 anchor đủ target +4 (10/12→14/12 đến 18/12→22/12); chưa xem outcome.
 - Tally 100 vòng giữ nguyên: 85 đã chạy/đánh giá, 14 bị chặn, vòng 62 không áp dụng. Giữ nguyên mô hình/UI.
+
+## 2026-12-24 — Miền Trung/Nam cùng ngày báo miền Bắc và cấu trúc nội bộ một kỳ (đều null)
+
+- Hướng 3 — liên vùng (`research/cross-region-mnmt-2026-12-24.js`; thu thập: `research/scrape-xskt-2026-12-24.js`):
+  - Dữ liệu XSMN/XSMT từ xskt.net, 2024-01-01 → 2026-12-22 (2.174 trang, 1 ngày lỗi); khớp XSMB 1.074 ngày. Chia học 2024 (362 ngày), kiểm tra 2025 (360), holdout 2026 (352). Kiểm tra chéo với CSV mở aloha: MN khớp 490/502 ngày, MT 484/502 (lệch 1 số/ngày).
+  - Lift (tỷ lệ trúng so với 23,7657%/số): MN∪MT kiểm tra +0,218/kỳ (p = 0,075), holdout +0,067 (p = 0,57); MN∩MT holdout −0,033; MT holdout +0,074 (p = 0,47); MN holdout −0,040. Học 2024 đều âm nhẹ.
+  - Top 10: mn_top10 kiểm tra +0,104 (p = 0,15), holdout −0,027; mnmt_combined_top10 kiểm tra +0,093 (p = 0,18), holdout −0,107 (p = 0,13); mt_top10 holdout −0,033. Không mô hình nào dương ổn định.
+  - Bonferroni 27 so sánh: p nhỏ nhất 0,0747 → 1,00. Giới hạn: lịch sử MN/MT chỉ 3 năm, holdout 352 ngày.
+- Hướng 5 — cấu trúc nội bộ một kỳ (`research/internal-structure-2026-12-24.js`):
+  - Dữ liệu XSMB 7.652 kỳ, học 2005–2016, kiểm tra 2017–2022, holdout 2023–2026. Mốc ngẫu nhiên 27 số độc lập đều (mô phỏng 20.000 kỳ khớp công thức).
+  - ĐB `ab` trong 26 lô: holdout 22,70% so với mốc 23,00% (p = 0,79); số lộn `ba`: holdout 20,40% (chênh −0,0259, p = 0,020) nhưng học/kiểm tra gần 0; bóng dương: holdout −0,0183 (p = 0,10); G1 trong 25 lô còn lại: holdout +0,0048 (p = 0,66).
+  - Số khác nhau trong ngày: học +0,099 (p < 0,001), kiểm tra +0,066 (p = 0,046), holdout +0,032 (p = 0,42); cặp trùng: học −0,117 (p < 0,001), kiểm tra −0,063, holdout −0,041. Sai lệch nhỏ, yếu dần, không còn ý nghĩa ở holdout, không dùng để chọn số.
+  - Cặp cách vòng 1–5, khoảng cách tròn trung bình, số chữ số khác nhau: đều null.
+  - Holdout p nhỏ nhất 0,020; Bonferroni 30 so sánh = 0,59. Không có tín hiệu ổn định.
+- Kết luận: cả hai hướng null; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Nguồn XSMB CSV vẫn dừng ở 2026-12-22.
+- Báo cáo: `research/session-2026-12-24-cross-region-mnmt.md`; `research/session-2026-12-24-internal-structure.md`.
