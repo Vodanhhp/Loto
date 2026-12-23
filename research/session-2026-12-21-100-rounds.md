@@ -216,3 +216,11 @@ Chi tiết và mã tái lập: `research/session-2026-12-21-turnover-frequency-a
 Nguồn CSV hiện có 7.651 kỳ đến 2026-12-21; 28 cột; 683.548 ký tự UTF-8; audit mới: 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống và 101 ngày lịch khuyết. Vòng 10 được refresh về snapshot nguồn; không chạy lại các phép thử lịch sử nên tally vẫn 85/100 đã chạy/đánh giá, 14 bị chặn, vòng 62 không áp dụng. Protocol prospective +4 có 8/500 anchor đủ target (calibration 8/200, confirmation 0/300); chưa mở outcome.
 
 Chi tiết và mã: `research/session-2026-12-22-source-and-prospective-progress.md` và `.js`.
+
+
+## Phiên tái kiểm tra 23/12/2026 — delta so với master ledger
+
+- 33/100 vòng được chạy lại thực tế trong phiên: 01–20, 41–46, 91–97. Kết quả đầy đủ, câu hỏi, cửa sổ, phương pháp và kết luận nằm trong `research/session-2026-12-23-walkforward-refresh.md`.
+- 52 vòng khác giữ kết quả lịch sử từ phiên trước; không tuyên bố đã tái chạy trong phiên này.
+- 14 vòng tiếp tục bị chặn: 24–25, 27–30, 47–50, 80, 98–100. Vòng 62 không áp dụng (tautology theo định nghĩa).
+- Tally tổng lịch sử giữ nguyên: 85 đã chạy/đánh giá, 14 bị chặn, 1 không áp dụng. Không cộng trùng các lần chạy lại.
