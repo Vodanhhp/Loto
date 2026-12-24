@@ -19,7 +19,7 @@ Hai nguồn cho cùng tập 27 số cuối; bộ số khác nhau trong 27 kết 
 ## Sổ lag-10 (quy tắc khóa trước)
 - Nguồn: kỳ 14/12; lấy 10 số khác nhau theo thứ tự xuất hiện trong 27 kết quả: 37, 74, 24, 61, 18, 69, 41, 19, 09, 25.
 - Kết quả 24/12: trúng 3 số: 74, 18, 25.
-- Sổ có 2/300 kỳ; trung bình 2,5, chênh +0,1234 so mốc 2,3766; CI95% xấp xỉ [−0,838; +1,085] theo SE độc lập đơn giản. Cỡ mẫu quá nhỏ; không có kết luận.
+- Sổ có 2/300 kỳ; trung bình 2,5, chênh +0,1234 so mốc 2,3766; CI95% xấp xỉ [−0,8566; +1,1034] theo SE độc lập đơn giản. Cỡ mẫu quá nhỏ; không có kết luận.
 
 ## Tiến độ 100 vòng và quyết định
 - Master ledger hiện có: 85 đã chạy/đánh giá lịch sử, 14 bị chặn, 1 không áp dụng; không tăng tally vì cập nhật một outcome không phải chạy thêm một vòng trong 100 phép thử.
