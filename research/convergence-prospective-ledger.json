@@ -10,6 +10,35 @@
     "targetDraws": 300,
     "source": "khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv"
   },
-  "records": [],
+  "records": [
+    {
+      "sourceDate": "2026-12-22",
+      "targetDate": "2026-12-23",
+      "dS3": 1,
+      "S": 48,
+      "centers": [
+        85,
+        37
+      ],
+      "state": "mid",
+      "top10": [
+        37,
+        85,
+        36,
+        38,
+        84,
+        86,
+        35,
+        39,
+        83,
+        87
+      ],
+      "hits": 2,
+      "hitNumbers": [
+        38,
+        35
+      ]
+    }
+  ],
   "summary": null
 }

@@ -10,6 +10,35 @@
     "source": "khiemdoan/vietnam-lottery-xsmb-analysis/data/xsmb-2-digits.csv",
     "note": "Tín hiệu danh nghĩa ở holdout 2023–2026 (2,456 so với 2,377; p 0,019; Bonferroni 12 so sánh p 0,224) nhưng âm ở kiểm tra 2017–2022; sổ này để xác nhận hoặc bác bỏ trước dữ liệu mới."
   },
-  "records": [],
-  "summary": null
+  "records": [
+    {
+      "sourceDate": "2026-12-13",
+      "targetDate": "2026-12-23",
+      "top10": [
+        8,
+        86,
+        70,
+        63,
+        94,
+        31,
+        74,
+        52,
+        49,
+        3
+      ],
+      "hits": 2,
+      "hitNumbers": [
+        8,
+        52
+      ]
+    }
+  ],
+  "summary": {
+    "draws": 1,
+    "avgHits": 2,
+    "diffVsChance": -0.3766,
+    "ci95": null,
+    "anyHitRate": 1,
+    "progressToTarget": 0.003
+  }
 }
