@@ -2281,7 +2281,7 @@ svg [fill="#067b37"],svg [fill="#8cf2b6"]{
  
 
 <script>
-const DATA_URL='https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb-2-digits.csv';
+const DATA_URL='https://raw.githubusercontent.com/Vodanhhp/Loto/main/data/xsmb-2-digits.csv';
 const LIVE_API_URL='https://api.xosovnm.net/api/lottery/region/mien-bac?limit=100';
 let draws=[],loading=false;
 const $=id=>document.getElementById(id);
@@ -2973,11 +2973,11 @@ async function readLotoCache(){const db=await openLotoCache();return new Promise
 function lotoModelKey(){const first=draws[0],last=draws[draws.length-1];return [draws.length,first?.date||'',last?.date||'',first?prizeNums(first).join('.'):''].join('|')}
 async function readTwoClusterCache(){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readonly'),req=tx.objectStore('datasets').get('twoClusterModel');req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}
 async function writeTwoClusterCache(model){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readwrite');tx.objectStore('datasets').put({id:'twoClusterModel',key:lotoModelKey(),model});tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||Error('Không lưu được mô hình hai cụm'))};tx.onabort=()=>{db.close();reject(tx.error||Error('Lưu mô hình bị hủy'))}})}
-async function writeLotoCache(data){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readwrite');tx.objectStore('datasets').put({id:'xsmb',day:lotoCacheDay(),savedAt:Date.now(),draws:data});tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||Error('Không lưu được dữ liệu'))};tx.onabort=()=>{db.close();reject(tx.error||Error('Lưu bộ nhớ tạm bị hủy'))}})}
+async function writeLotoCache(data){const db=await openLotoCache();return new Promise((resolve,reject)=>{const tx=db.transaction('datasets','readwrite');tx.objectStore('datasets').put({id:'xsmb',day:lotoCacheDay(),source:DATA_URL,savedAt:Date.now(),draws:data});tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||Error('Không lưu được dữ liệu'))};tx.onabort=()=>{db.close();reject(tx.error||Error('Lưu bộ nhớ tạm bị hủy'))}})}
 async function loadData(forceNetwork=false){if(loading)return;loading=true;setLoadingStage('Đang mở LotoLab','Đang chuẩn bị dữ liệu thống kê.','Vui lòng chờ trong giây lát.');$('refreshBtn').classList.add('loading');
  try{
   if(!forceNetwork){
-   try{const cached=await readLotoCache();if(cached&&cached.day===lotoCacheDay()&&Array.isArray(cached.draws)&&cached.draws.length){draws=cached.draws;setStatus('Đã mở bộ nhớ tạm trên thiết bị · '+draws.length.toLocaleString('vi-VN')+' kỳ · lưu lúc '+new Date(cached.savedAt).toLocaleTimeString('vi-VN')+'.');render();return}}
+   try{const cached=await readLotoCache();if(cached&&cached.day===lotoCacheDay()&&cached.source===DATA_URL&&Array.isArray(cached.draws)&&cached.draws.length){draws=cached.draws;setStatus('Đã mở bộ nhớ tạm trên thiết bị · '+draws.length.toLocaleString('vi-VN')+' kỳ · lưu lúc '+new Date(cached.savedAt).toLocaleTimeString('vi-VN')+'.');render();return}}
    catch(cacheError){console.warn('LotoLab cache read failed',cacheError)}
   }
   setLoadingStage('Đang cập nhật dữ liệu','LotoLab đang chuẩn bị kết quả mới nhất.','Vui lòng chờ trong giây lát.');

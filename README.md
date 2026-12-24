@@ -4,12 +4,12 @@
 
 ## Dữ liệu lịch sử
 
-Nguồn chính: [khiemdoan/vietnam-lottery-xsmb-analysis](https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis), tệp [xsmb-2-digits.csv](https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis/blob/main/data/xsmb-2-digits.csv).
+Nguồn chính: tệp CSV đã đối chiếu của dự án [data/xsmb-2-digits.csv](data/xsmb-2-digits.csv), gốc từ [khiemdoan/vietnam-lottery-xsmb-analysis](https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis).
 
-- Kho CSV đang chứa **7.635 kỳ**, từ **01/10/2005 đến 05/12/2026** (theo nội dung tệp đã kiểm tra).
+- CSV đã đối chiếu chứa **7.656 kỳ**, từ **01/10/2005 đến 23/12/2026**. Xem `research/session-2026-12-24-csv-fix.md`.
 - CSV có các cột ngày, 2 số cuối giải Đặc biệt và 2 số cuối của các giải còn lại.
-- Frontend tải trực tiếp CSV từ GitHub Raw khi mở trang; không cần nhập tay hay dùng dữ liệu giả lập.
-- Kho GitHub là nguồn dữ liệu bên ngoài; ngày cập nhật thực tế phụ thuộc lần cập nhật của kho nguồn.
+- Frontend tải trực tiếp CSV đã đối chiếu từ GitHub Raw của kho dự án khi mở trang; không cần nhập tay hay dùng dữ liệu giả lập.
+- Khi dữ liệu mới được thêm vào CSV, kho dự án cần được cập nhật để trang web thấy kỳ mới.
 
 ## Phạm vi thống kê
 
