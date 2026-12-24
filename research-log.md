@@ -1282,6 +1282,6 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 
 - Kết quả 24/12/2026 được hai nguồn (Tradeline, cập nhật 18:35; Dongqiudi) công bố cùng bảng: ĐB 45156, toàn bộ 27 kết quả khớp. Không chèn vào CSV chuẩn; `data/xsmb-2-digits.csv` vẫn 7.656 kỳ đến 23/12.
 - Hội tụ–phân kỳ: từ kỳ nguồn 23/12, tâm [95,47], S=48; so với 20/12 S=44, ΔS3=+4 → div. Top-10 [47,95,46,48,94,96,45,49,93,97]; kỳ 24/12 trúng 4 số [47,94,45,93]. Sổ div n=1; chưa CI, không kết luận.
-- Lag-10: nguồn 14/12, Top-10 [37,74,24,61,18,69,41,19,09,25]; kỳ 24/12 trúng 3 số [74,18,25]. Sổ n=2, trung bình 2,5, chênh +0,1234 so 2,3766; CI thô [−0,838;+1,085], chưa có giá trị suy luận ở cỡ mẫu này.
+- Lag-10: nguồn 14/12, Top-10 [37,74,24,61,18,69,41,19,09,25]; kỳ 24/12 trúng 3 số [74,18,25]. Sổ n=2, trung bình 2,5, chênh +0,1234 so 2,3766; CI thô [−0,8566;+1,1034], chưa có giá trị suy luận ở cỡ mẫu này.
 - Đây là chấm outcome tiến cứu, không phải vòng mới trong 100 phép thử. Tally giữ 85 đánh giá, 14 bị chặn, 1 không áp dụng. Không phát hành dự đoán và không thay đổi mô hình/trọng số/UI/production.
 - Báo cáo: `research/session-2026-12-24-prospective-update.md`; hai sổ tiến cứu được bổ sung target 24/12. Nguồn kết quả: Tradeline và Dongqiudi (liên kết trong báo cáo).
