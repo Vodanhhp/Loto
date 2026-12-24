@@ -1250,3 +1250,19 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
   - Kiểm tra phụ xskt.net: 109 ngày lấy được, 101/108 ngày đủ ba nguồn khớp tuyệt đối; 7 ngày lệch chỉ khác thứ tự ghi chép, không có khác biệt giá trị mới.
 - Kết luận: cả hai hướng không cho tín hiệu dự báo vượt ngẫu nhiên ổn định; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase. Sai lệch CSV chỉ ở quá khứ xa, không ảnh hưởng kiểm tra/holdout; chưa tự sửa dữ liệu nguồn.
 - Báo cáo: `research/session-2026-12-24-adaptive-window.md`; `research/session-2026-12-24-csv-content-audit.md`.
+
+## 2026-12-24 — Sửa 1 kỳ sai, bổ sung 3 kỳ thiếu trong CSV nguồn và chạy lại thống kê nền
+
+- Đối chiếu thêm 4 kỳ giữa API xosovnm, Minh Ngọc (đủ 27 giải), xskt.net (đủ 27 giải khi trang có bảng), bảng năm xsmb.me (ĐB): tất cả khớp nhau. 2006-09-21 ĐB 62197 (CSV cũ trùng nhầm hàng 2006-09-25); 2009-06-09 ĐB 84202; 2011-04-26 ĐB 16142; 2011-04-27 ĐB 12856. xoso.com.vn không đọc được bảng tự động nên không dùng làm điều kiện; trang xskt.net 2006 không có bảng kết quả.
+- Đã tạo bản CSV đã sửa tại `data/xsmb-2-digits.csv`: 7.656 kỳ, 2005-10-01 → 2026-12-23 (nguồn upstream hiện hành 7.653 kỳ đã có thêm 2026-12-23), SHA-256 `eea0eac7c661afbf16ba68419fcf4799d7b4f81529f76e7ee7cdef9173a97267`; thay 1 hàng (2006-09-21), thêm 3 hàng (2009-06-09, 2011-04-26, 2011-04-27). Kho upstream khiemdoan là nguồn bên thứ ba nên không sửa trực tiếp được; trang web chưa đổi nguồn tải.
+- Audit sau sửa với API: 7.656/7.656 kỳ có mặt, 0 thiếu, 0 trùng, 7.644/7.656 kỳ khớp tuyệt đối cả 27 ô (99,84%); còn 12 kỳ lệch = 11 kỳ chỉ khác thứ tự trong cùng giải + 1 kỳ 2006-06-17 xung đột nguồn chưa phân xử (không sửa). Học 4.074 kỳ (4.062 khớp tuyệt đối), kiểm tra 2.145/2.145, holdout 1.437/1.437.
+- Chạy lại thống kê nền (trước 7.653 kỳ → sau 7.656 kỳ, chỉ khác do 4 kỳ sửa, tất cả ở giai đoạn học):
+  - Chia giai đoạn: học 4.071 → 4.074; kiểm tra 2.145; holdout 1.437 (không đổi).
+  - Tần suất 27 kết quả: 206.631 → 206.712 lượt; 67/100 số đổi đếm, lớn nhất +4 (số 10: 2.126 → 2.130); χ² 108,320 (p 0,755) → 109,767 (p 0,784); thấp nhất 28: 1.935; cao nhất 62: 2.206 → 2.207. Top 10 đổi số cuối: 32 (2.127) → 10 (2.130).
+  - Giải ĐB: χ² 100,704 (p 0,567) → 100,740 (p 0,568); 5 số đổi ±1; thấp nhất 28: 56, cao nhất 36: 104, Top 10 giữ nguyên.
+  - 26 vị trí lô: χ² 103,938 (p 0,653) → 105,422 (p 0,689); thấp nhất 51: 1.867, cao nhất 62: 2.125 → 2.126; tập Top 10 không đổi.
+  - Giai đoạn học: χ² 27 kết quả 111,659 (p 0,819) → 112,366 (p 0,831), tập Top 10 không đổi.
+  - Số khác nhau trung bình mỗi kỳ 23,8429 không đổi (mốc đều 23,7657). Thiên lệch chữ số theo vị trí: vẫn 4/54 chuỗi p < 0,05 cùng 4 vị trí, χ² lớn nhất 21,090 → 21,448 (vị trí 20 hàng chục); không chuỗi nào vượt Bonferroni.
+  - Gan hiện tại Top 10 lô và Top 10 ĐB giữ nguyên (12: 18 kỳ; 98 ĐB: 670 kỳ; …). Xác suất nền toàn lịch sử: cùng 10 số, cùng thứ tự, hit +1; cửa sổ 365 kỳ giống hệt từng giá trị.
+- Kết luận: thay đổi rất nhỏ, chỉ ở giai đoạn học; kiểm tra/holdout không đổi; không có kết luận thống kê nào bị đảo chiều. Không đổi mô hình, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase.
+- Mã và bằng chứng: `research/csv-fix-apply-2026-12-24.js`, `research/baseline-stats-2026-12-24.js`, `research/session-2026-12-24-csv-fix.md`, `research/session-2026-12-24-csv-fix-verification.json`, `research/session-2026-12-24-csv-fix-audit.json`, `research/session-2026-12-24-csv-fix-baseline.json`.

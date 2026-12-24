@@ -1,0 +1,563 @@
+{
+  "sources": {
+    "csv": {
+      "dates": 7656,
+      "firstDate": "2005-10-01",
+      "lastDate": "2026-12-23",
+      "schemaIssues": 0,
+      "schemaIssueExamples": []
+    },
+    "api": {
+      "records": 7754,
+      "validDates": 7656,
+      "errors": 0,
+      "emptyDays": 98,
+      "issueExamples": []
+    }
+  },
+  "split": {
+    "learn": "2005-10-01 → 2016-12-31",
+    "valid": "2017-01-01 → 2022-12-31",
+    "holdout": "2023-01-01 → 2026-12-23"
+  },
+  "comparison": {
+    "datesCompared": 7656,
+    "drawsExact": 7644,
+    "drawsMismatch": 12,
+    "fieldsCompared": 206712,
+    "fieldMismatches": 52,
+    "byPeriod": {
+      "learn": {
+        "dates": 4074,
+        "exact": 4062,
+        "mismatchDates": 12,
+        "fieldsCompared": 109998,
+        "fieldMismatches": 52
+      },
+      "valid": {
+        "dates": 2145,
+        "exact": 2145,
+        "mismatchDates": 0,
+        "fieldsCompared": 57915,
+        "fieldMismatches": 0
+      },
+      "holdout": {
+        "dates": 1437,
+        "exact": 1437,
+        "mismatchDates": 0,
+        "fieldsCompared": 38799,
+        "fieldMismatches": 0
+      }
+    },
+    "mismatchClass": {
+      "orderOnlySamePrizeMultiset": [
+        "2005-12-31",
+        "2008-02-05",
+        "2008-12-24",
+        "2008-12-30",
+        "2009-01-02",
+        "2009-03-15",
+        "2009-03-17",
+        "2009-12-30",
+        "2010-01-12",
+        "2011-01-01",
+        "2011-08-04"
+      ],
+      "orderOnlySameOverallSet": [],
+      "valueMismatch": [
+        "2006-06-17"
+      ]
+    },
+    "csvDuplicateResultDates": [],
+    "apiDuplicateResultDates": [
+      {
+        "date": "2009-02-13",
+        "sameAs": "2006-06-17"
+      }
+    ],
+    "mismatchExamples": [
+      {
+        "date": "2005-12-31",
+        "period": "learn",
+        "field": "prize7_3",
+        "csv": "16",
+        "api2": "13",
+        "apiFull": "16",
+        "i": 25
+      },
+      {
+        "date": "2005-12-31",
+        "period": "learn",
+        "field": "prize7_4",
+        "csv": "13",
+        "api2": "16",
+        "apiFull": "13",
+        "i": 26
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "special",
+        "csv": "81",
+        "api2": "78",
+        "apiFull": "81",
+        "i": 0
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize1",
+        "csv": "18",
+        "api2": "71",
+        "apiFull": "18",
+        "i": 1
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize2_1",
+        "csv": "29",
+        "api2": "15",
+        "apiFull": "29",
+        "i": 2
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize2_2",
+        "csv": "69",
+        "api2": "76",
+        "apiFull": "69",
+        "i": 3
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize3_1",
+        "csv": "97",
+        "api2": "28",
+        "apiFull": "97",
+        "i": 4
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize3_2",
+        "csv": "08",
+        "api2": "30",
+        "apiFull": "08",
+        "i": 5
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize3_3",
+        "csv": "00",
+        "api2": "38",
+        "apiFull": "00",
+        "i": 6
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize3_4",
+        "csv": "48",
+        "api2": "47",
+        "apiFull": "48",
+        "i": 7
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize3_5",
+        "csv": "01",
+        "api2": "57",
+        "apiFull": "01",
+        "i": 8
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize3_6",
+        "csv": "30",
+        "api2": "26",
+        "apiFull": "30",
+        "i": 9
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize4_1",
+        "csv": "02",
+        "api2": "76",
+        "apiFull": "02",
+        "i": 10
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize4_2",
+        "csv": "54",
+        "api2": "02",
+        "apiFull": "54",
+        "i": 11
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize4_3",
+        "csv": "86",
+        "api2": "64",
+        "apiFull": "86",
+        "i": 12
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize4_4",
+        "csv": "42",
+        "api2": "17",
+        "apiFull": "42",
+        "i": 13
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize5_1",
+        "csv": "88",
+        "api2": "22",
+        "apiFull": "88",
+        "i": 14
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize5_2",
+        "csv": "22",
+        "api2": "74",
+        "apiFull": "22",
+        "i": 15
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize5_3",
+        "csv": "90",
+        "api2": "46",
+        "apiFull": "90",
+        "i": 16
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize5_4",
+        "csv": "07",
+        "api2": "97",
+        "apiFull": "07",
+        "i": 17
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize5_5",
+        "csv": "02",
+        "api2": "89",
+        "apiFull": "02",
+        "i": 18
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize5_6",
+        "csv": "69",
+        "api2": "54",
+        "apiFull": "69",
+        "i": 19
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize6_1",
+        "csv": "41",
+        "api2": "90",
+        "apiFull": "41",
+        "i": 20
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize6_2",
+        "csv": "59",
+        "api2": "51",
+        "apiFull": "59",
+        "i": 21
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize6_3",
+        "csv": "37",
+        "api2": "58",
+        "apiFull": "37",
+        "i": 22
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize7_1",
+        "csv": "67",
+        "api2": "90",
+        "apiFull": "67",
+        "i": 23
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize7_2",
+        "csv": "27",
+        "api2": "10",
+        "apiFull": "27",
+        "i": 24
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize7_3",
+        "csv": "88",
+        "api2": "06",
+        "apiFull": "88",
+        "i": 25
+      },
+      {
+        "date": "2006-06-17",
+        "period": "learn",
+        "field": "prize7_4",
+        "csv": "65",
+        "api2": "47",
+        "apiFull": "65",
+        "i": 26
+      },
+      {
+        "date": "2008-02-05",
+        "period": "learn",
+        "field": "prize4_3",
+        "csv": "83",
+        "api2": "55",
+        "apiFull": "83",
+        "i": 12
+      },
+      {
+        "date": "2008-02-05",
+        "period": "learn",
+        "field": "prize4_4",
+        "csv": "55",
+        "api2": "83",
+        "apiFull": "55",
+        "i": 13
+      },
+      {
+        "date": "2008-12-24",
+        "period": "learn",
+        "field": "prize3_5",
+        "csv": "60",
+        "api2": "43",
+        "apiFull": "60",
+        "i": 8
+      },
+      {
+        "date": "2008-12-24",
+        "period": "learn",
+        "field": "prize3_6",
+        "csv": "43",
+        "api2": "60",
+        "apiFull": "43",
+        "i": 9
+      },
+      {
+        "date": "2008-12-30",
+        "period": "learn",
+        "field": "prize5_5",
+        "csv": "88",
+        "api2": "22",
+        "apiFull": "88",
+        "i": 18
+      },
+      {
+        "date": "2008-12-30",
+        "period": "learn",
+        "field": "prize5_6",
+        "csv": "22",
+        "api2": "88",
+        "apiFull": "22",
+        "i": 19
+      },
+      {
+        "date": "2009-01-02",
+        "period": "learn",
+        "field": "prize7_2",
+        "csv": "38",
+        "api2": "62",
+        "apiFull": "38",
+        "i": 24
+      },
+      {
+        "date": "2009-01-02",
+        "period": "learn",
+        "field": "prize7_3",
+        "csv": "62",
+        "api2": "38",
+        "apiFull": "62",
+        "i": 25
+      },
+      {
+        "date": "2009-03-15",
+        "period": "learn",
+        "field": "prize3_3",
+        "csv": "99",
+        "api2": "74",
+        "apiFull": "99",
+        "i": 6
+      },
+      {
+        "date": "2009-03-15",
+        "period": "learn",
+        "field": "prize3_4",
+        "csv": "74",
+        "api2": "99",
+        "apiFull": "74",
+        "i": 7
+      },
+      {
+        "date": "2009-03-17",
+        "period": "learn",
+        "field": "prize6_1",
+        "csv": "41",
+        "api2": "17",
+        "apiFull": "41",
+        "i": 20
+      },
+      {
+        "date": "2009-03-17",
+        "period": "learn",
+        "field": "prize6_2",
+        "csv": "17",
+        "api2": "41",
+        "apiFull": "17",
+        "i": 21
+      },
+      {
+        "date": "2009-12-30",
+        "period": "learn",
+        "field": "prize2_1",
+        "csv": "99",
+        "api2": "15",
+        "apiFull": "99",
+        "i": 2
+      },
+      {
+        "date": "2009-12-30",
+        "period": "learn",
+        "field": "prize2_2",
+        "csv": "15",
+        "api2": "99",
+        "apiFull": "15",
+        "i": 3
+      },
+      {
+        "date": "2010-01-12",
+        "period": "learn",
+        "field": "prize2_1",
+        "csv": "75",
+        "api2": "45",
+        "apiFull": "75",
+        "i": 2
+      },
+      {
+        "date": "2010-01-12",
+        "period": "learn",
+        "field": "prize2_2",
+        "csv": "45",
+        "api2": "75",
+        "apiFull": "45",
+        "i": 3
+      },
+      {
+        "date": "2011-01-01",
+        "period": "learn",
+        "field": "prize5_5",
+        "csv": "37",
+        "api2": "30",
+        "apiFull": "37",
+        "i": 18
+      },
+      {
+        "date": "2011-01-01",
+        "period": "learn",
+        "field": "prize5_6",
+        "csv": "30",
+        "api2": "37",
+        "apiFull": "30",
+        "i": 19
+      },
+      {
+        "date": "2011-01-01",
+        "period": "learn",
+        "field": "prize6_1",
+        "csv": "14",
+        "api2": "05",
+        "apiFull": "14",
+        "i": 20
+      },
+      {
+        "date": "2011-01-01",
+        "period": "learn",
+        "field": "prize6_2",
+        "csv": "05",
+        "api2": "29",
+        "apiFull": "05",
+        "i": 21
+      },
+      {
+        "date": "2011-01-01",
+        "period": "learn",
+        "field": "prize6_3",
+        "csv": "29",
+        "api2": "14",
+        "apiFull": "29",
+        "i": 22
+      },
+      {
+        "date": "2011-08-04",
+        "period": "learn",
+        "field": "prize5_5",
+        "csv": "58",
+        "api2": "73",
+        "apiFull": "58",
+        "i": 18
+      },
+      {
+        "date": "2011-08-04",
+        "period": "learn",
+        "field": "prize5_6",
+        "csv": "73",
+        "api2": "58",
+        "apiFull": "73",
+        "i": 19
+      }
+    ]
+  },
+  "missingDates": {
+    "inCsvNotApi": 0,
+    "examplesInCsvNotApi": [],
+    "inApiNotCsvHistorical": 0,
+    "historicalGapDates": [],
+    "inApiAfterCsvLastDate": 0,
+    "datesAfterCsvLastDate": []
+  },
+  "xsktAudit": null,
+  "notes": [
+    "So sánh giá trị 2 chữ số cuối của 27 giải (ĐB, G1–G7) theo đúng thứ tự cột CSV; nguồn đối chiếu là kết quả công bố độc lập (API xosovnm, và xskt.net nếu có).",
+    "CSV dùng giá trị 2 chữ số cuối; không kiểm tra các chữ số đứng trước trong giải 3–5 chữ số.",
+    "Ngày API có mà CSV không có được báo riêng: ngày mới sau kỳ cuối CSV, và ngày trống lịch sử trong dải CSV."
+  ]
+}
