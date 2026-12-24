@@ -38,7 +38,45 @@
         38,
         35
       ]
+    },
+    {
+      "sourceDate": "2026-12-23",
+      "targetDate": "2026-12-24",
+      "dS3": 4,
+      "S": 48,
+      "centers": [
+        95,
+        47
+      ],
+      "state": "div",
+      "top10": [
+        47,
+        95,
+        46,
+        48,
+        94,
+        96,
+        45,
+        49,
+        93,
+        97
+      ],
+      "hits": 4,
+      "hitNumbers": [
+        47,
+        94,
+        45,
+        93
+      ],
+      "resultSource": "Two independently matching published XSMB result pages; canonical CSV not yet extended to 2026-12-24."
     }
   ],
-  "summary": null
+  "summary": {
+    "divDays": 1,
+    "avgHitsDiv": 4,
+    "diffVsChance": 1.6234,
+    "ci95": null,
+    "anyHitRateDiv": 1,
+    "progressToTarget": 0.003
+  }
 }
