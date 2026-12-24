@@ -1276,3 +1276,12 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Hướng B — trạng thái kỳ trước dự báo kỳ sau: 6 đặc trưng kỳ t−1 (số khác nhau, số lặp từ kỳ t−2, cặp kề, số lẻ, tổng mod 10, số kép), tách theo trung vị giai đoạn học; đầu ra: số khác nhau kỳ t và số trúng `hot10_30` kỳ t. `hot10_30` toàn mẫu: học +0,035 (p 0,084), kiểm tra +0,038 (p 0,19), holdout +0,061 (CI [−0,004; +0,126], p 0,065) — lặp lại tín hiệu yếu đã biết, chưa đủ chuẩn. Không đặc trưng nào có chênh high − low nhất quán: p nhỏ nhất trong 36 phép thử là 0,071 (`doubles_count_prev` với số khác nhau kỳ sau, giai đoạn kiểm tra; holdout p 0,37); Bonferroni 1,00.
 - Kết luận: cả hai hướng null; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase.
 - Mã, bằng chứng, báo cáo: `research/regime-hazard-2026-12-24.js`, `research/session-2026-12-24-regime-hazard.json`, `research/session-2026-12-24-regime-hazard.md`; sổ: `research/convergence-prospective-ledger.json`, `research/lag10-prospective-ledger.json`.
+
+
+## 2026-12-24 — Chấm outcome tiến cứu kỳ 24/12 từ hai nguồn độc lập
+
+- Kết quả 24/12/2026 được hai nguồn (Tradeline, cập nhật 18:35; Dongqiudi) công bố cùng bảng: ĐB 45156, toàn bộ 27 kết quả khớp. Không chèn vào CSV chuẩn; `data/xsmb-2-digits.csv` vẫn 7.656 kỳ đến 23/12.
+- Hội tụ–phân kỳ: từ kỳ nguồn 23/12, tâm [95,47], S=48; so với 20/12 S=44, ΔS3=+4 → div. Top-10 [47,95,46,48,94,96,45,49,93,97]; kỳ 24/12 trúng 4 số [47,94,45,93]. Sổ div n=1; chưa CI, không kết luận.
+- Lag-10: nguồn 14/12, Top-10 [37,74,24,61,18,69,41,19,09,25]; kỳ 24/12 trúng 3 số [74,18,25]. Sổ n=2, trung bình 2,5, chênh +0,1234 so 2,3766; CI thô [−0,838;+1,085], chưa có giá trị suy luận ở cỡ mẫu này.
+- Đây là chấm outcome tiến cứu, không phải vòng mới trong 100 phép thử. Tally giữ 85 đánh giá, 14 bị chặn, 1 không áp dụng. Không phát hành dự đoán và không thay đổi mô hình/trọng số/UI/production.
+- Báo cáo: `research/session-2026-12-24-prospective-update.md`; hai sổ tiến cứu được bổ sung target 24/12. Nguồn kết quả: Tradeline và Dongqiudi (liên kết trong báo cáo).
