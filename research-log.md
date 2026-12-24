@@ -1277,7 +1277,6 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Kết luận: cả hai hướng null; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase.
 - Mã, bằng chứng, báo cáo: `research/regime-hazard-2026-12-24.js`, `research/session-2026-12-24-regime-hazard.json`, `research/session-2026-12-24-regime-hazard.md`; sổ: `research/convergence-prospective-ledger.json`, `research/lag10-prospective-ledger.json`.
 
-<<<<<<< HEAD
 
 ## 2026-12-24 — Chấm outcome tiến cứu kỳ 24/12 từ hai nguồn độc lập
 
@@ -1286,9 +1285,8 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Lag-10: nguồn 14/12, Top-10 [37,74,24,61,18,69,41,19,09,25]; kỳ 24/12 trúng 3 số [74,18,25]. Sổ n=2, trung bình 2,5, chênh +0,1234 so 2,3766; CI thô [−0,8566;+1,1034], chưa có giá trị suy luận ở cỡ mẫu này.
 - Đây là chấm outcome tiến cứu, không phải vòng mới trong 100 phép thử. Tally giữ 85 đánh giá, 14 bị chặn, 1 không áp dụng. Không phát hành dự đoán và không thay đổi mô hình/trọng số/UI/production.
 - Báo cáo: `research/session-2026-12-24-prospective-update.md`; hai sổ tiến cứu được bổ sung target 24/12. Nguồn kết quả: Tradeline và Dongqiudi (liên kết trong báo cáo).
-=======
+
 ## 2026-12-24 — Đổi nguồn dữ liệu trang web sang CSV đã đối chiếu
 - `index.html`: `DATA_URL` đổi từ CSV upstream `khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb-2-digits.csv` sang CSV đã sửa của dự án `https://raw.githubusercontent.com/Vodanhhp/Loto/main/data/xsmb-2-digits.csv` (7.656 kỳ, 01/10/2005–23/12/2026, SHA-256 `eea0eac7c661afbf16ba68419fcf4799d7b4f81529f76e7ee7cdef9173a97267`).
 - Bộ nhớ tạm IndexedDB `xsmb` lưu thêm `source: DATA_URL` và chỉ dùng lại khi `cached.source === DATA_URL`, để dữ liệu cũ tải từ upstream trong cùng ngày không bị dùng lại.
 - Kiểm tra: fetch URL trả 200, SHA-256 trùng tệp trong kho; `parseCsv` của trang đọc ra 7.656 kỳ, 7.656 ngày duy nhất, 0 dòng lỗi, mỗi kỳ đủ 27 số; kỳ 21/09/2006 dùng bản đã sửa (ĐB 97, G7 43,37,96,77). Không đổi mô hình, trọng số, giao diện hay Supabase.
->>>>>>> c3e2af8 (web: switch DATA_URL to corrected project CSV)
