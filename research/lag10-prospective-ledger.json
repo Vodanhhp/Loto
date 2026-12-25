@@ -54,17 +54,38 @@
         25
       ],
       "resultSource": "Two independently matching published XSMB result pages; canonical CSV not yet extended to 2026-12-24."
+    },
+    {
+      "sourceDate": "2026-12-15",
+      "targetDate": "2026-12-25",
+      "top10": [
+        41,
+        82,
+        19,
+        23,
+        4,
+        60,
+        85,
+        45,
+        75,
+        71
+      ],
+      "hits": 2,
+      "hitNumbers": [
+        85,
+        71
+      ]
     }
   ],
   "summary": {
-    "draws": 2,
-    "avgHits": 2.5,
-    "diffVsChance": 0.1234,
+    "draws": 3,
+    "avgHits": 2.3333,
+    "diffVsChance": -0.0432,
     "ci95": [
-      -0.8566,
-      1.1034
+      -0.6966,
+      0.6101
     ],
     "anyHitRate": 1,
-    "progressToTarget": 0.007
+    "progressToTarget": 0.01
   }
 }
