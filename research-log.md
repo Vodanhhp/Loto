@@ -1290,3 +1290,13 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - `index.html`: `DATA_URL` đổi từ CSV upstream `khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb-2-digits.csv` sang CSV đã sửa của dự án `https://raw.githubusercontent.com/Vodanhhp/Loto/main/data/xsmb-2-digits.csv` (7.656 kỳ, 01/10/2005–23/12/2026, SHA-256 `eea0eac7c661afbf16ba68419fcf4799d7b4f81529f76e7ee7cdef9173a97267`).
 - Bộ nhớ tạm IndexedDB `xsmb` lưu thêm `source: DATA_URL` và chỉ dùng lại khi `cached.source === DATA_URL`, để dữ liệu cũ tải từ upstream trong cùng ngày không bị dùng lại.
 - Kiểm tra: fetch URL trả 200, SHA-256 trùng tệp trong kho; `parseCsv` của trang đọc ra 7.656 kỳ, 7.656 ngày duy nhất, 0 dòng lỗi, mỗi kỳ đủ 27 số; kỳ 21/09/2006 dùng bản đã sửa (ĐB 97, G7 43,37,96,77). Không đổi mô hình, trọng số, giao diện hay Supabase.
+
+
+## 2026-12-25 — Refresh source, multi-window frequency and walk-forward (không đổi mô hình)
+
+- Đọc trực tiếp `Vodanhhp/Loto/main/data/xsmb-2-digits.csv`: blob SHA `eb70378bb1f1c294a270cc354d2e9f58f481732e`, 683.997 bytes, 7.656 kỳ, 2005-10-01–2026-12-23, 28 cột. Audit thực tế: 0 dòng lỗi, 0 ngày trùng, 22 khoảng trống lịch, 98 ngày lịch không có dòng.
+- CSV dự án chưa có kỳ 24/12 dù hai nguồn web đã xác nhận bảng 24/12; kỳ 25/12 chưa có kết quả tại thời điểm tra cứu. Không chèn dữ liệu web vào CSV và không phát hành bộ số mới.
+- Chạy lại 33 vòng: 01–20, 41–46, 91–97. Walk-forward 1.000 kỳ 2024-03-21–2026-12-23, Top-10 cửa sổ 30/60/120/365/730/1825/toàn lịch sử lần lượt 2,470/2,416/2,450/2,405/2,355/2,315/2,319 hits/kỳ; chênh mức nền lý thuyết 2,3766 lần lượt +0,0934/+0,0394/+0,0734/+0,0284/−0,0216/−0,0616/−0,0576.
+- Phiên này không chạy lại bootstrap/null/permutation/đa kiểm định và không tính CI/p-value mới. Các kết quả trung bình là mô tả, không xác nhận lợi thế. Top-10 cửa sổ biến động mạnh (giao liên tiếp 5,4,3,4,4,2 số).
+- 33 vòng refresh không cộng vào tally lịch sử: giữ 85 đã đánh giá, 14 bị chặn, 1 không áp dụng. Không thay trọng số 40/25/20/15, EGM shadow 15%, thuật toán, UI, Supabase hoặc production.
+- Báo cáo và script: `research/session-2026-12-25-source-baseline-walkforward.md`, `research/session-2026-12-25-source-baseline-walkforward.js`.
