@@ -224,3 +224,10 @@ Chi tiết và mã: `research/session-2026-12-22-source-and-prospective-progress
 - 52 vòng khác giữ kết quả lịch sử từ phiên trước; không tuyên bố đã tái chạy trong phiên này.
 - 14 vòng tiếp tục bị chặn: 24–25, 27–30, 47–50, 80, 98–100. Vòng 62 không áp dụng (tautology theo định nghĩa).
 - Tally tổng lịch sử giữ nguyên: 85 đã chạy/đánh giá, 14 bị chặn, 1 không áp dụng. Không cộng trùng các lần chạy lại.
+
+
+## Refresh phiên 25/12/2026 — delta, không cộng trùng tally
+
+- Thực thi lại 33 vòng: 01–20, 41–46, 91–97 trên `data/xsmb-2-digits.csv` của chính repo main (7.656 kỳ đến 23/12; blob `eb70378bb1f1c294a270cc354d2e9f58f481732e`). Chi tiết và số đo trong `research/session-2026-12-25-source-baseline-walkforward.md`.
+- Các vòng còn lại không chạy lại trong phiên; 21–40 (ngoài 41–46), 47–50, 51–90, 98–100 tiếp tục giữ trạng thái lịch sử/bị chặn theo ledger. Không tạo kết quả mới cho các nhóm này.
+- Master tally giữ nguyên 85 đánh giá, 14 bị chặn, 1 không áp dụng. Không tăng tally vì refresh các phép đo đã có.
