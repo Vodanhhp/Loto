@@ -231,3 +231,11 @@ Chi tiết và mã: `research/session-2026-12-22-source-and-prospective-progress
 - Thực thi lại 33 vòng: 01–20, 41–46, 91–97 trên `data/xsmb-2-digits.csv` của chính repo main (7.656 kỳ đến 23/12; blob `eb70378bb1f1c294a270cc354d2e9f58f481732e`). Chi tiết và số đo trong `research/session-2026-12-25-source-baseline-walkforward.md`.
 - Các vòng còn lại không chạy lại trong phiên; 21–40 (ngoài 41–46), 47–50, 51–90, 98–100 tiếp tục giữ trạng thái lịch sử/bị chặn theo ledger. Không tạo kết quả mới cho các nhóm này.
 - Master tally giữ nguyên 85 đánh giá, 14 bị chặn, 1 không áp dụng. Không tăng tally vì refresh các phép đo đã có.
+
+
+## Delta phiên 26/12/2026
+
+- Tái chạy thực tế 27 vòng: 01–20 và 91–97. Báo cáo đầy đủ tại research/session-2026-12-26-refresh.md; script tại research/session-2026-12-26-refresh.js.
+- CSV main mới nhất tại snapshot: 7.658 kỳ đến 25/12/2026; blob 07ebb1d2c168e8bbff667151cbb310fc388ef428. Audit 0 lỗi, 0 ngày trùng, 22 gap intervals, 98 ngày lịch thiếu.
+- Kết quả 26/12 được đối chiếu từ hai nguồn ngoài, chỉ dùng prospective scoring, không chèn vào CSV chuẩn. Top-10 30 kỳ chạm 1/10 (số 93) trong kỳ đó; một kỳ không đủ kết luận.
+- Các vòng không được chạy lại vẫn giữ trạng thái lịch sử hoặc blocked; không cộng trùng. Master tally giữ 85 đánh giá, 14 blocked, vòng 62 không áp dụng.
