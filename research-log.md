@@ -1310,3 +1310,13 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Sổ tiến cứu cập nhật theo CSV mới: hội tụ–phân kỳ 3 bản ghi (25/12 `div`, nguồn 24/12 ΔS3 = +3, tâm [0, 55], trúng 2 số [56, 98]); nhóm phân kỳ 2 kỳ, trung bình 3,0 số/kỳ, chênh +0,623, CI95% [−1,337; +2,583]; lag-10 3 bản ghi (25/12 nguồn 15/12, trúng 2 số [85, 71]), trung bình 2,333, chênh −0,043, CI95% [−0,697; +0,610]. Tiến độ 2/300 và 3/300, chưa kết luận.
 - Kết luận: cả hai hướng null; không đổi thuật toán, trọng số 40/25/20/15, EGM 15%, giao diện hay Supabase.
 - Mã, dữ liệu kết quả, báo cáo: `research/append-latest-from-xosovnm-2026-12-25.js`, `research/calendar-season-2026-12-25.js`, `research/session-2026-12-25-calendar-season.json`, `research/session-2026-12-25-calendar-season.md`.
+
+
+## 2026-12-26 — refresh nguồn, baseline, walk-forward và chấm prospective
+
+- Đọc lại MODEL_CORE_PRINCIPLES, master ledger và mã phân tích. Không tìm thấy preregistration tại research/preregistration.md; không tự tạo protocol.
+- CSV main: 7.658 kỳ, 2005-10-01–2026-12-25, blob 07ebb1d2c168e8bbff667151cbb310fc388ef428, 684.175 byte, 28 cột; 0 dòng lỗi, 0 ngày trùng, 22 khoảng trống lịch/98 ngày thiếu.
+- Chạy lại 27 vòng: 01–20, 91–97. Chi tiết Top-10, walk-forward và bootstrap trong research/session-2026-12-26-refresh.md; script tái lập research/session-2026-12-26-refresh.js.
+- Walk-forward 1.000 kỳ 2024-03-23–2026-12-25, Top-10 presence unique trong 27 slot, baseline 2.3765728565; cửa sổ 30 2.469 hits/kỳ (excess +0.09243, block-30 bootstrap CI95% [+0.01643;+0.17043]); 60: 2.417 (+0.04043; [−0.04857;+0.12843]); 120: 2.448 (+0.07143; [−0.01057;+0.16143]); 365: 2.403 (+0.02643; [−0.06357;+0.11643]); 730: 2.352 (−0.02457; [−0.10357;+0.05543]); 1.825: 2.316 (−0.06057; [−0.13157;+0.01043]); all: 2.321 (−0.05557; [−0.14457;+0.03843]). Khám phá nhiều cửa sổ; chưa hiệu chỉnh family-wise/holdout độc lập.
+- 26/12: hai nguồn ngoài CSV hiển thị cùng đủ 27 giải; 25 số hai chữ số khác nhau. Top-10 30 kỳ được khóa từ CSV đến 25/12 giao kết quả một kỳ ở số 93 (1/10). Không suy diễn lợi thế từ một kỳ; không thêm outcome vào CSV canonical.
+- Tally không đổi: 85 đánh giá lịch sử, 14 bị chặn, 1 không áp dụng; 27 vòng được tái chạy trong phiên, không cộng trùng. Giữ nguyên model weights/logic/UI/production.
