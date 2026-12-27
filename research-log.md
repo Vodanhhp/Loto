@@ -1320,3 +1320,11 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Walk-forward 1.000 kỳ 2024-03-23–2026-12-25, Top-10 presence unique trong 27 slot, baseline 2.3765728565; cửa sổ 30 2.469 hits/kỳ (excess +0.09243, block-30 bootstrap CI95% [+0.01643;+0.17043]); 60: 2.417 (+0.04043; [−0.04857;+0.12843]); 120: 2.448 (+0.07143; [−0.01057;+0.16143]); 365: 2.403 (+0.02643; [−0.06357;+0.11643]); 730: 2.352 (−0.02457; [−0.10357;+0.05543]); 1.825: 2.316 (−0.06057; [−0.13157;+0.01043]); all: 2.321 (−0.05557; [−0.14457;+0.03843]). Khám phá nhiều cửa sổ; chưa hiệu chỉnh family-wise/holdout độc lập.
 - 26/12: hai nguồn ngoài CSV hiển thị cùng đủ 27 giải; 25 số hai chữ số khác nhau. Top-10 30 kỳ được khóa từ CSV đến 25/12 giao kết quả một kỳ ở số 93 (1/10). Không suy diễn lợi thế từ một kỳ; không thêm outcome vào CSV canonical.
 - Tally không đổi: 85 đánh giá lịch sử, 14 bị chặn, 1 không áp dụng; 27 vòng được tái chạy trong phiên, không cộng trùng. Giữ nguyên model weights/logic/UI/production.
+
+
+## Phiên 27/12/2026 — audit, baseline và walk-forward
+
+- Snapshot CSV 7.658 kỳ đến 25/12/2026; blob 07ebb1d2c168e8bbff667151cbb310fc388ef428. Audit 0 lỗi, 0 ngày trùng, 22 gap intervals, 98 ngày lịch thiếu.
+- Top-10 30 kỳ: 04, 97, 19, 32, 66, 08, 54, 71, 93, 01. Walk-forward 1.000 kỳ: {"30":2.349,"60":2.369,"120":2.349,"365":2.353,"730":2.32,"1825":2.318} hits/kỳ. Mức nền lý thuyết 2.37657; không có lợi thế nhất quán.
+- Chấm 27/12 từ hai nguồn độc lập: Top-10 30 kỳ giao kết quả 08, 1/10; chỉ là một kỳ đơn lẻ.
+- Không thay đổi mô hình. Master ledger giữ nguyên 85 đánh giá, 14 blocked, vòng 62 N/A; không cộng trùng. Chi tiết: research/session-2026-12-27-refresh.md.
