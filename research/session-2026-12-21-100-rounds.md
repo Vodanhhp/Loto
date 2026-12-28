@@ -239,3 +239,10 @@ Chi tiết và mã: `research/session-2026-12-22-source-and-prospective-progress
 - CSV main mới nhất tại snapshot: 7.658 kỳ đến 25/12/2026; blob 07ebb1d2c168e8bbff667151cbb310fc388ef428. Audit 0 lỗi, 0 ngày trùng, 22 gap intervals, 98 ngày lịch thiếu.
 - Kết quả 26/12 được đối chiếu từ hai nguồn ngoài, chỉ dùng prospective scoring, không chèn vào CSV chuẩn. Top-10 30 kỳ chạm 1/10 (số 93) trong kỳ đó; một kỳ không đủ kết luận.
 - Các vòng không được chạy lại vẫn giữ trạng thái lịch sử hoặc blocked; không cộng trùng. Master tally giữ 85 đánh giá, 14 blocked, vòng 62 không áp dụng.
+
+
+## Refresh phiên 28/12/2026 — delta, không cộng trùng tally
+
+- 26 vòng chạy thực tế trong phiên: 01–08, 10–20, 91–97. Vòng 09 và 21–90, 98–100 không chạy trong phiên; trạng thái chi tiết tại `research/session-2026-12-28-refresh.md`.
+- CSV main: 7.658 kỳ đến 2026-12-25, blob `07ebb1d2c168e8bbff667151cbb310fc388ef428`. Top-10 30 kỳ chấm 4/10 trên kết quả 28/12; chỉ một kỳ, không suy luận lợi thế.
+- Master tally giữ nguyên 85 đánh giá, 14 blocked, vòng 62 N/A. Không cộng trùng và không đổi mô hình.
