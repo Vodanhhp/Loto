@@ -1328,3 +1328,14 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Top-10 30 kỳ: 04, 97, 19, 32, 66, 08, 54, 71, 93, 01. Walk-forward 1.000 kỳ: {"30":2.349,"60":2.369,"120":2.349,"365":2.353,"730":2.32,"1825":2.318} hits/kỳ. Mức nền lý thuyết 2.37657; không có lợi thế nhất quán.
 - Chấm 27/12 từ hai nguồn độc lập: Top-10 30 kỳ giao kết quả 08, 1/10; chỉ là một kỳ đơn lẻ.
 - Không thay đổi mô hình. Master ledger giữ nguyên 85 đánh giá, 14 blocked, vòng 62 N/A; không cộng trùng. Chi tiết: research/session-2026-12-27-refresh.md.
+
+
+## Refresh phiên 28/12/2026 — không cộng trùng tally
+
+- Đã kiểm tra lại `MODEL_CORE_PRINCIPLES.md`, CSV chuẩn và script baseline cũ; đã tìm thấy preregistration +4 `research/cluster-dispersion-plus4-preregistered.md` và giữ nguyên protocol.
+- Snapshot CSV main: 7.658 kỳ đến 2026-12-25; blob `07ebb1d2c168e8bbff667151cbb310fc388ef428`; audit 0 dòng lỗi, 0 ngày trùng, 22 khoảng trống lịch/98 ngày thiếu.
+- Phiên này chạy 26 vòng: 01–08, 10–20, 91–97. Vòng 09 và 21–90, 98–100 không chạy trong phiên; chi tiết câu hỏi, cửa sổ, phương pháp và trạng thái trong `research/session-2026-12-28-refresh.md`.
+- Top-10 cửa sổ 30 (distinct-per-draw): 04, 32, 08, 93, 97, 19, 42, 71, 01, 03. Walk-forward 1.000 kỳ: 30=2,469; 60=2,417; 120=2,448; 365=2,403; 730=2,352; 1.825=2,316; toàn lịch sử=2,321 hits/kỳ. Baseline lý thuyết 2,37657; chưa có hiệu chỉnh đa kiểm định/holdout xác nhận trong phiên.
+- Kết quả 28/12 được đối chiếu 3 nguồn công khai; Top-10 cửa sổ 30 chạm 4/10 (03, 19, 32, 93) trong 27 giải. Chỉ là một kỳ chấm tiến cứu; không phải bằng chứng cải thiện và không nhập vào CSV chuẩn.
+- Master tally không đổi: 85 đánh giá lịch sử, 14 blocked lịch sử, vòng 62 N/A. Không cộng lần chạy lại. Không thay đổi trọng số 40/25/20/15, EGM shadow 15%, thuật toán, UI/web hoặc production; không phát hành bộ số thử nghiệm.
+- Script tái lập: `research/session-2026-12-28-refresh.js`; báo cáo: `research/session-2026-12-28-refresh.md`.
