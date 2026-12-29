@@ -1339,3 +1339,14 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Kết quả 28/12 được đối chiếu 3 nguồn công khai; Top-10 cửa sổ 30 chạm 4/10 (03, 19, 32, 93) trong 27 giải. Chỉ là một kỳ chấm tiến cứu; không phải bằng chứng cải thiện và không nhập vào CSV chuẩn.
 - Master tally không đổi: 85 đánh giá lịch sử, 14 blocked lịch sử, vòng 62 N/A. Không cộng lần chạy lại. Không thay đổi trọng số 40/25/20/15, EGM shadow 15%, thuật toán, UI/web hoặc production; không phát hành bộ số thử nghiệm.
 - Script tái lập: `research/session-2026-12-28-refresh.js`; báo cáo: `research/session-2026-12-28-refresh.md`.
+
+
+## Delta phiên 29/12/2026 — không cộng trùng tally
+
+- Kiểm tra lại `MODEL_CORE_PRINCIPLES.md`, preregistration +4 đã khóa ngày 09/12, CSV main và mã nguồn phân tích hiện có. Protocol không bị thay đổi; không đưa kết quả 29/12 vào CSV chuẩn.
+- CSV main: 7.658 kỳ, 2005-10-01–2026-12-25, 28 cột, 26 cột G1-G7; blob SHA `07ebb1d2c168e8bbff667151cbb310fc388ef428`. Audit chạy trên toàn bộ file: 0 dòng lỗi, 0 ngày trùng, 22 khoảng trống lịch/98 ngày thiếu.
+- Tái tính Top-10 distinct-per-draw: 30 kỳ = 04,32,08,93,97,19,42,01,61,71; 60 = 04,32,24,52,97,01,08,14,48,92; 120 = 04,48,24,52,75,34,14,70,53,93; 365 = 52,91,14,48,13,92,94,17,50,73; 730 = 91,14,92,09,13,75,95,24,62,52; 1.825 = 92,91,52,13,32,66,10,95,43,90.
+- Walk-forward 1.000 kỳ 2024-03-23–2026-12-25 dùng đúng 26 slot G1-G7, mức tham chiếu 2,60 hits/kỳ: 30=2,656 (+0,056); 60=2,669 (+0,069); 120=2,636 (+0,036); 365=2,634 (+0,034); 730=2,606 (+0,006); 1.825=2,580 (−0,020). Không chạy bootstrap/null/correction trong phiên này; đây là mô tả, chưa xác nhận lợi thế.
+- Kết quả XSMB 29/12/2026 được đối chiếu ba trang công khai (TTXS, XSSMN, Hệ Thống Xổ Số); ĐB 83154. Top-10 cửa sổ 30 từ snapshot CSV đến 25/12 giao với 26 kết quả G1-G7 tại 19 và 93: 2/10. Một kỳ không chứng minh lợi thế, không nhập vào CSV.
+- Delta vòng phiên này: 01–08, 10–16, 91–97 đã chạy; 09, 17–20, 21–61, 63–90, 98–100 bị chặn/chưa chạy; 62 N/A theo master ledger. Cumulative tally không đổi: 85 đánh giá, 14 blocked, 1 N/A.
+- Chi tiết: `research/session-2026-12-29-refresh.md`; mã tái lập: `research/session-2026-12-29-refresh.js`. Giữ nguyên weights 40/25/20/15, EGM shadow 15%, thuật toán, UI/web và production. Không xuất dự đoán model-level hay xác suất hiệu chuẩn.
