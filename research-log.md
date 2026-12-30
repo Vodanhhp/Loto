@@ -1350,3 +1350,13 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 - Kết quả XSMB 29/12/2026 được đối chiếu ba trang công khai (TTXS, XSSMN, Hệ Thống Xổ Số); ĐB 83154. Top-10 cửa sổ 30 từ snapshot CSV đến 25/12 giao với 26 kết quả G1-G7 tại 19 và 93: 2/10. Một kỳ không chứng minh lợi thế, không nhập vào CSV.
 - Delta vòng phiên này: 01–08, 10–16, 91–97 đã chạy; 09, 17–20, 21–61, 63–90, 98–100 bị chặn/chưa chạy; 62 N/A theo master ledger. Cumulative tally không đổi: 85 đánh giá, 14 blocked, 1 N/A.
 - Chi tiết: `research/session-2026-12-29-refresh.md`; mã tái lập: `research/session-2026-12-29-refresh.js`. Giữ nguyên weights 40/25/20/15, EGM shadow 15%, thuật toán, UI/web và production. Không xuất dự đoán model-level hay xác suất hiệu chuẩn.
+
+
+## Source refresh 2026-12-30 — no new statistical tests executed
+
+- Re-read `MODEL_CORE_PRINCIPLES.md`, the master 100-round ledger, the frozen +4 preregistration and existing analysis scripts for center motion, cross-coupling, circular-shift null and IID null.
+- Canonical CSV remains `data/xsmb-2-digits.csv`, blob `07ebb1d2c168e8bbff667151cbb310fc388ef428`, 684,175 bytes; the recorded latest draw is 2026-12-25. No CSV update or full local audit was performed in this run.
+- Public XSMB result for 2026-12-30 was checked against TheThao247, KQXSMB.live and XS3M; all show ĐB 50607 and the same 27 two-digit results. There are 23 distinct endings. This outcome is not appended to canonical CSV.
+- No repository execution checkout was available in this run, so no data-analysis script was run. Rounds are not newly marked complete; cumulative tally remains 85 evaluated, 14 blocked, 1 N/A. No new p-values, confidence intervals, baseline metrics or two-center results are claimed.
+- The frozen +4 preregistration remains unchanged; no confirmation result is claimed. Weights 40/25/20/15, EGM shadow 15%, two-center logic, UI and production remain unchanged.
+- Full detail: `research/session-2026-12-30-source-refresh.md`.
