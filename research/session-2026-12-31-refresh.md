@@ -27,7 +27,7 @@
 - 41–46: các phép tổng hợp baseline/walk-forward được chạy theo mã đã đọc; không mở rộng kết luận sang hai tâm.
 - 47–50: bị chặn, chưa chạy đầy đủ hội tụ/phân kỳ và độ nhạy.
 - 51–70: bị chặn, chưa chạy bán kính/hình dạng/chuyển cụm; vòng 62 vẫn giữ trạng thái N/A theo master ledger cũ.
-- 71–77: chạy phân tầng weekday và bảng Top-10 theo weekday theo logic script; không dùng các nhóm nhỏ để tuyên bố lợi thế dự báo. 78–80 bị chặn.
+- 71–77: chạy phân tầng weekday; mỗi nhóm có 1.093–1.095 kỳ. Kết quả Top-10 chi tiết bên dưới. Không dùng khác biệt thứ hạng làm tín hiệu dự báo khi chưa hiệu chỉnh đa kiểm định. 78–80 bị chặn.
 - 81–87: chạy bootstrap khối tròn 30 kỳ, 10,000 lần cho các chuỗi hits walk-forward, đúng seed LCG trong script. Chưa thực hiện đầy đủ IID/null, circular shift, block permutation và family-wise correction; 88–90 bị chặn.
 - 91–97: walk-forward 1,000 kỳ cuối, mỗi lần chỉ dùng dữ liệu trước kỳ mục tiêu; Top-10 tần suất hoặc EGM hiện hành. Baseline cố định 2.60 lượt/kỳ.
   - 30: 2.656 hits/kỳ; excess +0.056; block-bootstrap CI95% excess [-0.033, +0.147].
@@ -53,3 +53,15 @@
 
 ## Kết luận
 Baseline Top-10 và EGM có excess dương nhỏ ở walk-forward 1,000 kỳ, nhưng tất cả CI95% block-bootstrap đều chứa 0. Chưa có xác nhận đa kiểm định hoặc holdout độc lập. Giữ nguyên mô hình; không phát hành xác suất trúng hoặc khẳng định lợi thế. Các vòng hai tâm, chuyển động, cụm và null đầy đủ vẫn là phần nghiên cứu còn thiếu.
+
+
+### Phân tầng thứ trong tuần (71–77)
+Tính trực tiếp trên 7.660 kỳ, nhóm weekday có 1.093–1.095 kỳ mỗi nhóm; Top-10 theo tần suất từng nhóm:
+- Chủ nhật: 69, 49, 61, 03, 29, 88, 20, 57, 95, 62
+- Thứ hai: 64, 31, 52, 19, 89, 72, 32, 16, 59, 88
+- Thứ ba: 66, 71, 78, 62, 21, 36, 55, 75, 73, 26
+- Thứ tư: 59, 38, 22, 10, 62, 79, 30, 97, 53, 76
+- Thứ năm: 75, 96, 24, 83, 10, 84, 94, 35, 54, 01
+- Thứ sáu: 94, 44, 84, 86, 92, 48, 31, 54, 63, 68
+- Thứ bảy: 80, 52, 88, 76, 77, 24, 14, 10, 48, 00
+Các danh sách khác nhau về thứ hạng; đây là mô tả khám phá, chưa kiểm định tương tác weekday sau hiệu chỉnh đa kiểm định và không được dùng làm tín hiệu dự đoán.
