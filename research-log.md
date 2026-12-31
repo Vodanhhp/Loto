@@ -1419,3 +1419,15 @@ Nguồn CSV được tải lại từ nhánh main của kho khiemdoan; 7.644 k�
 
 ## Kết luận
 Baseline Top-10 và EGM có excess dương nhỏ ở walk-forward 1,000 kỳ, nhưng tất cả CI95% block-bootstrap đều chứa 0. Chưa có xác nhận đa kiểm định hoặc holdout độc lập. Giữ nguyên mô hình; không phát hành xác suất trúng hoặc khẳng định lợi thế. Các vòng hai tâm, chuyển động, cụm và null đầy đủ vẫn là phần nghiên cứu còn thiếu.
+
+
+### Phân tầng thứ trong tuần (71–77)
+Tính trực tiếp trên 7.660 kỳ, nhóm weekday có 1.093–1.095 kỳ mỗi nhóm; Top-10 theo tần suất từng nhóm:
+- Chủ nhật: 69, 49, 61, 03, 29, 88, 20, 57, 95, 62
+- Thứ hai: 64, 31, 52, 19, 89, 72, 32, 16, 59, 88
+- Thứ ba: 66, 71, 78, 62, 21, 36, 55, 75, 73, 26
+- Thứ tư: 59, 38, 22, 10, 62, 79, 30, 97, 53, 76
+- Thứ năm: 75, 96, 24, 83, 10, 84, 94, 35, 54, 01
+- Thứ sáu: 94, 44, 84, 86, 92, 48, 31, 54, 63, 68
+- Thứ bảy: 80, 52, 88, 76, 77, 24, 14, 10, 48, 00
+Các danh sách khác nhau về thứ hạng; đây là mô tả khám phá, chưa kiểm định tương tác weekday sau hiệu chỉnh đa kiểm định và không được dùng làm tín hiệu dự đoán.
