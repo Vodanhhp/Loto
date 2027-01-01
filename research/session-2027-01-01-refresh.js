@@ -1,0 +1,21 @@
+// Reproducible LotoLab refresh, 2027-01-01.
+// Run: node research/session-2027-01-01-refresh.js /path/to/xsmb-2-digits.csv
+// No network, file writes, model/UI/production changes.
+const fs=require("fs"),file=process.argv[2];if(!file)throw Error("Pass xsmb-2-digits.csv");
+const lines=fs.readFileSync(file,"utf8").trim().split(/\r?\n/),header=lines.shift().split(","),ix=Object.fromEntries(header.map((x,i)=>[x,i])),keys=header.filter(x=>/^prize[1-7]/.test(x));
+const rows=lines.map((s,n)=>{const c=s.split(",");return {line:n+2,date:c[ix.date],special:Number(c[ix.special]),values:keys.map(k=>Number(c[ix[k]]))};});
+const valid=rows.filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.values.length===26&&r.values.every(v=>Number.isInteger(v)&&v>=0&&v<=99)&&Number.isInteger(r.special)&&r.special>=0&&r.special<=99);
+if(valid.length!==rows.length)throw Error("Invalid row; stop without filtering.");for(let i=1;i<valid.length;i++)if(valid[i].date<=valid[i-1].date)throw Error("Dates not strictly increasing.");
+function top(h,w){const c=Array(100).fill(0);for(const r of h.slice(-w))for(const v of r.values)c[v]++;return c.map((n,v)=>({n,v})).sort((a,b)=>b.n-a.n||a.v-b.v).slice(0,10).map(x=>x.v);}
+const unique=r=>[...new Set(r.values)];
+function egm(h){const H=h.slice(-365),m=H.length,d=Math.pow(.5,1/45),e=Array(100).fill(0),recent=Array(100).fill(0),last=Array(100).fill(-1);let total=0;for(let i=0;i<m;i++){const w=Math.pow(d,m-1-i);total+=w;for(const v of unique(H[i])){e[v]+=w;if(i>=m-10)recent[v]++;last[v]=i;}}const gaps=last.map(x=>x<0?m:m-1-x),avg=Math.max(1,gaps.reduce((a,b)=>a+b,0)/100);return Array.from({length:100},(_,v)=>({v,s:.6*e[v]/total+.2*recent[v]/10+.2*Math.min(1,gaps[v]/(avg*3))})).sort((a,b)=>b.s-a.s||a.v-b.v).slice(0,10).map(x=>x.v);}
+const dates=valid.map(r=>r.date),gaps=[];for(let i=1;i<dates.length;i++){const d=(Date.parse(dates[i]+"T00:00:00Z")-Date.parse(dates[i-1]+"T00:00:00Z"))/86400000;if(d>1)gaps.push(d-1);}
+const windows=[30,60,120,365,730,1825],tops=[...windows,valid.length].map(w=>({window:w,numbers:top(valid,w)})),overlap=tops.slice(0,-1).map((x,i)=>{const a=new Set(x.numbers),b=new Set(tops[i+1].numbers),n=[...a].filter(v=>b.has(v)).length;return {a:x.window,b:tops[i+1].window,intersection:n,jaccard:n/(20-n)};});
+const nEval=1000,start=valid.length-nEval,baseline=2.6,series={};for(const w of [...windows,"EGM"]){const hits=[];for(let t=start;t<valid.length;t++){const h=valid.slice(0,t),s=new Set(w==="EGM"?egm(h):top(h,w));hits.push(valid[t].values.filter(v=>s.has(v)).length);}series[w]=hits;}
+let seed=20261221;function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;}function mean(a){return a.reduce((s,x)=>s+x,0)/a.length;}
+function blockCI(a,reps=10000,block=30){const out=[];for(let b=0;b<reps;b++){let s=0,n=0;while(n<a.length){const st=Math.floor(random()*a.length);for(let j=0;j<block&&n<a.length;j++,n++)s+=a[(st+j)%a.length];}out.push(s/a.length-baseline);}out.sort((x,y)=>x-y);return [out[Math.floor(.025*reps)],out[Math.floor(.975*reps)]];}
+const walkForward=Object.fromEntries(Object.entries(series).map(([k,a])=>[k,{meanHits:mean(a),excess:mean(a)-baseline,ci95:blockCI(a)}]));
+const weekday=Array.from({length:7},()=>({draws:0,counts:Array(100).fill(0)}));for(const r of valid){const d=new Date(r.date+"T00:00:00Z").getUTCDay();weekday[d].draws++;for(const v of r.values)weekday[d].counts[v]++;}
+const weekdayTop=weekday.map((x,day)=>({day,draws:x.draws,top10:x.counts.map((n,v)=>({n,v})).sort((a,b)=>b.n-a.n||a.v-b.v).slice(0,10).map(x=>x.v)}));
+const anchors=valid.filter((r,i)=>r.date>"2026-12-09"&&i+4<valid.length);
+console.log(JSON.stringify({rows:rows.length,valid:valid.length,first:dates[0],last:dates.at(-1),columns:header.length,valueColumns:keys.length,invalid:rows.length-valid.length,duplicateDates:dates.length-new Set(dates).size,gapCount:gaps.length,missingCalendarDays:gaps.reduce((a,b)=>a+b,0),topWindows:tops,overlap,walkForward:{from:dates[start],to:dates.at(-1),n:nEval,baseline,results:walkForward},weekdayTop,plus4:{eligibleAnchors:anchors.length,first:anchors[0]?.date,last:anchors.at(-1)?.date,confirmationOutcomesInspected:false},currentTop30:top(valid,30),currentEGM:egm(valid)},null,2));
