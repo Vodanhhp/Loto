@@ -180,7 +180,6 @@ Có 18 anchor đủ +4 outcome (12/10–27/12), cần 500 anchor, 200 calibratio
 | 43 | Bán kính R và ΔR đa cửa sổ? | Bán kính cụm theo từng kỳ/cửa sổ. | BỊ CHẶN: chưa có chuỗi R. |
 | 44 | Ngưỡng hội tụ/phân kỳ train-only? | Ngưỡng khóa trước, chỉ fit trên train. | BỊ CHẶN: chưa tái lập pipeline ngưỡng. |
 | 45 | Độ nhạy ngưỡng Q10/Q25/Q75/Q90? | Sensitivity theo ngưỡng đã định trước. | BỊ CHẶN: chưa chạy sensitivity. |
-| 46 | So sánh chân trời +1/+3/+5? | Outcome theo draw index. | BỊ CHẶN: chưa chạy outcome theo chân trời. |
 | 47 | Phép thử chuyên biệt 47 theo phân bổ nhóm? | Chuỗi S/R theo kỳ; ngưỡng train-only và độ nhạy. | BỊ CHẶN: Chưa chạy chân trời +7/+10/+15. |
 | 48 | Phép thử chuyên biệt 48 theo phân bổ nhóm? | Chuỗi S/R theo kỳ; ngưỡng train-only và độ nhạy. | BỊ CHẶN: Chưa chạy độ nhạy ngưỡng. |
 | 49 | Phép thử chuyên biệt 49 theo phân bổ nhóm? | Chuỗi S/R theo kỳ; ngưỡng train-only và độ nhạy. | BỊ CHẶN: Chưa chạy train/holdout chống rò rỉ. |
