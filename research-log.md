@@ -1442,3 +1442,16 @@ Các danh sách khác nhau về thứ hạng; đây là mô tả khám phá, ch�
 - Không tải được snapshot CSV gốc mới trong runtime và không có checkout để chạy mã phân tích. Vì vậy 0/100 vòng thực thi mới; tất cả vòng 01–100 được ghi rõ câu hỏi/phương pháp và lý do bị chặn trong `research/session-2027-01-01-automation-refresh.md`. Vòng 62 giữ N/A theo định nghĩa lịch sử, không tính là chạy mới.
 - Không tạo số liệu, p-value, CI, calibration hoặc bộ số dự đoán. Không cộng vào tally lịch sử 85 đánh giá / 14 bị chặn / 1 N/A.
 - Không đổi trọng số 40/25/20/15, EGM shadow 15%, thuật toán, UI hoặc production.
+
+
+## 2027-01-01 — Refresh dữ liệu, baseline và walk-forward
+
+- CSV nguồn: khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb-2-digits.csv; blob SHA `85f4f3122091bf22b32fe68bb840ec299360e456`; 684438 ký tự; 7661 kỳ hợp lệ (2005-10-01–2026-12-31), 28 cột, 26 vị trí G1–G7; 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống lịch / 101 ngày lịch thiếu.
+- Kết quả 01/01/2027 đối chiếu ba nguồn: ĐB 62747, đủ 27 kết quả. Không chèn kỳ này vào CSV snapshot.
+- Top-10 nhiều cửa sổ đã tái lập. Walk-forward 1.000 kỳ (2024-03-29–2026-12-31), train-only; circular moving-block bootstrap block 30, 10.000 lần, seed 20261221. Hits/kỳ (CI95% phần vượt 2,60): 30=2.634 [-0.071,0.142]; 60=2.692 [-0.014,0.204]; 120=2.649 [-0.053,0.154]; 365=2.686 [-0.016,0.189]; 730=2.627 [-0.066,0.116]; 1825=2.592 [-0.101,0.084]; EGM=2.69 [-0.012,0.194]. Tất cả CI chứa 0.
+- Weekday: mỗi tầng 1.093–1.096 kỳ; đã thống kê mô tả, chưa kiểm định khác biệt/hiệu chỉnh đa kiểm định.
+- Top-10 30 kỳ đến 31/12: 97, 04, 19, 08, 63, 66, 93, 32, 39, 81. EGM shadow 60/20/20: 52, 92, 33, 93, 81, 73, 08, 43, 84, 61. Cả hai có 2/26 lượt vị trí trong kỳ 01/01; chỉ một kỳ, không phải bằng chứng xác nhận.
+- Preregistration +4: 18 anchor đủ outcome +4 (2026-12-10–2026-12-27); cần 500 anchor (200 calibration + 300 confirmation). Không xem confirmation.
+- Sổ 100 vòng phiên: 38 đã thực thi, 61 bị chặn, 1 N/A (vòng 62). Đã chạy 01–10, 11–19, 41–46, 71,75,77,79,85,91–97,100. Chi tiết ở research/session-2027-01-01-refresh.md. Không cộng vào tally lịch sử master ledger.
+- Không thay đổi trọng số 40/25/20/15, EGM shadow 15%, thuật toán hai tâm, UI hoặc production. Không có bằng chứng holdout đủ mạnh để thay đổi mô hình.
+- Mã tái lập: research/session-2027-01-01-refresh.js.
