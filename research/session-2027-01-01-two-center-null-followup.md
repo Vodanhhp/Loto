@@ -74,8 +74,8 @@ Top-10 tần suất theo cửa sổ (đếm lượt xuất hiện trên 26 vị 
 
 | Cửa sổ | Top-10 |
 |---:|---|
-| 30 | 97, 04, 19, 08, 63, 66, 93, 32, 39, 81 |
-| 60 | 04, 32, 14, 63, 94, 97, 24, 92, 93, 01 |
+| 30 | Hai tâm có cải thiện dự báo ngoài mẫu? |
+| 60 | Tóm tắt hình học có được bootstrap? |
 | 120 | 04, 24, 14, 75, 34, 48, 53, 97, 06, 63 |
 | 365 | 52, 91, 14, 92, 32, 17, 94, 09, 34, 60 |
 | 730 | 91, 14, 92, 32, 94, 75, 09, 62, 53, 60 |
@@ -88,8 +88,8 @@ Walk-forward 1.000 kỳ, 2024-03-29 đến 2026-12-31; mỗi kỳ chỉ dùng l�
 
 | Cửa sổ | Hits/kỳ | Excess |
 |---:|---:|---:|
-| 30 | 2,634 | +0,034 |
-| 60 | 2,692 | +0,092 |
+| 30 | Hai tâm có cải thiện dự báo ngoài mẫu? | +0,034 |
+| 60 | Tóm tắt hình học có được bootstrap? | +0,092 |
 | 120 | 2,649 | +0,049 |
 | 365 | 2,686 | +0,086 |
 | 730 | 2,627 | +0,027 |
@@ -133,13 +133,13 @@ Protocol vẫn khóa 500 anchor: 200 calibration + 300 confirmation; horizon +4;
 | 21 | Fit hai cụm cung tròn trên mỗi kỳ? | 7.661 kỳ, 26 vị trí G1–G7 | Hai đoạn liên tiếp trên vòng 00–99, tối thiểu SSE trong cụm | ĐÃ CHẠY; tạo 7.661 cặp tâm và thành viên. |
 | 22 | Tâm cuối chuỗi là gì? | Kỳ 31/12/2026 | Ghép nhãn theo tổng khoảng cách vòng tròn tối thiểu | Tâm cuối: 19,333 và 64,636. |
 | 23 | Khoảng cách hai tâm có ổn định? | Toàn bộ chuỗi | Khoảng cách vòng tròn S_t; trung bình và SD | Mean S=45,4492; SD=3,4342. |
-| 24 | Phép thử chuyên biệt số 24 | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy lại fit trên từng cửa sổ riêng. |
-| 25 | Phép thử chuyên biệt số 25 | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy lại fit trên các cửa sổ dài. |
+| 24 | Tâm có ổn định trên cửa sổ 30/60/120? | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy lại fit trên từng cửa sổ riêng. |
+| 25 | Tâm có ổn định trên cửa sổ 365/730/1.825? | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy lại fit trên các cửa sổ dài. |
 | 26 | Ghép nhãn tâm có được áp dụng nhất quán? | Mỗi cặp kỳ liên tiếp | So sánh assignment trực tiếp/đảo nhãn theo tổng khoảng cách | ĐÃ CHẠY; chọn assignment có tổng khoảng cách nhỏ hơn. |
-| 27 | Phép thử chuyên biệt số 27 | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa perturb từng vị trí. |
-| 28 | Phép thử chuyên biệt số 28 | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa kiểm tra nhiều đường cắt/khởi tạo. |
-| 29 | Phép thử chuyên biệt số 29 | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa so circular mean/medoid. |
-| 30 | Phép thử chuyên biệt số 30 | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có xác nhận dự báo độc lập. |
+| 27 | Leave-one-position-out có làm đổi tâm? | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa perturb từng vị trí. |
+| 28 | Fit có nhạy với đường cắt vòng? | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa kiểm tra nhiều đường cắt/khởi tạo. |
+| 29 | Circular mean so với medoid có khác biệt? | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa so circular mean/medoid. |
+| 30 | Hai tâm có cải thiện dự báo ngoài mẫu? | Chuỗi hai tâm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có xác nhận dự báo độc lập. |
 | 31 | Vận tốc có dấu của hai tâm? | 7.660 chuyển tiếp | Dịch chuyển vòng ngắn nhất trong [-50,50) | ĐÃ TÍNH; mean |v1|=12,7916; mean |v2|=12,8414. |
 | 32 | Tỷ lệ hai tâm cùng hướng? | 7.660 chuyển tiếp | Đếm v1*v2>0 | 87,598%; không diễn giải riêng là tín hiệu. |
 | 33 | Tương quan vận tốc cùng kỳ? | 7.660 chuyển tiếp | Pearson(v1,v2) | r=0,857490. |
@@ -151,64 +151,64 @@ Protocol vẫn khóa 500 anchor: 200 calibration + 300 confirmation; horizon +4;
 | 39 | Lag +6 đến +8 có tín hiệu? | Lag +6/+7/+8 | Cross-correlation signed/magnitude | Signed r lần lượt -0,004962; 0,005858; -0,001431; magnitude gần 0. |
 | 40 | Lag +9/+10 có tín hiệu? | Lag +9/+10 | Cross-correlation signed/magnitude | Signed r=-0,027823 và -0,013658; không có hiệu ứng lớn. |
 | 41 | Khoảng cách tâm S có phân bố ra sao? | 7.661 kỳ | Khoảng cách vòng tròn hai tâm | Mean 45,4492; SD 3,4342. |
-| 42 | Phép thử chuyên biệt số 42 | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa xuất phân phối ΔS/quantile trong pipeline này. |
+| 42 | Phân phối biến thiên khoảng cách ΔS? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa xuất phân phối ΔS/quantile trong pipeline này. |
 | 43 | Bán kính/độ rộng cụm điển hình? | 2 cụm × 7.661 kỳ | RMS circular width và max circular radius | Mean width=12,2299; mean radius=21,5794. |
-| 44 | Phép thử chuyên biệt số 44 | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa khóa ngưỡng train-only theo protocol. |
-| 45 | Phép thử chuyên biệt số 45 | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy độ nhạy ngưỡng. |
-| 46 | Độ bền tâm trên cửa sổ 30? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy outcome horizon. |
-| 47 | Độ bền tâm trên cửa sổ 60/120? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy horizon dài. |
-| 48 | Độ bền tâm trên cửa sổ 365/730/1825? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa fit/đối chiếu nhiều cửa sổ. |
-| 49 | Leave-one-position-out có đổi tâm? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy audit leakage của ngưỡng. |
-| 50 | Tâm circular mean so với medoid? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có confirmation holdout. |
+| 44 | Ngưỡng hội tụ/phân kỳ có được học trên train-only? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa khóa ngưỡng train-only theo protocol. |
+| 45 | Kết quả nhạy thế nào với Q10/Q25/Q75/Q90? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy độ nhạy ngưỡng. |
+| 46 | Dự báo tại horizon +1/+3/+5? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy outcome horizon. |
+| 47 | Dự báo tại horizon +7/+10/+15? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy horizon dài. |
+| 48 | Kết quả có ổn định qua các cửa sổ train? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa fit/đối chiếu nhiều cửa sổ. |
+| 49 | Có rò rỉ dữ liệu trong việc chọn ngưỡng? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy audit leakage của ngưỡng. |
+| 50 | Hội tụ/phân kỳ có vượt baseline trên confirmation? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có confirmation holdout. |
 | 51 | Độ rộng cụm trung bình? | 15.322 cụm | RMS circular distance tới tâm cụm | 12,2299 đơn vị vòng tròn. |
 | 52 | Bán kính cực đại trung bình? | 15.322 cụm | Max circular distance tới tâm | 21,5794 đơn vị vòng tròn. |
-| 53 | Tâm có ổn định theo phân tầng giải? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa đo cân bằng số thành viên. |
-| 54 | Có thể xác nhận hai tâm dự báo? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa đo cân bằng radius giữa hai cụm. |
+| 53 | Hai cụm có cân bằng số thành viên? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa đo cân bằng số thành viên. |
+| 54 | Bán kính hai cụm có mất cân bằng? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa đo cân bằng radius giữa hai cụm. |
 | 55 | Turnover thành viên có lớn không? | Hai cụm qua 7.660 chuyển tiếp | 1−Jaccard giữa tập thành viên đã ghép nhãn | Mean turnover=0,893473; thành viên thay đổi mạnh. |
 | 56 | Jaccard thành viên giữ lại? | Hai cụm qua 7.660 chuyển tiếp | Jaccard membership theo từng cụm | Mean Jaccard=0,106527; không có bằng chứng cụm giữ thành viên bền. |
-| 57 | Ngưỡng hội tụ/phân kỳ train-only? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy null cho turnover. |
-| 58 | Ngưỡng Q10/Q25/Q75/Q90 có bền? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa perturb membership/đường cắt. |
-| 59 | Horizon +1/+3/+5? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa so hình dạng giữa cửa sổ. |
-| 60 | Horizon +7/+10/+15? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có tổng hợp bootstrap hình học. |
-| 61 | Đối chiếu nhiều cửa sổ huấn luyện? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy trong phiên này; không tính hoàn thành. |
-| 62 | Kiểm tra chọn ngưỡng có rò rỉ? | Membership theo thời gian | Phép thử tương ứng theo preregistration | N/A theo định nghĩa lịch sử: +1 là tautology; không tính chạy mới. |
-| 63 | Có lặp lại trên holdout độc lập? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy survival sau +2. |
-| 64 | Có đủ điều kiện xác nhận hội tụ/phân kỳ? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy survival sau +3. |
-| 65 | Tóm tắt bằng chứng hội tụ? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa tính return-to-old-cluster. |
-| 66 | Chênh lệch width giữa cụm hẹp/rộng? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa ước lượng thời gian tái xuất hiện. |
-| 67 | Cân bằng kích thước cụm? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa phân tích chuyển cụm theo từng số. |
-| 68 | Cân bằng bán kính? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa phân tích cụm hẹp/rộng. |
-| 69 | Turnover có vượt null? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có holdout chuyển cụm. |
-| 70 | Độ nhạy membership theo ngưỡng? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có block null cho switching. |
-| 71 | Hình dạng cụm theo cửa sổ? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: không tái chạy phân tầng prize-position trong phiên này. |
-| 72 | Tính ổn định thành viên qua thời gian? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: không tái chạy G1/G2. |
-| 73 | So sánh cluster với random partition? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: không tái chạy G3/G4. |
-| 74 | Bootstrap độ bất định width/radius? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: không tái chạy G5/G6/G7. |
-| 75 | Tóm tắt hình học cụm? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: không lập lại bảng cỡ mẫu vị trí trong phiên này. |
-| 76 | Tỷ lệ chuyển cụm theo số? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy tương tác số×vị trí. |
-| 77 | Kiểm tra tautology của vòng 62? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: weekday chỉ có kết quả phiên trước; không tính là chạy mới. |
-| 78 | Giữ cụm sau +2? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa kiểm định khác biệt weekday. |
-| 79 | Giữ cụm sau +3? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa áp dụng ngưỡng cỡ mẫu cho tầng. |
-| 80 | Quay lại cụm cũ? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có p-value phân tầng mới để hiệu chỉnh. |
+| 57 | Turnover thành viên có vượt null? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy null cho turnover. |
+| 58 | Membership có nhạy với perturbation? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa perturb membership/đường cắt. |
+| 59 | Hình dạng cụm thay đổi theo cửa sổ? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa so hình dạng giữa cửa sổ. |
+| 60 | Tóm tắt hình học có được bootstrap? | Hình học cụm | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có tổng hợp bootstrap hình học. |
+| 61 | Tỷ lệ chuyển cụm theo từng số? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy trong phiên này; không tính hoàn thành. |
+| 62 | Kiểm tra tautology theo định nghĩa lịch sử? | Membership theo thời gian | Phép thử tương ứng theo preregistration | N/A theo định nghĩa lịch sử: +1 là tautology; không tính chạy mới. |
+| 63 | Membership giữ được sau +2 kỳ? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy survival sau +2. |
+| 64 | Membership giữ được sau +3 kỳ? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy survival sau +3. |
+| 65 | Số có quay lại cụm cũ không? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa tính return-to-old-cluster. |
+| 66 | Thời gian tái xuất hiện sau khi rời cụm? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa ước lượng thời gian tái xuất hiện. |
+| 67 | Chuyển cụm khác nhau giữa các số? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa phân tích chuyển cụm theo từng số. |
+| 68 | Cụm hẹp và rộng có khác nhau? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa phân tích cụm hẹp/rộng. |
+| 69 | Chuyển cụm có giữ trên holdout? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có holdout chuyển cụm. |
+| 70 | Switching có vượt block null? | Membership theo thời gian | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có block null cho switching. |
+| 71 | Tần suất theo giải/vị trí G1–G7? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: không tái chạy phân tầng prize-position trong phiên này. |
+| 72 | Khác biệt G1 so với G2? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: không tái chạy G1/G2. |
+| 73 | Khác biệt G3 so với G4? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: không tái chạy G3/G4. |
+| 74 | Khác biệt G5/G6/G7? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: không tái chạy G5/G6/G7. |
+| 75 | Cỡ mẫu từng phân tầng đủ lớn? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: không lập lại bảng cỡ mẫu vị trí trong phiên này. |
+| 76 | Tương tác số × vị trí có tồn tại? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy tương tác số×vị trí. |
+| 77 | Top-10 weekday trên snapshot hiện tại? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: weekday chỉ có kết quả phiên trước; không tính là chạy mới. |
+| 78 | Khác biệt weekday có ý nghĩa? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa kiểm định khác biệt weekday. |
+| 79 | Chỉ giữ tầng đủ cỡ mẫu? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa áp dụng ngưỡng cỡ mẫu cho tầng. |
+| 80 | Hiệu chỉnh đa kiểm định phân tầng? | G1–G7/weekday | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có p-value phân tầng mới để hiệu chỉnh. |
 | 81 | Tương quan cùng kỳ có vượt null hình học IID? | 2.000 cặp độc lập; mỗi vế 26 số uniform 00–99 | Fit hai cụm và ghép nhãn y hệt dữ liệu; so tương quan vận tốc | Null r=0,856165; tỷ lệ cùng hướng=88,3%, gần quan sát r=0,857490 và 87,598%; tương quan lớn chủ yếu do hình học/ghép nhãn. |
 | 82 | Lag cross-coupling có vượt circular-shift? | Lag 0–10; 1.000 circular shifts, offset ≥30; seed 20270101 | Hai phía; 22 phép thử, Holm | Lag 0 p=0,000999 (Holm=0,021978) nhưng bị giải thích bởi IID fit+match null; lag +1 p=0,004995 (Holm=0,099900), không còn ý nghĩa sau Holm. |
 | 83 | Đã hiệu chỉnh đa kiểm định cho lag profile? | 22 kiểm định signed/magnitude lag 0–10 | Holm step-down | Đã chạy; chỉ lag 0 qua Holm, nhưng không qua đối chứng hình học IID. |
-| 84 | So sánh chuyển cụm ở holdout? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy block permutation. |
-| 85 | Chuyển cụm có vượt block null? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy block bootstrap cho cluster outcomes. |
-| 86 | Tần suất theo giải/vị trí? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy null end-to-end. |
-| 87 | So sánh G1/G2? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có null distribution cho cluster endpoints. |
-| 88 | So sánh G3/G4? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có họ p-value khác để Holm. |
-| 89 | So sánh G5/G6/G7? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy max-T/FWER. |
-| 90 | Cỡ mẫu từng tầng? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có kết quả null suite đầy đủ. |
+| 84 | Block permutation theo khối ngày? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy block permutation. |
+| 85 | Moving-block bootstrap cho cluster endpoint? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy block bootstrap cho cluster outcomes. |
+| 86 | Null end-to-end có lặp lại bước chọn sự kiện? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy null end-to-end. |
+| 87 | Thống kê quan sát có vượt null distribution? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có null distribution cho cluster endpoints. |
+| 88 | Holm cho họ kiểm định bổ sung? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có họ p-value khác để Holm. |
+| 89 | Max-T/FWER cho toàn họ phép thử? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy max-T/FWER. |
+| 90 | Có thể kết luận cụm vượt ngẫu nhiên? | Null/permutation | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có kết quả null suite đầy đủ. |
 | 91 | Walk-forward Top-10 30 kỳ? | 1.000 kỳ 2024-03-29–2026-12-31 | Train-only; top-10 tần suất 30 kỳ trước mỗi kỳ mục tiêu | 2,634 lượt/kỳ; +0,034 so mốc 2,60. |
 | 92 | Walk-forward 60/120? | Cùng 1.000 kỳ | Train-only, 60 và 120 kỳ | 2,692 và 2,649 lượt/kỳ; +0,092 và +0,049. |
 | 93 | Walk-forward 365/730/1825? | Cùng 1.000 kỳ | Train-only | 2,686; 2,627; 2,592 lượt/kỳ; excess +0,086; +0,027; -0,008. |
 | 94 | So sánh mức nền? | 26 vị trí G1–G7 mỗi kỳ | Reference 26×0,10=2,60 lượt/kỳ | Một số cửa sổ cao hơn mô tả, nhưng chưa hiệu chỉnh family-wise trong lượt chạy này. |
 | 95 | Holdout theo thời gian có tránh rò rỉ? | 1.000 kỳ cuối | Mỗi kỳ chỉ dùng các kỳ đứng trước | Có; khoảng đánh giá 2024-03-29–2026-12-31. |
-| 96 | IID null giữ cấu trúc trong kỳ? | Walk-forward/holdout | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có xác suất dự báo đã hiệu chuẩn để tính Brier. |
-| 97 | Circular shift trên membership? | Walk-forward/holdout | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có forecast probabilities/reliability bins. |
-| 98 | Block permutation theo khối ngày? | Walk-forward/holdout | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy paired holdout giữa baseline và mô hình mở rộng. |
-| 99 | Moving-block bootstrap cho cluster? | Walk-forward/holdout | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa đủ kết quả các nhóm để tổng hợp xác nhận. |
+| 96 | Brier score với forecast probabilities? | Walk-forward/holdout | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có xác suất dự báo đã hiệu chuẩn để tính Brier. |
+| 97 | Reliability/calibration curve? | Walk-forward/holdout | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa có forecast probabilities/reliability bins. |
+| 98 | Paired holdout baseline so với mô hình mở rộng? | Walk-forward/holdout | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa chạy paired holdout giữa baseline và mô hình mở rộng. |
+| 99 | Tổng hợp bằng chứng sau đa kiểm định? | Walk-forward/holdout | Phép thử tương ứng theo preregistration | BỊ CHẶN: chưa đủ kết quả các nhóm để tổng hợp xác nhận. |
 | 100 | Null end-to-end có lặp bước chọn sự kiện? | Walk-forward/holdout | Phép thử tương ứng theo preregistration | BỊ CHẶN: không đủ bằng chứng holdout để phát hành bộ số mô hình. |
 
 ## 6. Kết luận và quyết định
