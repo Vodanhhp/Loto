@@ -1,4 +1,4 @@
-| 46 | So sánh chân trời +1/+3/+5? | Outcome ở các chân trời theo draw index. | BỊ CHẶN: chưa chạy outcome theo chân trời. |
+| 46 | So sánh chân trời +1/+3/+5? | Outcome theo draw index. | BỊ CHẶN: chưa chạy outcome theo chân trời. |
 
 Repository Vodanhhp/Loto, branch main. Đã đọc MODEL_CORE_PRINCIPLES.md, research-log.md, master ledger 21/12 và preregistration cluster-dispersion-plus4. Không sửa trọng số 40/25/20/15, EGM shadow 15%, thuật toán hai tâm, UI hoặc production.
 
@@ -175,12 +175,12 @@ Có 18 anchor đủ +4 outcome (12/10–27/12), cần 500 anchor, 200 calibratio
 
 | Vòng | Câu hỏi | Dữ liệu/cửa sổ và phương pháp | Kết quả hoặc lý do bị chặn |
 |---:|---|---|---|
-| 41 | Giao Top-10 cửa sổ liền kề? | Cặp cửa sổ 30/60; intersection/Jaccard. | ĐÃ CHẠY: giao 5, J=0.3333. |
-| 42 | Giao Top-10 cửa sổ liền kề? | Cặp cửa sổ 60/120; intersection/Jaccard. | ĐÃ CHẠY: giao 5, J=0.3333. |
-| 43 | Giao Top-10 cửa sổ liền kề? | Cặp cửa sổ 120/365; intersection/Jaccard. | ĐÃ CHẠY: giao 2, J=0.1111. |
-| 44 | Giao Top-10 cửa sổ liền kề? | Cặp cửa sổ 365/730; intersection/Jaccard. | ĐÃ CHẠY: giao 7, J=0.5385. |
-| 45 | Giao Top-10 cửa sổ liền kề? | Cặp cửa sổ 730/1825; intersection/Jaccard. | ĐÃ CHẠY: giao 4, J=0.2500. |
-| 46 | Giao Top-10 cửa sổ liền kề? | Cặp cửa sổ 1825/7661; intersection/Jaccard. | ĐÃ CHẠY: giao 4, J=0.2500. |
+| 41 | Độ hội tụ/phân kỳ đa cửa sổ? | Chuỗi khoảng cách hai tâm S trên các cửa sổ. | BỊ CHẶN: chưa chạy fit hai tâm/chuỗi S trên snapshot này. |
+| 42 | Biến thiên ΔS theo nhiều cửa sổ? | Chuỗi S theo thời gian, các cửa sổ định trước. | BỊ CHẶN: chưa có chuỗi S. |
+| 43 | Bán kính R và ΔR đa cửa sổ? | Bán kính cụm theo từng kỳ/cửa sổ. | BỊ CHẶN: chưa có chuỗi R. |
+| 44 | Ngưỡng hội tụ/phân kỳ train-only? | Ngưỡng khóa trước, chỉ fit trên train. | BỊ CHẶN: chưa tái lập pipeline ngưỡng. |
+| 45 | Độ nhạy ngưỡng Q10/Q25/Q75/Q90? | Sensitivity theo ngưỡng đã định trước. | BỊ CHẶN: chưa chạy sensitivity. |
+| 46 | So sánh chân trời +1/+3/+5? | Outcome theo draw index. | BỊ CHẶN: chưa chạy outcome theo chân trời. |
 | 47 | Phép thử chuyên biệt 47 theo phân bổ nhóm? | Chuỗi S/R theo kỳ; ngưỡng train-only và độ nhạy. | BỊ CHẶN: Chưa chạy chân trời +7/+10/+15. |
 | 48 | Phép thử chuyên biệt 48 theo phân bổ nhóm? | Chuỗi S/R theo kỳ; ngưỡng train-only và độ nhạy. | BỊ CHẶN: Chưa chạy độ nhạy ngưỡng. |
 | 49 | Phép thử chuyên biệt 49 theo phân bổ nhóm? | Chuỗi S/R theo kỳ; ngưỡng train-only và độ nhạy. | BỊ CHẶN: Chưa chạy train/holdout chống rò rỉ. |
@@ -264,4 +264,4 @@ Có 18 anchor đủ +4 outcome (12/10–27/12), cần 500 anchor, 200 calibratio
 
 ## Tổng kết phiên
 
-38/100 vòng đã thực thi; 61/100 bị chặn; 1/100 N/A (vòng 62). Đã chạy: 01–10, 11–19, 41–46, 71, 75, 77, 79, 85, 91–97, 100. Không cộng trùng vào master ledger lịch sử. Kết quả không chứng minh lợi thế dự báo; chưa có phép thử mới cho hai tâm, chuyển động, chuyển cụm hoặc null end-to-end. Không thay đổi mô hình.
+32/100 vòng đã thực thi; 67/100 bị chặn; 1/100 N/A (vòng 62). Đã chạy: 01–10, 11–19, 71, 75, 77, 79, 85, 91–97, 100. Vòng 41–46 bị chặn vì giao Top-10 không đáp ứng mục tiêu hội tụ/phân kỳ hai tâm. Không cộng trùng vào master ledger lịch sử. Kết quả không chứng minh lợi thế dự báo; chưa có phép thử mới cho hai tâm, chuyển động, chuyển cụm hoặc null end-to-end. Không thay đổi mô hình.
