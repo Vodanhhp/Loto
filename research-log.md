@@ -1455,3 +1455,20 @@ Các danh sách khác nhau về thứ hạng; đây là mô tả khám phá, ch�
 - Sổ 100 vòng phiên: 32 đã thực thi, 67 bị chặn, 1 N/A (vòng 62). Đã chạy 01–10, 11–19, 71,75,77,79,85,91–97,100. Vòng 41–46 bị chặn vì overlap Top-10 không thay thế phép thử hội tụ/phân kỳ hai tâm. Chi tiết ở research/session-2027-01-01-refresh.md. Không cộng vào tally lịch sử master ledger.
 - Không thay đổi trọng số 40/25/20/15, EGM shadow 15%, thuật toán hai tâm, UI hoặc production. Không có bằng chứng holdout đủ mạnh để thay đổi mô hình.
 - Mã tái lập: research/session-2027-01-01-refresh.js.
+
+## 2027-01-01 — follow-up hai tâm, chuyển động và null (không cộng trùng master tally)
+
+- Đọc lại MODEL_CORE_PRINCIPLES.md, preregistration +4, script 100 vòng, research-log và phiên refresh 01/01 trước đó.
+- Dữ liệu thực thi lấy trực tiếp từ repository nguồn khiemdoan/vietnam-lottery-xsmb-analysis, revision `126064797519d63dad5d5079cdf9a72cf62405ed`; CSV blob `85f4f3122091bf22b32fe68bb840ec299360e456`, 684.438 byte. Có 7.661 kỳ hợp lệ (2005-10-01–2026-12-31), 28 cột, 26 vị trí G1–G7; 0 dòng lỗi, 0 ngày trùng, 24 khoảng trống lịch/101 ngày lịch thiếu.
+- CSV canonical trong Vodanhhp/Loto/main/data/xsmb-2-digits.csv vẫn là 7.658 kỳ đến 25/12, blob `07ebb1d2c168e8bbff667151cbb310fc388ef428`; không ghi đè và không trộn snapshot ngoài repo vào canonical.
+- Tái lập hai cụm cung tròn SSE trên 7.661 kỳ, ghép nhãn theo tổng khoảng cách vòng tròn tối thiểu: tâm cuối 19,333 và 64,636; khoảng cách tâm mean 45,4492, SD 3,4342; mean |v1|=12,7916, mean |v2|=12,8414; tương quan vận tốc cùng kỳ r=0,857490; cùng hướng 87,598%; width RMS mean 12,2299; max-radius mean 21,5794; membership turnover 1−Jaccard mean 0,893473.
+- Đối chứng hình học IID: 2.000 cặp độc lập uniform 26 số 00–99, áp dụng cùng fit/label-match; null same-day r=0,856165, cùng hướng 88,3%, magnitude correlation 0,548041, gần như trùng quan sát (r=0,857490; 87,598%; magnitude r=0,551336). Tương quan cùng kỳ được xem là artefact hình học/ghép nhãn, không phải tín hiệu dự báo.
+- Cross-lag 0..10: lag +1 signed r=0,035684; lag +2..+10 gần 0 (chi tiết và đủ p-values trong báo cáo). Circular shift 1.000 lần, offset ≥30, seed 20270101; 22 tests signed/magnitude và Holm. Lag 0 có p=0,000999, Holm=0,021978 nhưng không vượt IID fit+match null; lag +1 p=0,004995, Holm=0,099900, không còn ý nghĩa sau Holm.
+- Hình học: mean S=45,4492; mean cluster width=12,2299; mean radius=21,5794. Mean turnover 89,35%, Jaccard 10,65%; chưa có null turnover nên chỉ mô tả, không diễn giải cấu trúc.
+- Tái lập Top-10 walk-forward 1.000 kỳ (2024-03-29–2026-12-31), train-only: cửa sổ 30=2,634 (+0,034 so 2,60); 60=2,692 (+0,092); 120=2,649 (+0,049); 365=2,686 (+0,086); 730=2,627 (+0,027); 1.825=2,592 (−0,008) hits/kỳ. CI block-30 bootstrap của phiên refresh 01/01 đều chứa 0; không xác nhận lợi thế. Top-10 30 kỳ hiện tại: 97,04,19,08,63,66,93,32,39,81.
+- Follow-up này: 48/100 vòng thực thi, 51 bị chặn/chưa chạy, 1 N/A (vòng 62). Không cộng vào master tally lịch sử 85 evaluated/14 blocked/1 N/A và không cộng trùng phiên refresh 38 executed trước đó. Các vòng 24–25,27–30,42,44–50,53–54,57–60,61–80 (trừ 62),84–90,96–100 còn blocked.
+- Phép tính được thực thi trong runtime JS trên đúng nội dung CSV lấy từ GitHub; không chạy CLI Node của repo do không có checkout filesystem (thử tải CSV vào container cũng thất bại). Script tái lập được lưu riêng; không tuyên bố đã chạy file Node trực tiếp.
+- Preregistration +4 không đổi; 18 anchor đủ outcome ở snapshot trước, yêu cầu 500 (200 calibration + 300 confirmation); không kiểm định sớm, không xem confirmation trước khi đủ mẫu.
+- Không thay đổi trọng số 40/25/20/15, EGM shadow 15%, logic dự đoán, UI, website hoặc production. Không gọi điểm xếp hạng là xác suất. Không ghi kết quả 01/01 vào CSV canonical.
+- Báo cáo: `research/session-2027-01-01-two-center-null-followup.md`; mã tái lập: `research/session-2027-01-01-two-center-null-followup.js`.
+
