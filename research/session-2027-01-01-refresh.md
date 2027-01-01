@@ -1,4 +1,4 @@
-# LotoLab — phiên nghiên cứu 100 vòng ngày 01/01/2027 (CSV đến 31/12)
+| 46 | So sánh chân trời +1/+3/+5? | Outcome ở các chân trời theo draw index. | BỊ CHẶN: chưa chạy outcome theo chân trời. |
 
 Repository Vodanhhp/Loto, branch main. Đã đọc MODEL_CORE_PRINCIPLES.md, research-log.md, master ledger 21/12 và preregistration cluster-dispersion-plus4. Không sửa trọng số 40/25/20/15, EGM shadow 15%, thuật toán hai tâm, UI hoặc production.
 
@@ -108,7 +108,7 @@ Có 18 anchor đủ +4 outcome (12/10–27/12), cần 500 anchor, 200 calibratio
 
 ## Tổng kết phiên
 
-38/100 vòng đã thực thi; 61/100 bị chặn; 1/100 N/A (vòng 62). Đã chạy: 01–10, 11–19, 41–46, 71, 75, 77, 79, 85, 91–97, 100. Không tính vòng 20, 98, 99 là hoàn thành. Kết quả không chứng minh lợi thế dự báo; chưa có kết quả mới cho hai tâm, chuyển động, chuyển cụm hoặc null end-to-end. Không thay đổi mô hình.
+32/100 vòng đã thực thi; 67/100 bị chặn; 1/100 N/A (vòng 62). Đã chạy: 01–10, 11–19, 71, 75, 77, 79, 85, 91–97, 100. Vòng 41–46 bị chặn vì kiểm tra giao Top-10 không đáp ứng mục tiêu kiểm định hội tụ/phân kỳ hai tâm. Không tính vòng 20, 98, 99 là hoàn thành. Kết quả không chứng minh lợi thế dự báo; chưa có kết quả mới cho hai tâm, chuyển động, chuyển cụm hoặc null end-to-end. Không thay đổi mô hình.
 ## Sổ 100 vòng — chi tiết từng vòng
 
 ### 01–10
