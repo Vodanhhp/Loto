@@ -1431,3 +1431,14 @@ Tính trực tiếp trên 7.660 kỳ, nhóm weekday có 1.093–1.095 kỳ mỗi
 - Thứ sáu: 94, 44, 84, 86, 92, 48, 31, 54, 63, 68
 - Thứ bảy: 80, 52, 88, 76, 77, 24, 14, 10, 48, 00
 Các danh sách khác nhau về thứ hạng; đây là mô tả khám phá, chưa kiểm định tương tác weekday sau hiệu chỉnh đa kiểm định và không được dùng làm tín hiệu dự đoán.
+
+
+---
+
+# LotoLab — phiên kiểm tra ngày 01/01/2027 (automation)
+
+- Đã đọc lại MODEL_CORE_PRINCIPLES.md, research-log.md, master ledger và preregistration +4 trên main.
+- Tìm kiếm nguồn công khai ngày 01/01/2027 khoảng 19:24 giờ Việt Nam cho thấy các trang đang hiển thị kết quả chưa đầy đủ/không đồng nhất; một số còn trống giải ĐB hoặc G7. Không xác nhận kết quả hoàn chỉnh, không nhập vào CSV chuẩn, không chấm dự đoán.
+- Không tải được snapshot CSV gốc mới trong runtime và không có checkout để chạy mã phân tích. Vì vậy 0/100 vòng thực thi mới; tất cả vòng 01–100 được ghi rõ câu hỏi/phương pháp và lý do bị chặn trong `research/session-2027-01-01-automation-refresh.md`. Vòng 62 giữ N/A theo định nghĩa lịch sử, không tính là chạy mới.
+- Không tạo số liệu, p-value, CI, calibration hoặc bộ số dự đoán. Không cộng vào tally lịch sử 85 đánh giá / 14 bị chặn / 1 N/A.
+- Không đổi trọng số 40/25/20/15, EGM shadow 15%, thuật toán, UI hoặc production.
