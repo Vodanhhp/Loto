@@ -1452,6 +1452,6 @@ Các danh sách khác nhau về thứ hạng; đây là mô tả khám phá, ch�
 - Weekday: mỗi tầng 1.093–1.096 kỳ; đã thống kê mô tả, chưa kiểm định khác biệt/hiệu chỉnh đa kiểm định.
 - Top-10 30 kỳ đến 31/12: 97, 04, 19, 08, 63, 66, 93, 32, 39, 81. EGM shadow 60/20/20: 52, 92, 33, 93, 81, 73, 08, 43, 84, 61. Cả hai có 2/26 lượt vị trí trong kỳ 01/01; chỉ một kỳ, không phải bằng chứng xác nhận.
 - Preregistration +4: 18 anchor đủ outcome +4 (2026-12-10–2026-12-27); cần 500 anchor (200 calibration + 300 confirmation). Không xem confirmation.
-- Sổ 100 vòng phiên: 38 đã thực thi, 61 bị chặn, 1 N/A (vòng 62). Đã chạy 01–10, 11–19, 41–46, 71,75,77,79,85,91–97,100. Chi tiết ở research/session-2027-01-01-refresh.md. Không cộng vào tally lịch sử master ledger.
+- Sổ 100 vòng phiên: 32 đã thực thi, 67 bị chặn, 1 N/A (vòng 62). Đã chạy 01–10, 11–19, 71,75,77,79,85,91–97,100. Vòng 41–46 bị chặn vì overlap Top-10 không thay thế phép thử hội tụ/phân kỳ hai tâm. Chi tiết ở research/session-2027-01-01-refresh.md. Không cộng vào tally lịch sử master ledger.
 - Không thay đổi trọng số 40/25/20/15, EGM shadow 15%, thuật toán hai tâm, UI hoặc production. Không có bằng chứng holdout đủ mạnh để thay đổi mô hình.
 - Mã tái lập: research/session-2027-01-01-refresh.js.
